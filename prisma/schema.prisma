@@ -1,0 +1,57 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Repo{
+  id              String        @id @default(cuid())
+  githubId        Int           @unique
+  name            String        
+  fullName        String        
+  ownerLogin      String
+  connectedAt     DateTime      @default(now())
+  scans           Scan[]
+}
+
+model Scan{
+  id          String   @id @default(cuid())
+  repo        Repo     @relation(fields: [repoId], references: [id])
+  repoId      String
+  commitSha   String?
+  status      ScanStatus @default(PENDING)
+  riskScore   Float?
+  createdAt   DateTime @default(now())
+  completedAt DateTime?
+  issues      Issue[]
+}
+
+enum ScanStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+model Issue {
+  id             String   @id @default(cuid())
+  scan           Scan     @relation(fields: [scanId], references: [id])
+  scanId         String
+  patternId      String   // matches an ID from your TAXONOMY.md, e.g. "missing-dynamic-export"
+  filePath       String
+  lineNumber     Int?
+  severity       Severity
+  title          String
+  description    String
+  createdAt      DateTime @default(now())
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+}
