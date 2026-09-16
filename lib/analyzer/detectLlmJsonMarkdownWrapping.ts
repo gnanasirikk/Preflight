@@ -1,0 +1,44 @@
+import { Project, SourceFile, SyntaxKind } from "ts-morph";
+
+interface Finding {
+  patternId: string;
+  filePath: string;
+  lineNumber: number;
+  severity: "LOW" | "MEDIUM" | "HIGH";
+  title: string;
+  description: string;
+}
+
+export function detectLlmJsonMarkdownWrapping(sourceFile: SourceFile): Finding[] {
+  const findings: Finding[] = [];
+  const filePath = sourceFile.getFilePath();
+  const fullText = sourceFile.getFullText();
+
+  const usesLlmSdk = /@anthropic-ai\/sdk|openai|groq-sdk/.test(fullText);
+  if (!usesLlmSdk) return findings;
+
+  for (const call of sourceFile.getDescendantsOfKind(SyntaxKind.CallExpression)) {
+    if (call.getExpression().getText() !== "JSON.parse") continue;
+    const args = call.getArguments();
+    if (args.length === 0) continue;
+    const stripsMarkdown = args[0].getText().includes(".replace(");
+    if (!stripsMarkdown) {
+      findings.push({
+        patternId: "llm-json-markdown-wrapping",
+        filePath,
+        lineNumber: call.getStartLineNumber(),
+        severity: "MEDIUM",
+        title: "Unstripped LLM response passed to JSON.parse",
+        description:
+          "JSON.parse() is called directly on what appears to be an LLM response, without stripping markdown code fences first. If the model wraps output in ```json fences, this throws at runtime.",
+      });
+    }
+  }
+  return findings;
+}
+
+export function runTest(filePath: string) {
+  const project = new Project();
+  const sourceFile = project.addSourceFileAtPath(filePath);
+  console.log(JSON.stringify(detectLlmJsonMarkdownWrapping(sourceFile), null, 2));
+}
