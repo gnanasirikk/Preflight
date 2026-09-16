@@ -1,4 +1,4 @@
-import { Project, SourceFile, SyntaxKind } from "ts-morph";
+import { Project, SourceFile, SyntaxKind, Node } from "ts-morph";
 
 interface Finding {
   patternId: string;
@@ -21,7 +21,22 @@ export function detectLlmJsonMarkdownWrapping(sourceFile: SourceFile): Finding[]
     if (call.getExpression().getText() !== "JSON.parse") continue;
     const args = call.getArguments();
     if (args.length === 0) continue;
-    const stripsMarkdown = args[0].getText().includes(".replace(");
+
+    const arg = args[0];
+    let stripsMarkdown = arg.getText().includes(".replace(");
+
+    if (!stripsMarkdown && Node.isIdentifier(arg)) {
+      const varName = arg.getText();
+      const declarations = sourceFile.getDescendantsOfKind(SyntaxKind.VariableDeclaration);
+      const matchingDecl = declarations.find((d) => d.getName() === varName);
+      if (matchingDecl) {
+        const initializer = matchingDecl.getInitializer();
+        if (initializer && initializer.getText().includes(".replace(")) {
+          stripsMarkdown = true;
+        }
+      }
+    }
+
     if (!stripsMarkdown) {
       findings.push({
         patternId: "llm-json-markdown-wrapping",
