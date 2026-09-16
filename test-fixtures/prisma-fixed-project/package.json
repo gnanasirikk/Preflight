@@ -1,0 +1,1 @@
+{ "scripts": { "postinstall": "prisma generate", "build": "next build" } }
