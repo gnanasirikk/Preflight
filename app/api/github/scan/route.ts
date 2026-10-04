@@ -5,6 +5,7 @@ import { detectMissingDynamicExport } from "@/lib/analyzer/detectMissingDynamicE
 import { detectTopLevelClientInit } from "@/lib/analyzer/detectTopLevelClientInit";
 import { detectHardcodedLocalhostUrl } from "@/lib/analyzer/detectHardcodedLocalhostUrl";
 import { detectLlmJsonMarkdownWrapping } from "@/lib/analyzer/detectLlmJsonMarkdownWrapping";
+import { prisma } from "@/lib/prisma";
 
 interface GitHubTreeItem {
   path: string;
@@ -32,6 +33,12 @@ class GitHubApiError extends Error {
 
 function isGitHubApiError(err: unknown): err is GitHubApiError {
   return typeof err === "object" && err !== null && (err as any).isGitHubApiError === true;
+}
+
+function computeRiskScore(findings: Finding[]) {
+  const weight = { HIGH: 15, MEDIUM: 7, LOW: 3 };
+  const raw = findings.reduce((sum, f) => sum + weight[f.severity], 0);
+  return Math.min(100, raw);
 }
 
 async function fetchRepoFileTree(owner: string, repo: string, token: string) {
@@ -71,12 +78,11 @@ async function fetchFileContent(owner: string, repo: string, path: string, token
       `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`,
       { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
     );
-    if (!res.ok) return ""; // skip unreadable/oversized files rather than failing the whole scan
+    if (!res.ok) return "";
     const data = await res.json();
     if (!data.content || data.encoding !== "base64") return "";
     return Buffer.from(data.content, "base64").toString("utf-8");
   } catch {
-    // network hiccup on a single file shouldn't abort the whole scan
     return "";
   }
 }
@@ -87,14 +93,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Not authenticated with GitHub" }, { status: 401 });
   }
 
-  let owner: string, repo: string;
+  let owner: string, repo: string, githubId: number;
   try {
-    ({ owner, repo } = await request.json());
+    ({ owner, repo, githubId } = await request.json());
   } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON with owner and repo." }, { status: 400 });
+    return NextResponse.json({ error: "Request body must be valid JSON with owner, repo and githubId." }, { status: 400 });
   }
-  if (!owner || !repo) {
-    return NextResponse.json({ error: "owner and repo are required" }, { status: 400 });
+  if (!owner || !repo || !githubId) {
+    return NextResponse.json({ error: "owner, repo and githubId are required" }, { status: 400 });
   }
 
   let tree: GitHubTreeItem[];
@@ -104,18 +110,16 @@ export async function POST(request: NextRequest) {
     if (isGitHubApiError(err)) {
       return NextResponse.json({ error: err.message }, { status: err.status === 429 ? 429 : err.status === 404 ? 404 : 502 });
     }
-    // Log the real error server-side so failures are diagnosable instead of a flat 502.
     console.error("Preflight scan: unexpected error fetching repo tree", err);
     const detail = err instanceof Error ? err.message : String(err);
     return NextResponse.json({ error: "Unexpected error fetching repository from GitHub.", detail }, { status: 502 });
   }
 
-  // Only scan real source files, skip node_modules/build output, cap for speed
   const candidateFiles = tree
     .filter((item) => item.type === "blob")
     .filter((item) => /\.(ts|tsx)$/.test(item.path))
     .filter((item) => !item.path.includes("node_modules") && !item.path.includes(".next"))
-    .slice(0, 40); // keep this fast for a first version
+    .slice(0, 40);
 
   const allFindings: Finding[] = [];
   const project = new Project();
@@ -128,7 +132,6 @@ export async function POST(request: NextRequest) {
     try {
       sourceFile = project.createSourceFile(file.path, content, { overwrite: true });
     } catch (err) {
-      // a single malformed/unparseable file shouldn't abort the whole scan
       console.warn(`Preflight scan: failed to parse ${file.path}`, err);
       continue;
     }
@@ -143,7 +146,44 @@ export async function POST(request: NextRequest) {
     allFindings.push(...(findings as Finding[]));
   }
 
+  const riskScore = computeRiskScore(allFindings);
+  let scanId: string | null = null;
+
+  // Persist the scan. A DB hiccup shouldn't stop the user from seeing their results.
+  try {
+    const repoRecord = await prisma.repo.upsert({
+      where: { githubId },
+      update: { name: repo, fullName: `${owner}/${repo}`, ownerLogin: owner },
+      create: { githubId, name: repo, fullName: `${owner}/${repo}`, ownerLogin: owner },
+    });
+
+    const scanRecord = await prisma.scan.create({
+      data: {
+        repoId: repoRecord.id,
+        status: "COMPLETED",
+        riskScore,
+        completedAt: new Date(),
+        issues: {
+          create: allFindings.map((f) => ({
+            patternId: f.patternId,
+            filePath: f.filePath,
+            lineNumber: f.lineNumber,
+            severity: f.severity,
+            title: f.title,
+            description: f.description,
+          })),
+        },
+      },
+    });
+
+    scanId = scanRecord.id;
+  } catch (err) {
+    console.error("Preflight scan: failed to persist scan to database", err);
+  }
+
   return NextResponse.json({
+    scanId,
+    riskScore,
     scannedFiles: candidateFiles.length,
     issuesFound: allFindings.length,
     findings: allFindings,

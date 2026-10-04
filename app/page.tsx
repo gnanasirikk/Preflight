@@ -93,8 +93,7 @@ export default function Home() {
       const res = await fetch("/api/github/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name }),
-      });
+body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.githubId }),      });
       const data = await res.json();
       if (!res.ok) {
         setScanError(data.error || `Scan failed (${res.status}).`);
