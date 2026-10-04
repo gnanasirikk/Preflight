@@ -241,11 +241,23 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    scanId = scanRecord.id;
+        scanId = scanRecord.id;
+
+    // Keep only the most recent 10 scans per repo so the table doesn't grow unbounded.
+    const oldScans = await prisma.scan.findMany({
+      where: { repoId: repoRecord.id },
+      orderBy: { createdAt: "desc" },
+      skip: 10,
+      select: { id: true },
+    });
+    if (oldScans.length > 0) {
+      const oldIds = oldScans.map((s) => s.id);
+      await prisma.issue.deleteMany({ where: { scanId: { in: oldIds } } });
+      await prisma.scan.deleteMany({ where: { id: { in: oldIds } } });
+    }
   } catch (err) {
     console.error("Preflight scan: failed to persist scan to database", err);
   }
-
   return NextResponse.json({
     scanId,
     riskScore,
