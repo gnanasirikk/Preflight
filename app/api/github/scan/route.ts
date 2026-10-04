@@ -1,10 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Project } from "ts-morph";
+import * as fs from "fs";
+import * as os from "os";
+import * as path from "path";
 
 import { detectMissingDynamicExport } from "@/lib/analyzer/detectMissingDynamicExport";
 import { detectTopLevelClientInit } from "@/lib/analyzer/detectTopLevelClientInit";
 import { detectHardcodedLocalhostUrl } from "@/lib/analyzer/detectHardcodedLocalhostUrl";
 import { detectLlmJsonMarkdownWrapping } from "@/lib/analyzer/detectLlmJsonMarkdownWrapping";
+import { detectEdgeRuntimeNodeApiViolation } from "@/lib/analyzer/detectEdgeRuntimeNodeApiViolation";
+import { detectOversizedServerlessFunction } from "@/lib/analyzer/detectOversizedServerlessFunction";
+import { detectEsmCjsConflict } from "@/lib/analyzer/detectEsmCjsConflict";
+import { detectImageDomainNotWhitelisted } from "@/lib/analyzer/detectImageDomainNotWhitelisted";
+import { detectMissingEnvVarDeclaration } from "@/lib/analyzer/detectMissingEnvVarDeclaration";
+import { detectNodeEngineMismatch } from "@/lib/analyzer/detectNodeEngineMismatch";
+import { detectPrismaGenerateMissingInBuild } from "@/lib/analyzer/detectPrismaGenerateMissingInBuild";
 import { prisma } from "@/lib/prisma";
 
 interface GitHubTreeItem {
@@ -87,6 +97,47 @@ async function fetchFileContent(owner: string, repo: string, path: string, token
   }
 }
 
+// Some detectors read local config files (package.json, .env.example, next.config.*,
+// prisma/schema.prisma) instead of parsing source. Since a scan only has GitHub API
+// access, not a real checkout, mirror just those few files into a throwaway temp
+// folder so those detectors can run unmodified against it.
+async function buildProjectRootSnapshot(
+  owner: string,
+  repo: string,
+  tree: GitHubTreeItem[],
+  token: string
+): Promise<string> {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "preflight-"));
+  const filesToMirror = [
+    "package.json",
+    ".env.example",
+    "prisma/schema.prisma",
+    "next.config.js",
+    "next.config.ts",
+    "next.config.mjs",
+  ];
+  const existingPaths = new Set(tree.map((t) => t.path));
+
+  for (const relPath of filesToMirror) {
+    if (!existingPaths.has(relPath)) continue;
+    const content = await fetchFileContent(owner, repo, relPath, token);
+    if (!content) continue;
+    const dest = path.join(tempDir, relPath);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, content, "utf-8");
+  }
+  return tempDir;
+}
+
+// Findings from the temp-folder detectors report absolute tempDir paths; trim those
+// back to repo-relative paths so they read sensibly in the UI.
+function relativizeFindings(findings: Finding[], tempDir: string): Finding[] {
+  return findings.map((f) => ({
+    ...f,
+    filePath: f.filePath.startsWith(tempDir) ? f.filePath.slice(tempDir.length + 1) : f.filePath,
+  }));
+}
+
 export async function POST(request: NextRequest) {
   const token = request.cookies.get("github_access_token")?.value;
   if (!token) {
@@ -122,34 +173,48 @@ export async function POST(request: NextRequest) {
     .slice(0, 40);
 
   const allFindings: Finding[] = [];
-  const project = new Project();
+  const project = new Project({ compilerOptions: { jsx: 4 } }); // jsx: 4 = ReactJSX, needed to parse .tsx for the Image-domain detector
 
-  for (const file of candidateFiles) {
-    const content = await fetchFileContent(owner, repo, file.path, token);
-    if (!content) continue;
+  const projectRoot = await buildProjectRootSnapshot(owner, repo, tree, token);
 
-    let sourceFile;
-    try {
-      sourceFile = project.createSourceFile(file.path, content, { overwrite: true });
-    } catch (err) {
-      console.warn(`Preflight scan: failed to parse ${file.path}`, err);
-      continue;
+  try {
+    // Project-root-level checks run once per scan, not per file.
+    allFindings.push(...relativizeFindings(detectNodeEngineMismatch(projectRoot) as Finding[], projectRoot));
+    allFindings.push(...relativizeFindings(detectPrismaGenerateMissingInBuild(projectRoot) as Finding[], projectRoot));
+
+    for (const file of candidateFiles) {
+      const content = await fetchFileContent(owner, repo, file.path, token);
+      if (!content) continue;
+
+      let sourceFile;
+      try {
+        sourceFile = project.createSourceFile(file.path, content, { overwrite: true });
+      } catch (err) {
+        console.warn(`Preflight scan: failed to parse ${file.path}`, err);
+        continue;
+      }
+
+      const findings = [
+        ...detectMissingDynamicExport(sourceFile),
+        ...detectTopLevelClientInit(sourceFile),
+        ...detectHardcodedLocalhostUrl(sourceFile),
+        ...detectLlmJsonMarkdownWrapping(sourceFile),
+        ...detectEdgeRuntimeNodeApiViolation(sourceFile),
+        ...detectOversizedServerlessFunction(sourceFile),
+        ...detectEsmCjsConflict(sourceFile, projectRoot),
+        ...detectImageDomainNotWhitelisted(sourceFile, projectRoot),
+        ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
+      ];
+
+      allFindings.push(...(findings as Finding[]));
     }
-
-    const findings = [
-      ...detectMissingDynamicExport(sourceFile),
-      ...detectTopLevelClientInit(sourceFile),
-      ...detectHardcodedLocalhostUrl(sourceFile),
-      ...detectLlmJsonMarkdownWrapping(sourceFile),
-    ];
-
-    allFindings.push(...(findings as Finding[]));
+  } finally {
+    fs.rmSync(projectRoot, { recursive: true, force: true });
   }
 
   const riskScore = computeRiskScore(allFindings);
   let scanId: string | null = null;
 
-  // Persist the scan. A DB hiccup shouldn't stop the user from seeing their results.
   try {
     const repoRecord = await prisma.repo.upsert({
       where: { githubId },
