@@ -206,8 +206,10 @@ export async function POST(request: NextRequest) {
         ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
       ];
 
-      allFindings.push(...(findings as Finding[]));
-    }
+      allFindings.push(
+        ...(findings as Finding[]).map((f) => ({ ...f, filePath: file.path }))
+      );
+        }
   } finally {
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }
