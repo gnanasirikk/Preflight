@@ -271,6 +271,7 @@ export async function POST(request: NextRequest) {
     fs.rmSync(projectRoot, { recursive: true, force: true });
   }
 
+  allFindings = groupEnvVarFindings(allFindings);
   const riskScore = computeRiskScore(allFindings);
   let scanId: string | null = null;
 
