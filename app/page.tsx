@@ -21,6 +21,7 @@ interface Finding {
 }
 
 interface ScanResult {
+  riskScore: number;
   scannedFiles: number;
   issuesFound: number;
   findings: Finding[];

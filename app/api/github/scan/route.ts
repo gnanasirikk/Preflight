@@ -47,11 +47,37 @@ class GitHubApiError extends Error {
 function isGitHubApiError(err: unknown): err is GitHubApiError {
   return typeof err === "object" && err !== null && (err as any).isGitHubApiError === true;
 }
-
 function computeRiskScore(findings: Finding[]) {
   const weight = { HIGH: 15, MEDIUM: 7, LOW: 3 };
-  const raw = findings.reduce((sum, f) => sum + weight[f.severity], 0);
+  const MAX_PER_PATTERN = 3; // repeats of the same finding type add diminishing weight
+  const counted = new Map<string, number>();
+  let raw = 0;
+  for (const f of findings) {
+    const n = counted.get(f.patternId) ?? 0;
+    if (n >= MAX_PER_PATTERN) continue;
+    counted.set(f.patternId, n + 1);
+    raw += weight[f.severity];
+  }
   return Math.min(100, raw);
+}
+
+// Many "undeclared env var" findings read as noise, so collapse them into one.
+function groupEnvVarFindings(findings: Finding[]): Finding[] {
+  const envFindings = findings.filter((f) => f.patternId === "missing-env-var-declaration");
+  if (envFindings.length <= 1) return findings;
+
+  const vars = new Set<string>();
+  for (const f of envFindings) {
+    const m = f.description.match(/process\.env\.([A-Z0-9_]+)/);
+    if (m) vars.add(m[1]);
+  }
+
+  const grouped: Finding = {
+    ...envFindings[0],
+    title: `${vars.size} undeclared environment variable${vars.size === 1 ? "" : "s"}`,
+    description: `These variables are used in code but not documented in .env.example: ${[...vars].join(", ")}. Undocumented variables are easy to forget in Vercel's dashboard, leaving them undefined in production.`,
+  };
+  return [...findings.filter((f) => f.patternId !== "missing-env-var-declaration"), grouped];
 }
 
 async function fetchRepoFileTree(owner: string, repo: string, token: string) {
@@ -198,7 +224,7 @@ export async function POST(request: NextRequest) {
     .filter((item) => !/(^|\/)(test-fixtures|__tests__|__mocks__|scripts)\//.test(item.path))
     .filter((item) => !/\.(test|spec)\.(ts|tsx)$/.test(item.path))    .slice(0, 40);
 
-  const allFindings: Finding[] = [];
+  let allFindings: Finding[] = [];
   const project = new Project({ compilerOptions: { jsx: 4 } }); // jsx: 4 = ReactJSX, needed to parse .tsx for the Image-domain detector
 
   const projectRoot = await buildProjectRootSnapshot(owner, repo, tree, token);
