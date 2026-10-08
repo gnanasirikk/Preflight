@@ -4,6 +4,9 @@ import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
 
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
 import { detectMissingDynamicExport } from "@/lib/analyzer/detectMissingDynamicExport";
 import { detectTopLevelClientInit } from "@/lib/analyzer/detectTopLevelClientInit";
 import { detectHardcodedLocalhostUrl } from "@/lib/analyzer/detectHardcodedLocalhostUrl";
