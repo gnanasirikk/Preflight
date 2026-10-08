@@ -11,7 +11,7 @@ interface Finding {
 
 // Common SDK/client class names that should never be instantiated at module scope
 const CLIENT_CLASS_NAMES = [
-  "Anthropic", "OpenAI", "PrismaClient", "Groq", "Stripe", "Razorpay",
+  "Anthropic", "OpenAI",  "Groq", "Stripe", "Razorpay",
 ];
 
 export function detectTopLevelClientInit(sourceFile: SourceFile): Finding[] {

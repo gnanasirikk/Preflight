@@ -192,7 +192,7 @@ export async function POST(request: NextRequest) {
     .filter((item) => item.type === "blob")
     .filter((item) => /\.(ts|tsx)$/.test(item.path))
     .filter((item) => !item.path.includes("node_modules") && !item.path.includes(".next"))
-    .filter((item) => !/(^|\/)(test-fixtures|__tests__|__mocks__)\//.test(item.path))
+    .filter((item) => !/(^|\/)(test-fixtures|__tests__|__mocks__|scripts)\//.test(item.path))
     .filter((item) => !/\.(test|spec)\.(ts|tsx)$/.test(item.path))    .slice(0, 40);
 
   const allFindings: Finding[] = [];
