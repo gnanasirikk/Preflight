@@ -229,15 +229,15 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                       <div className="flex gap-4 mb-4">
                         <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 w-48 flex flex-col items-center">
                           <div className="text-3xl font-extrabold text-[#B84A26]">
-                            {riskScore(result.findings)}
+                            {result.riskScore}
                           </div>
                           <div className="text-xs text-[#5E7A70] mt-1 mb-2">Risk score</div>
                           <span
                             className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${riskLabel(
-                              riskScore(result.findings)
+                              result.riskScore
                             ).cls}`}
                           >
-                            {riskLabel(riskScore(result.findings)).text}
+                            {riskLabel(result.riskScore).text}
                           </span>
                         </div>
                         <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 flex-1 grid grid-cols-3 gap-4">
