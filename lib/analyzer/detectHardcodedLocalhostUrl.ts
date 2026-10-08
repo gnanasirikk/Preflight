@@ -17,8 +17,7 @@ export function detectHardcodedLocalhostUrl(sourceFile: SourceFile): Finding[] {
     const text = lit.getLiteralValue();
     const call = lit.getParentIfKind(SyntaxKind.CallExpression);
     if (call && /\.(includes|startsWith|endsWith|indexOf|match)$/.test(call.getExpression().getText())) continue;    
-    if (text.includes("localhost") || text.includes("127.0.0.1")) {
-      findings.push({
+    if (/(^|\/\/|\s|@)(localhost|127\.0\.0\.1)(:\d+|\/|\?|$)/.test(text)) {      findings.push({
         patternId: "hardcoded-localhost-url",
         filePath,
         lineNumber: lit.getStartLineNumber(),
