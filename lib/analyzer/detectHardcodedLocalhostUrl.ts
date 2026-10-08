@@ -15,7 +15,8 @@ export function detectHardcodedLocalhostUrl(sourceFile: SourceFile): Finding[] {
 
   for (const lit of sourceFile.getDescendantsOfKind(SyntaxKind.StringLiteral)) {
     const text = lit.getLiteralValue();
-    if (text.includes("localhost") || text.includes("127.0.0.1")) {
+    const call = lit.getParentIfKind(SyntaxKind.CallExpression);
+    if (call && /\.(includes|startsWith|endsWith|indexOf|match)$/.test(call.getExpression().getText())) continue;    if (text.includes("localhost") || text.includes("127.0.0.1")) {
       findings.push({
         patternId: "hardcoded-localhost-url",
         filePath,

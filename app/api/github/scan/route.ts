@@ -52,7 +52,7 @@ function computeRiskScore(findings: Finding[]) {
 }
 
 async function fetchRepoFileTree(owner: string, repo: string, token: string) {
-  const repoInfoRes = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
+  const repoInfoRes = await fetchWithRetry(`https://api.github.com/repos/${owner}/${repo}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
   });
   if (repoInfoRes.status === 404) {
@@ -67,7 +67,7 @@ async function fetchRepoFileTree(owner: string, repo: string, token: string) {
   const repoInfo = await repoInfoRes.json();
   const defaultBranch = repoInfo.default_branch || "main";
 
-  const treeRes = await fetch(
+  const treeRes = await fetchWithRetry(
     `https://api.github.com/repos/${owner}/${repo}/git/trees/${defaultBranch}?recursive=1`,
     { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
   );
@@ -84,7 +84,7 @@ async function fetchRepoFileTree(owner: string, repo: string, token: string) {
 async function fetchFileContent(owner: string, repo: string, path: string, token: string): Promise<string> {
   try {
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
-    const res = await fetch(
+    const res = await fetchWithRetry(
       `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`,
       { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
     );
@@ -138,6 +138,28 @@ function relativizeFindings(findings: Finding[], tempDir: string): Finding[] {
   }));
 }
 
+function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
+  const attempt = () => fetch(url, { ...init, signal: AbortSignal.timeout(15000) });
+  return attempt().catch(() => attempt());
+}
+
+async function mapWithConcurrency<T, R>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
 export async function POST(request: NextRequest) {
   const token = request.cookies.get("github_access_token")?.value;
   if (!token) {
@@ -170,7 +192,8 @@ export async function POST(request: NextRequest) {
     .filter((item) => item.type === "blob")
     .filter((item) => /\.(ts|tsx)$/.test(item.path))
     .filter((item) => !item.path.includes("node_modules") && !item.path.includes(".next"))
-    .slice(0, 40);
+    .filter((item) => !/(^|\/)(test-fixtures|__tests__|__mocks__)\//.test(item.path))
+    .filter((item) => !/\.(test|spec)\.(ts|tsx)$/.test(item.path))    .slice(0, 40);
 
   const allFindings: Finding[] = [];
   const project = new Project({ compilerOptions: { jsx: 4 } }); // jsx: 4 = ReactJSX, needed to parse .tsx for the Image-domain detector
@@ -182,8 +205,13 @@ export async function POST(request: NextRequest) {
     allFindings.push(...relativizeFindings(detectNodeEngineMismatch(projectRoot) as Finding[], projectRoot));
     allFindings.push(...relativizeFindings(detectPrismaGenerateMissingInBuild(projectRoot) as Finding[], projectRoot));
 
-    for (const file of candidateFiles) {
-      const content = await fetchFileContent(owner, repo, file.path, token);
+        const contents = await mapWithConcurrency(candidateFiles, 8, (f) =>
+      fetchFileContent(owner, repo, f.path, token)
+    );
+
+    for (let i = 0; i < candidateFiles.length; i++) {
+      const file = candidateFiles[i];
+      const content = contents[i];
       if (!content) continue;
 
       let sourceFile;
