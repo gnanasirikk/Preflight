@@ -47,9 +47,10 @@ Do not wrap the JSON in markdown.`;
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
+        model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
         temperature: 0.2,
-        max_tokens: 500,
+        reasoning_effort: "low",
+        max_tokens: 1500,
         response_format: { type: "json_object" },
         messages: [{ role: "user", content: prompt }],
       }),
