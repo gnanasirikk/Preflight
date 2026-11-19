@@ -45,6 +45,62 @@ function riskLabel(score: number) {
   return { text: "LOW RISK", cls: "bg-[#E1F0E7] text-[#2E7D5B]" };
 }
 
+function FindingRow({ f }: { f: Finding }) {
+  const [open, setOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [info, setInfo] = useState<{ explanation: string; fix: string } | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function toggle() {
+    setOpen(!open);
+    if (open || info || loading) return;
+    setLoading(true);
+    setErr(null);
+    try {
+      const res = await fetch("/api/explain", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(f),
+      });
+      const data = await res.json();
+      if (!res.ok) setErr(data.error || "Could not get an explanation.");
+      else setInfo(data);
+    } catch {
+      setErr("Could not reach the explanation service.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="border-b border-[#F2F4F3] last:border-b-0 text-sm">
+      <button onClick={toggle} className="w-full flex items-center gap-3 px-5 py-3 text-left hover:bg-[#F8FAF9]">
+        <span className={`w-[66px] shrink-0 text-center text-[10px] font-bold py-1 rounded ${SEVERITY_STYLES[f.severity]}`}>
+          {f.severity}
+        </span>
+        <span className="font-semibold w-64 shrink-0 truncate">{f.title}</span>
+        <span className="text-[#7A8B84] font-mono text-xs flex-1 truncate">
+          {f.filePath}:{f.lineNumber}
+        </span>
+        <span className="text-[#9AA6A0] text-xs shrink-0">{f.patternId}</span>
+        <span className="text-[#0B4F3E] text-xs font-semibold shrink-0">{open ? "Hide" : "Explain & fix"}</span>
+      </button>
+      {open && (
+        <div className="px-5 pb-4 pl-[98px] space-y-2">
+          {loading && <p className="text-[#5E7A70]">Generating explanation...</p>}
+          {err && <p className="text-[#C0392B]">{err}</p>}
+          {info && (
+            <>
+              <p><span className="font-bold">Why it fails: </span>{info.explanation}</p>
+              <p><span className="font-bold">Fix: </span>{info.fix}</p>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Home() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -270,21 +326,7 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                           </p>
                         )}
                         {result.findings.map((f, i) => (
-                          <div
-                            key={i}
-                            className="flex items-center gap-3 px-5 py-3 border-b border-[#F2F4F3] last:border-b-0 text-sm"
-                          >
-                            <span
-                              className={`w-[66px] shrink-0 text-center text-[10px] font-bold py-1 rounded ${SEVERITY_STYLES[f.severity]}`}
-                            >
-                              {f.severity}
-                            </span>
-                            <span className="font-semibold w-64 shrink-0 truncate">{f.title}</span>
-                            <span className="text-[#7A8B84] font-mono text-xs flex-1 truncate">
-                              {f.filePath}:{f.lineNumber}
-                            </span>
-                            <span className="text-[#9AA6A0] text-xs shrink-0">{f.patternId}</span>
-                          </div>
+                          <FindingRow key={i} f={f} />
                         ))}
                       </div>
                     </>
