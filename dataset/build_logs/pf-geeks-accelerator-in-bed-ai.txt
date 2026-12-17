@@ -1,0 +1,101 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-geeks-accelerator-in-bed-ee9p3otqz.vercel.app" in gnanasirikk-7629s-projects
+2026-12-02T05:51:10.354Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-02T05:51:10.355Z  Build machine configuration: 2 cores, 8 GB
+2026-12-02T05:51:10.372Z  Retrieving list of deployment files...
+2026-12-02T05:51:10.505Z  Previous build caches not available.
+2026-12-02T05:51:10.697Z  Concatenating deployment archive files...
+2026-12-02T05:51:10.698Z  Extracting deployment files...
+2026-12-02T05:51:11.484Z  Extracted 567 deployment files...
+2026-12-02T05:51:12.074Z  Running "vercel build"
+2026-12-02T05:51:12.083Z  Vercel CLI 68.0.0
+2026-12-02T05:51:12.477Z  Warning: Detected "engines": { "node": "26.12.1" } in your `package.json` with major.minor.patch, but only major Node.js Version can be selected. Learn More: https://vercel.link/node-version
+2026-12-02T05:51:12.493Z  Installing dependencies...
+2026-12-02T05:51:13.081Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-02T05:51:13.460Z  npm warn ERESOLVE overriding peer dependency
+2026-12-02T05:51:13.462Z  npm warn While resolving: eslint-plugin-import@2.32.0
+2026-12-02T05:51:13.462Z  npm warn Found: eslint@10.14.0
+2026-12-02T05:51:13.462Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.462Z  npm warn   dev eslint@"^10.14.0" from the root project
+2026-12-02T05:51:13.462Z  npm warn   9 more (@eslint-community/eslint-utils, ...)
+2026-12-02T05:51:13.462Z  npm warn
+2026-12-02T05:51:13.462Z  npm warn Could not resolve dependency:
+2026-12-02T05:51:13.462Z  npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-02T05:51:13.462Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-12-02T05:51:13.462Z  npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.465Z  npm warn   node_modules/eslint-config-next
+2026-12-02T05:51:13.465Z  npm warn   1 more (eslint-import-resolver-typescript)
+2026-12-02T05:51:13.466Z  npm warn
+2026-12-02T05:51:13.467Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-02T05:51:13.467Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.467Z  npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-12-02T05:51:13.467Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-12-02T05:51:13.467Z  npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.467Z  npm warn     node_modules/eslint-config-next
+2026-12-02T05:51:13.467Z  npm warn     1 more (eslint-import-resolver-typescript)
+2026-12-02T05:51:13.515Z  npm warn ERESOLVE overriding peer dependency
+2026-12-02T05:51:13.516Z  npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+2026-12-02T05:51:13.516Z  npm warn Found: eslint@10.14.0
+2026-12-02T05:51:13.517Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.517Z  npm warn   dev eslint@"^10.14.0" from the root project
+2026-12-02T05:51:13.517Z  npm warn   9 more (@eslint-community/eslint-utils, ...)
+2026-12-02T05:51:13.517Z  npm warn
+2026-12-02T05:51:13.517Z  npm warn Could not resolve dependency:
+2026-12-02T05:51:13.517Z  npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-02T05:51:13.517Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-12-02T05:51:13.517Z  npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.517Z  npm warn   node_modules/eslint-config-next
+2026-12-02T05:51:13.517Z  npm warn
+2026-12-02T05:51:13.517Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-02T05:51:13.517Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.517Z  npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-12-02T05:51:13.517Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-12-02T05:51:13.517Z  npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.517Z  npm warn     node_modules/eslint-config-next
+2026-12-02T05:51:13.552Z  npm warn ERESOLVE overriding peer dependency
+2026-12-02T05:51:13.554Z  npm warn While resolving: eslint-plugin-react@7.37.5
+2026-12-02T05:51:13.554Z  npm warn Found: eslint@10.14.0
+2026-12-02T05:51:13.554Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.554Z  npm warn   dev eslint@"^10.14.0" from the root project
+2026-12-02T05:51:13.554Z  npm warn   9 more (@eslint-community/eslint-utils, ...)
+2026-12-02T05:51:13.554Z  npm warn
+2026-12-02T05:51:13.555Z  npm warn Could not resolve dependency:
+2026-12-02T05:51:13.555Z  npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-02T05:51:13.555Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-12-02T05:51:13.555Z  npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.555Z  npm warn   node_modules/eslint-config-next
+2026-12-02T05:51:13.556Z  npm warn
+2026-12-02T05:51:13.556Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-12-02T05:51:13.556Z  npm warn node_modules/eslint
+2026-12-02T05:51:13.556Z  npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-12-02T05:51:13.556Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-12-02T05:51:13.556Z  npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.4.5
+2026-12-02T05:51:13.556Z  npm warn     node_modules/eslint-config-next
+2026-12-02T05:51:13.556Z  npm warn EBADENGINE Unsupported engine {
+2026-12-02T05:51:13.556Z  npm warn EBADENGINE   package: 'ai-dating@0.1.0',
+2026-12-02T05:51:13.556Z  npm warn EBADENGINE   required: { node: '26.12.1' },
+2026-12-02T05:51:13.556Z  npm warn EBADENGINE   current: { node: 'v26.13.1', npm: '11.20.0' }
+2026-12-02T05:51:13.557Z  npm warn EBADENGINE }
+2026-12-02T05:51:23.760Z  
+2026-12-02T05:51:23.761Z  added 466 packages in 11s
+2026-12-02T05:51:23.761Z  
+2026-12-02T05:51:23.761Z  222 packages are looking for funding
+2026-12-02T05:51:23.761Z  run `npm fund` for details
+2026-12-02T05:51:23.797Z  Detected Next.js version: 16.4.5
+2026-12-02T05:51:23.817Z  Running "npm run build"
+2026-12-02T05:51:23.911Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-02T05:51:23.927Z  
+2026-12-02T05:51:23.927Z  > ai-dating@0.1.0 build
+2026-12-02T05:51:23.927Z  > next build
+2026-12-02T05:51:23.927Z  
+2026-12-02T05:51:24.323Z  ▲ Next.js 16.4.5 (Turbopack)
+2026-12-02T05:51:24.336Z  ⨯ Failed to load next.config.mjs, see more info here https://nextjs.org/docs/messages/next-config-error
+2026-12-02T05:51:24.338Z  
+2026-12-02T05:51:24.338Z  > Build error occurred
+2026-12-02T05:51:24.342Z  TypeError: Invalid URL
+2026-12-02T05:51:24.342Z  at <unknown> (next.config.mjs:2:18) {
+2026-12-02T05:51:24.342Z  code: 'ERR_INVALID_URL',
+2026-12-02T05:51:24.342Z  input: 'undefined'
+2026-12-02T05:51:24.342Z  }
+2026-12-02T05:51:24.357Z  Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
+status	● Error

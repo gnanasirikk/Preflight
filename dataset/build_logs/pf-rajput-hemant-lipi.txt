@@ -1,0 +1,119 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-rajput-hemant-lipi-hv2rf582e-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-02T05:55:07.252Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-02T05:55:07.252Z  Build machine configuration: 2 cores, 8 GB
+2026-12-02T05:55:07.269Z  Retrieving list of deployment files...
+2026-12-02T05:55:07.492Z  Previous build caches not available.
+2026-12-02T05:55:07.653Z  Concatenating deployment archive files...
+2026-12-02T05:55:07.654Z  Extracting deployment files...
+2026-12-02T05:55:08.198Z  Extracted 186 deployment files...
+2026-12-02T05:55:09.489Z  Running "vercel build"
+2026-12-02T05:55:09.517Z  Vercel CLI 68.0.0
+2026-12-02T05:55:10.040Z  Warning: Detected "engines": { "node": ">=22.11.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-12-02T05:55:10.057Z  Installing dependencies...
+2026-12-02T05:55:10.138Z  bun install v1.3.14 (0d9b296a)
+2026-12-02T05:55:18.503Z  Saved lockfile
+2026-12-02T05:55:18.504Z  
+2026-12-02T05:55:18.504Z  $ husky
+2026-12-02T05:55:18.752Z  .git can't be found
+2026-12-02T05:55:18.752Z  + @commitlint/cli@19.6.0
+2026-12-02T05:55:18.752Z  + @commitlint/config-conventional@19.6.0
+2026-12-02T05:55:18.752Z  + @ianvs/prettier-plugin-sort-imports@4.4.0
+2026-12-02T05:55:18.752Z  + @total-typescript/ts-reset@0.6.1
+2026-12-02T05:55:18.752Z  + @types/bcryptjs@3.0.0
+2026-12-02T05:55:18.753Z  + @types/node@24.0.7
+2026-12-02T05:55:18.753Z  + @types/react@19.0.0-rc.1
+2026-12-02T05:55:18.754Z  + @types/react-dom@19.0.0
+2026-12-02T05:55:18.754Z  + @types/uuid@10.0.0
+2026-12-02T05:55:18.754Z  + @typescript-eslint/eslint-plugin@8.16.0
+2026-12-02T05:55:18.755Z  + @typescript-eslint/parser@8.16.0
+2026-12-02T05:55:18.755Z  + autoprefixer@10.4.20
+2026-12-02T05:55:18.755Z  + drizzle-kit@0.28.1
+2026-12-02T05:55:18.755Z  + eslint@9.16.0
+2026-12-02T05:55:18.755Z  + eslint-config-next@15.0.3
+2026-12-02T05:55:18.755Z  + eslint-config-prettier@10.0.1
+2026-12-02T05:55:18.755Z  + eslint-plugin-react-compiler@19.0.0-beta-df7b47d-20241124
+2026-12-02T05:55:18.755Z  + eslint-plugin-tailwindcss@3.17.5
+2026-12-02T05:55:18.755Z  + husky@9.1.7
+2026-12-02T05:55:18.755Z  + jiti@2.4.1
+2026-12-02T05:55:18.755Z  + lint-staged@16.0.0
+2026-12-02T05:55:18.755Z  + pg@8.13.1
+2026-12-02T05:55:18.755Z  + postcss@8.4.49
+2026-12-02T05:55:18.755Z  + prettier@3.4.1
+2026-12-02T05:55:18.755Z  + prettier-plugin-tailwindcss@0.6.9
+2026-12-02T05:55:18.755Z  + sharp@0.33.5
+2026-12-02T05:55:18.755Z  + tailwindcss@3.4.15
+2026-12-02T05:55:18.755Z  + typescript@5.7.2
+2026-12-02T05:55:18.755Z  + @auth/core@0.37.4
+2026-12-02T05:55:18.755Z  + @auth/drizzle-adapter@1.7.4
+2026-12-02T05:55:18.755Z  + @hookform/resolvers@5.0.1
+2026-12-02T05:55:18.759Z  + @radix-ui/react-accordion@1.2.1
+2026-12-02T05:55:18.760Z  + @radix-ui/react-alert-dialog@1.1.2
+2026-12-02T05:55:18.761Z  + @radix-ui/react-avatar@1.1.1
+2026-12-02T05:55:18.761Z  + @radix-ui/react-context-menu@2.2.2
+2026-12-02T05:55:18.761Z  + @radix-ui/react-dialog@1.1.2
+2026-12-02T05:55:18.761Z  + @radix-ui/react-dropdown-menu@2.1.2
+2026-12-02T05:55:18.761Z  + @radix-ui/react-hover-card@1.1.2
+2026-12-02T05:55:18.761Z  + @radix-ui/react-label@2.1.0
+2026-12-02T05:55:18.761Z  + @radix-ui/react-navigation-menu@1.2.1
+2026-12-02T05:55:18.762Z  + @radix-ui/react-popover@1.1.2
+2026-12-02T05:55:18.762Z  + @radix-ui/react-scroll-area@1.2.1
+2026-12-02T05:55:18.762Z  + @radix-ui/react-separator@1.1.0
+2026-12-02T05:55:18.762Z  + @radix-ui/react-slot@1.1.0
+2026-12-02T05:55:18.762Z  + @radix-ui/react-toast@1.2.2
+2026-12-02T05:55:18.762Z  + @radix-ui/react-toggle@1.1.0
+2026-12-02T05:55:18.762Z  + @radix-ui/react-toggle-group@1.1.0
+2026-12-02T05:55:18.762Z  + @radix-ui/react-tooltip@1.1.4
+2026-12-02T05:55:18.762Z  + @t3-oss/env-nextjs@0.11.1
+2026-12-02T05:55:18.762Z  + @upstash/ratelimit@2.0.4
+2026-12-02T05:55:18.762Z  + @upstash/redis@1.34.3
+2026-12-02T05:55:18.762Z  + @vercel/analytics@1.4.1
+2026-12-02T05:55:18.762Z  + babel-plugin-react-compiler@19.0.0-beta-df7b47d-20241124
+2026-12-02T05:55:18.762Z  + bcryptjs@3.0.0
+2026-12-02T05:55:18.762Z  + class-variance-authority@0.7.1
+2026-12-02T05:55:18.762Z  + clsx@2.1.1
+2026-12-02T05:55:18.762Z  + cookies-next@6.0.0
+2026-12-02T05:55:18.763Z  + drizzle-orm@0.36.4
+2026-12-02T05:55:18.763Z  + emoji-picker-react@4.12.0
+2026-12-02T05:55:18.764Z  + lucide-react@0.462.0
+2026-12-02T05:55:18.764Z  + next@15.0.4-canary.33
+2026-12-02T05:55:18.765Z  + next-auth@5.0.0-beta.25
+2026-12-02T05:55:18.765Z  + next-themes@0.4.3
+2026-12-02T05:55:18.766Z  + postgres@3.3.5
+2026-12-02T05:55:18.766Z  + react@19.0.0-rc-fb9a90fa48-20240614
+2026-12-02T05:55:18.766Z  + react-dom@19.0.0-rc-fb9a90fa48-20240614
+2026-12-02T05:55:18.766Z  + react-hook-form@7.53.2
+2026-12-02T05:55:18.766Z  + react-resizable-panels@3.0.1
+2026-12-02T05:55:18.766Z  + sonner@2.0.1
+2026-12-02T05:55:18.766Z  + tailwind-merge@3.0.1
+2026-12-02T05:55:18.766Z  + tailwindcss-animate@1.0.7
+2026-12-02T05:55:18.767Z  + uuid@11.0.3
+2026-12-02T05:55:18.767Z  + valtio@2.1.2
+2026-12-02T05:55:18.767Z  + zod@3.23.8
+2026-12-02T05:55:18.767Z  
+2026-12-02T05:55:18.767Z  676 packages installed [8.66s]
+2026-12-02T05:55:18.769Z  Detected Next.js version: 15.0.4-canary.33
+2026-12-02T05:55:18.771Z  Running "bun run build"
+2026-12-02T05:55:18.876Z  $ next build
+2026-12-02T05:55:21.472Z  ❌ Invalid environment variables: {
+2026-12-02T05:55:21.473Z  NEXTAUTH_SECRET: [ 'Required' ],
+2026-12-02T05:55:21.473Z  GOOGLE_CLIENT_ID: [ 'Required' ],
+2026-12-02T05:55:21.473Z  GOOGLE_CLIENT_SECRET: [ 'Required' ],
+2026-12-02T05:55:21.473Z  GITHUB_CLIENT_ID: [ 'Required' ],
+2026-12-02T05:55:21.473Z  GITHUB_CLIENT_SECRET: [ 'Required' ],
+2026-12-02T05:55:21.474Z  GITHUB_ACCESS_TOKEN: [ 'Required' ],
+2026-12-02T05:55:21.474Z  DATABASE_URL: [ 'Required' ]
+2026-12-02T05:55:21.474Z  }
+2026-12-02T05:55:21.475Z  ⨯ Failed to load next.config.ts, see more info here https://nextjs.org/docs/messages/next-config-error
+2026-12-02T05:55:21.475Z  
+2026-12-02T05:55:21.475Z  > Build error occurred
+2026-12-02T05:55:21.539Z  Error: Invalid environment variables
+2026-12-02T05:55:21.539Z  at <unknown> (node_modules/@t3-oss/env-core/dist/index.js:29:15)
+2026-12-02T05:55:21.539Z  at createEnv (node_modules/@t3-oss/env-core/dist/index.js:35:16)
+2026-12-02T05:55:21.539Z  at createEnv (node_modules/@t3-oss/env-nextjs/dist/index.js:12:12)
+2026-12-02T05:55:21.539Z  at Object.<anonymous> (lib/env.ts:13:36)
+2026-12-02T05:55:21.539Z  at mod._compile (node_modules/next/dist/build/next-config-ts/require-hook.js:67:33)
+2026-12-02T05:55:21.539Z  at require.extensions.<computed> (node_modules/next/dist/build/next-config-ts/require-hook.js:69:20)
+2026-12-02T05:55:21.551Z  error: script "build" exited with code 1
+2026-12-02T05:55:21.567Z  Error: [BUILD_UTILS_SPAWN_1] Command "bun run build" exited with 1
+status	● Error

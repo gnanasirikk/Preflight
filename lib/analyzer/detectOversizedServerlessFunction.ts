@@ -34,5 +34,7 @@ export function detectOversizedServerlessFunction(sourceFile: SourceFile): Findi
 export function runTest(filePath: string) {
   const project = new Project();
   const sourceFile = project.addSourceFileAtPath(filePath);
-  console.log(JSON.stringify(detectOversizedServerlessFunction(sourceFile), null, 2));
+  const out = detectOversizedServerlessFunction(sourceFile);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

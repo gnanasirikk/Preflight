@@ -1,0 +1,46 @@
+===== pf-mehatab-fettle =====
+2026-12-02T04:39:34.505Z  TypeError: Cannot read properties of undefined (reading 'prototype')
+2026-12-02T04:39:34.518Z  Error: Call retries were exceeded
+2026-12-02T04:39:34.518Z  at ChildProcessWorker._onExit (/vercel/path0/node_modules/next/dist/compiled/jest-worker/index.js:1:12599)
+2026-12-02T04:39:34.522Z  at ChildProcess._handle.onexit (node:internal/child_process:323:12) {
+2026-12-02T04:39:34.526Z  type: 'WorkerError'
+2026-12-02T04:39:34.573Z  error Command failed with exit code 1.
+2026-12-02T04:39:34.635Z  Error: [BUILD_UTILS_SPAWN_1] Command "yarn run build" exited with 1
+status	● Error
+===== pf-cdklabs-cdk-nextjs =====
+2026-12-02T05:48:26.802Z  AggregateError: jsii assembly cdk-nextjs not found
+2026-12-02T05:48:26.803Z  [errors]: [
+2026-12-02T05:48:26.803Z  Error: Cannot find module 'cdk-nextjs/.jsii'
+2026-12-02T05:48:26.804Z  Error: Expected to find .jsii file in /vercel/path0, but no such file found
+2026-12-02T05:48:26.825Z  👾 Task "build » default" failed when executing "ts-node --project projenrc/tsconfig.json .projenrc.ts" (cwd: /vercel/path0)
+2026-12-02T05:48:26.857Z  ELIFECYCLE  Command failed with exit code 1.
+2026-12-02T05:48:26.878Z  Error: [BUILD_UTILS_SPAWN_1] Command "pnpm run build" exited with 1
+status	● Error
+===== pf-spree-storefront =====
+2026-12-02T05:48:43.398Z  ERR_PNPM_LOCKFILE_CONFIG_MISMATCH  Cannot proceed with the frozen installation. The current "pnpmfileChecksum" configuration doesn't match the value found in the lockfile
+2026-12-02T05:48:43.437Z  Error: [BUILD_UTILS_SPAWN_1] Command "pnpm install" exited with 1
+status	● Error
+===== pf-geeks-accelerator-in-bed-ai =====
+2026-12-02T05:51:24.336Z  ⨯ Failed to load next.config.mjs, see more info here https://nextjs.org/docs/messages/next-config-error
+2026-12-02T05:51:24.338Z  > Build error occurred
+2026-12-02T05:51:24.342Z  TypeError: Invalid URL
+2026-12-02T05:51:24.357Z  Error: [BUILD_UTILS_SPAWN_1] Command "npm run build" exited with 1
+status	● Error
+===== pf-gilmore3088-v3-jamesgilmore.xyz =====
+no deployment found
+===== pf-huybuidac-shadcn-datetime-picker =====
+2026-12-02T05:53:44.722Z  npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+2026-12-02T05:53:44.722Z  npm error
+2026-12-02T05:53:44.722Z  npm error
+2026-12-02T05:53:44.722Z  npm error For a full report see:
+2026-12-02T05:53:44.723Z  npm error /vercel/.npm/_logs/2026-12-02T05_52_55_838Z-eresolve-report.txt
+2026-12-02T05:53:44.723Z  npm error A complete log of this run can be found in: /vercel/.npm/_logs/2026-12-02T05_52_55_838Z-debug-0.log
+2026-12-02T05:53:44.755Z  Error: [BUILD_UTILS_SPAWN_1] Command "npm install" exited with 1
+status	● Error
+===== pf-rajput-hemant-lipi =====
+2026-12-02T05:55:21.475Z  ⨯ Failed to load next.config.ts, see more info here https://nextjs.org/docs/messages/next-config-error
+2026-12-02T05:55:21.475Z  > Build error occurred
+2026-12-02T05:55:21.539Z  Error: Invalid environment variables
+2026-12-02T05:55:21.551Z  error: script "build" exited with code 1
+2026-12-02T05:55:21.567Z  Error: [BUILD_UTILS_SPAWN_1] Command "bun run build" exited with 1
+status	● Error

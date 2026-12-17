@@ -1,0 +1,125 @@
+"""Trains and evaluates the deployment-failure classifier on dataset/dataset.csv.
+
+Positive class = "failed" (what we want to catch). Because the dataset is small, results use
+repeated stratified 5-fold cross-validation: every score is measured on repos the model
+did not see during training.
+
+Run:  python3 ml/train.py        (from the project folder)
+Output: ml/results/metrics.csv, ml/results/*.png, ml/model.joblib
+"""
+import json, os, warnings
+import numpy as np, pandas as pd, joblib
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score,
+                             roc_auc_score, roc_curve, confusion_matrix)
+from sklearn.model_selection import RepeatedStratifiedKFold
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+warnings.filterwarnings("ignore")
+HERE = os.path.dirname(os.path.abspath(__file__))
+df = pd.read_csv(os.path.join(HERE, "..", "dataset", "dataset.csv"))
+PATTERNS = [c for c in df.columns if c not in
+            ("repo", "high", "medium", "low", "total_issues", "files_scanned", "risk_score", "outcome")]
+FEATURES = PATTERNS + ["high", "medium", "low"]
+X = df[FEATURES].values.astype(float)
+y = (df["outcome"] == "failed").astype(int).values
+score = df["risk_score"].values.astype(float)
+print(f"{len(df)} repos: {int(y.sum())} failed, {int((1 - y).sum())} succeeded")
+
+class Majority(BaseEstimator, ClassifierMixin):
+    """Baseline: always predicts the most common class."""
+    def fit(self, X, y): self.c_ = int(round(np.mean(y))); self.p_ = float(np.mean(y)); return self
+    def predict(self, X): return np.full(len(X), self.c_)
+    def predict_proba(self, X): return np.tile([1 - self.p_, self.p_], (len(X), 1))
+
+class RuleScore(BaseEstimator, ClassifierMixin):
+    """Current Preflight risk score with a fixed cut-off (no learning): fails if score >= 50."""
+    def fit(self, X, y): return self
+    def predict(self, X): return (X[:, -1] >= 50).astype(int)
+    def predict_proba(self, X): p = np.clip(X[:, -1] / 100, 0, 1); return np.c_[1 - p, p]
+
+MODELS = {
+    "Majority baseline": (Majority(), False),
+    "Rule: risk score >= 50": (RuleScore(), True),
+    "Logistic regression": (make_pipeline(StandardScaler(), LogisticRegression(C=0.5, class_weight="balanced", max_iter=1000)), False),
+    "Random forest": (RandomForestClassifier(n_estimators=300, max_depth=3, min_samples_leaf=2,
+                                              class_weight="balanced", random_state=0), False),
+}
+Xs = np.c_[X, score]  # extra last column used only by the rule baseline
+cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)
+
+rows, oof = [], {}
+for name, (model, uses_score) in MODELS.items():
+    acc, pre, rec, f1s, auc = [], [], [], [], []
+    pooled_p, pooled_y = [], []
+    for tr, te in cv.split(Xs, y):
+        Xtr, Xte = (Xs if uses_score else X)[tr], (Xs if uses_score else X)[te]
+        if uses_score: Xtr, Xte = Xs[tr], Xs[te]
+        m = model.__class__(**model.get_params()) if not hasattr(model, "steps") else __import__("sklearn").base.clone(model)
+        m.fit(Xtr, y[tr]); p = m.predict_proba(Xte)[:, 1]; pred = (p >= 0.5).astype(int)
+        acc.append(accuracy_score(y[te], pred)); pre.append(precision_score(y[te], pred, zero_division=0))
+        rec.append(recall_score(y[te], pred, zero_division=0)); f1s.append(f1_score(y[te], pred, zero_division=0))
+        auc.append(roc_auc_score(y[te], p) if len(set(y[te])) > 1 else np.nan)
+        pooled_p += list(p); pooled_y += list(y[te])
+    rows.append({"Model": name, "Accuracy": np.mean(acc), "Precision": np.mean(pre), "Recall": np.mean(rec),
+                 "F1": np.mean(f1s), "ROC-AUC": np.nanmean(auc), "Accuracy (std)": np.std(acc)})
+    oof[name] = (np.array(pooled_y), np.array(pooled_p))
+
+res = pd.DataFrame(rows).round(3)
+res.to_csv(os.path.join(HERE, "results", "metrics.csv"), index=False)
+print(res.to_string(index=False))
+
+G, D, R = "#0a7a3d", "#12261a", "#c0392b"
+plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False})
+
+# 1. Metric comparison
+fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200)
+metrics = ["Accuracy", "Precision", "Recall", "F1", "ROC-AUC"]
+w = 0.2; cols = ["#b7c4bc", "#7fb99a", G, D]
+for i, (_, r) in enumerate(res.iterrows()):
+    ax.bar(np.arange(len(metrics)) + (i - 1.5) * w, [r[m] for m in metrics], w, label=r["Model"], color=cols[i])
+ax.set_xticks(range(len(metrics))); ax.set_xticklabels(metrics); ax.set_ylim(0, 1.05)
+ax.set_title("Model comparison (repeated 5-fold cross-validation)", fontweight="bold")
+ax.legend(frameon=False, fontsize=8, ncol=2, loc="lower center"); fig.tight_layout()
+fig.savefig(os.path.join(HERE, "results", "model_comparison.png")); plt.close(fig)
+
+# 2. ROC curves
+fig, ax = plt.subplots(figsize=(4.6, 4.2), dpi=200)
+for (name, (yt, p)), c in zip(oof.items(), cols):
+    if name == "Majority baseline": continue
+    fpr, tpr, _ = roc_curve(yt, p); ax.plot(fpr, tpr, color=c, lw=2, label=f"{name} (AUC {roc_auc_score(yt, p):.2f})")
+ax.plot([0, 1], [0, 1], "--", color="#999", lw=1); ax.set_xlabel("False positive rate"); ax.set_ylabel("True positive rate")
+ax.set_title("ROC curves", fontweight="bold"); ax.legend(frameon=False, fontsize=7, loc="lower right"); fig.tight_layout()
+fig.savefig(os.path.join(HERE, "results", "roc_curves.png")); plt.close(fig)
+
+# 3. Confusion matrix of the best model (by F1), pooled across folds
+best = res.sort_values("F1", ascending=False).iloc[0]["Model"]
+yt, p = oof[best]; cm = confusion_matrix(yt, (p >= 0.5).astype(int)) / 10  # averaged over the 10 repeats
+fig, ax = plt.subplots(figsize=(3.6, 3.4), dpi=200)
+ax.imshow(cm, cmap="Greens")
+for i in range(2):
+    for j in range(2): ax.text(j, i, f"{cm[i, j]:.1f}", ha="center", va="center", color=D, fontsize=14, fontweight="bold")
+ax.set_xticks([0, 1]); ax.set_xticklabels(["Pred. success", "Pred. failed"]); ax.set_yticks([0, 1]); ax.set_yticklabels(["Actual success", "Actual failed"])
+ax.set_title(f"Confusion matrix\n{best}", fontweight="bold", fontsize=10); fig.tight_layout()
+fig.savefig(os.path.join(HERE, "results", "confusion_matrix.png")); plt.close(fig)
+
+# 4. Final model on all data + feature importance
+rf = RandomForestClassifier(n_estimators=300, max_depth=3, min_samples_leaf=2, class_weight="balanced", random_state=0).fit(X, y)
+lr = make_pipeline(StandardScaler(), LogisticRegression(C=0.5, class_weight="balanced", max_iter=1000)).fit(X, y)
+imp = pd.Series(rf.feature_importances_, index=FEATURES).sort_values()
+imp = imp[imp > 0]
+fig, ax = plt.subplots(figsize=(6, 4), dpi=200)
+ax.barh(imp.index, imp.values, color=G); ax.set_title("Which findings drive the prediction (random forest)", fontweight="bold", fontsize=10)
+ax.set_xlabel("Importance"); fig.tight_layout(); fig.savefig(os.path.join(HERE, "results", "feature_importance.png")); plt.close(fig)
+
+chosen = rf if best == "Random forest" else (lr if best == "Logistic regression" else rf)
+joblib.dump({"model": chosen, "features": FEATURES, "model_name": type(chosen).__name__}, os.path.join(HERE, "model.joblib"))
+json.dump({"n": int(len(df)), "failed": int(y.sum()), "best_model": best, "importance": imp.round(4).to_dict()},
+          open(os.path.join(HERE, "results", "summary.json"), "w"), indent=2)
+print("\nBest by F1:", best, "\nTop features:", dict(imp.sort_values(ascending=False).head(5).round(3)))

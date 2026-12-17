@@ -1,0 +1,54 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-huybuidac-shadcn-datetime-picker-qn0mf5epo.vercel.app" in gnanasirikk-7629s-projects
+2026-12-02T05:52:53.201Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-02T05:52:53.201Z  Build machine configuration: 2 cores, 8 GB
+2026-12-02T05:52:53.217Z  Retrieving list of deployment files...
+2026-12-02T05:52:53.316Z  Previous build caches not available.
+2026-12-02T05:52:53.535Z  Concatenating deployment archive files...
+2026-12-02T05:52:53.536Z  Extracting deployment files...
+2026-12-02T05:52:53.696Z  Extracted 58 deployment files...
+2026-12-02T05:52:54.826Z  Running "vercel build"
+2026-12-02T05:52:54.837Z  Vercel CLI 68.0.0
+2026-12-02T05:52:55.597Z  Running "install" command: `npm install`...
+2026-12-02T05:52:56.323Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-02T05:53:44.712Z  npm error code ERESOLVE
+2026-12-02T05:53:44.713Z  npm error ERESOLVE could not resolve
+2026-12-02T05:53:44.713Z  npm error
+2026-12-02T05:53:44.713Z  npm error While resolving: vite@8.4.1
+2026-12-02T05:53:44.714Z  npm error Found: @types/node@20.16.10
+2026-12-02T05:53:44.714Z  npm error node_modules/@types/node
+2026-12-02T05:53:44.714Z  npm error   dev @types/node@"^20" from the root project
+2026-12-02T05:53:44.714Z  npm error   peerOptional @types/node@"^20.0.0 || ^22.0.0 || >=24.0.0" from vitest@4.1.5
+2026-12-02T05:53:44.714Z  npm error   node_modules/vitest
+2026-12-02T05:53:44.714Z  npm error     dev vitest@"^4.1.5" from the root project
+2026-12-02T05:53:44.714Z  npm error   10 more (@inquirer/confirm, @inquirer/core, @inquirer/type, ...)
+2026-12-02T05:53:44.714Z  npm error
+2026-12-02T05:53:44.714Z  npm error Could not resolve dependency:
+2026-12-02T05:53:44.715Z  npm error peerOptional @types/node@"^20.19.0 || >=22.12.0" from vite@8.4.1
+2026-12-02T05:53:44.715Z  npm error node_modules/vite
+2026-12-02T05:53:44.715Z  npm error   peer vite@"^8.0.0" from @vitejs/plugin-react@6.0.1
+2026-12-02T05:53:44.715Z  npm error   node_modules/@vitejs/plugin-react
+2026-12-02T05:53:44.715Z  npm error     dev @vitejs/plugin-react@"^6.0.1" from the root project
+2026-12-02T05:53:44.715Z  npm error   vite@"^6.0.0 || ^7.0.0 || ^8.0.0" from vitest@4.1.5
+2026-12-02T05:53:44.715Z  npm error   node_modules/vitest
+2026-12-02T05:53:44.715Z  npm error     dev vitest@"^4.1.5" from the root project
+2026-12-02T05:53:44.715Z  npm error
+2026-12-02T05:53:44.720Z  npm error Conflicting peer dependency: @types/node@26.6.11
+2026-12-02T05:53:44.720Z  npm error node_modules/@types/node
+2026-12-02T05:53:44.721Z  npm error   peerOptional @types/node@"^20.19.0 || >=22.12.0" from vite@8.4.1
+2026-12-02T05:53:44.721Z  npm error   node_modules/vite
+2026-12-02T05:53:44.721Z  npm error     peer vite@"^8.0.0" from @vitejs/plugin-react@6.0.1
+2026-12-02T05:53:44.721Z  npm error     node_modules/@vitejs/plugin-react
+2026-12-02T05:53:44.721Z  npm error       dev @vitejs/plugin-react@"^6.0.1" from the root project
+2026-12-02T05:53:44.722Z  npm error     vite@"^6.0.0 || ^7.0.0 || ^8.0.0" from vitest@4.1.5
+2026-12-02T05:53:44.722Z  npm error     node_modules/vitest
+2026-12-02T05:53:44.722Z  npm error       dev vitest@"^4.1.5" from the root project
+2026-12-02T05:53:44.722Z  npm error
+2026-12-02T05:53:44.722Z  npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+2026-12-02T05:53:44.722Z  npm error
+2026-12-02T05:53:44.722Z  npm error
+2026-12-02T05:53:44.722Z  npm error For a full report see:
+2026-12-02T05:53:44.723Z  npm error /vercel/.npm/_logs/2026-12-02T05_52_55_838Z-eresolve-report.txt
+2026-12-02T05:53:44.723Z  npm error A complete log of this run can be found in: /vercel/.npm/_logs/2026-12-02T05_52_55_838Z-debug-0.log
+2026-12-02T05:53:44.755Z  Error: [BUILD_UTILS_SPAWN_1] Command "npm install" exited with 1
+status	● Error

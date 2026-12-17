@@ -1,0 +1,542 @@
+
+=== DisplayXR/displayxr-website (exit 1)
+
+Vercel CLI 68.0.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-displayxr-displayxr-website
+
+Searching for existing projects…
+! This is the project’s first deployment, so it will go to production.
+
+  Detected Next.js (Build Command: next build, Output Directory: Next.js default)
+
+✓ Created         gnanasirikk-7629s-projects/pf-displayxr-displayxr-website
+> Connecting GitHub repository: https://github.com/DisplayXR/displayxr-website
+Error: Failed to connect the GitHub repository DisplayXR/displayxr-website.
+Error: You need admin or write access to the repository "displayxr-website" to link it. (400)
+Deploying gnanasirikk-7629s-projects/pf-displayxr-displayxr-website
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/5 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== Rumahkodingku/ravika-pos (exit 1)
+
+Vercel CLI 68.0.0
+WARNING! Did you mean to deploy the subdirectory "deploy"? Use `vc --cwd deploy` instead.
+Loading teams…
+✗ Couldn't reach api.vercel.com. The hostname could not be resolved.
+
+  Check your network connection and proxy settings, then run the command again.
+
+
+=== DisplayXR/displayxr-website (exit 1)
+
+Vercel CLI 68.0.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-displayxr-displayxr-website
+
+Searching for existing projects…
+
+✓ Linked          gnanasirikk-7629s-projects/pf-displayxr-displayxr-website
+Deploying gnanasirikk-7629s-projects/pf-displayxr-displayxr-website
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/5 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== sukrutkrdg/402 (exit 1)
+
+Vercel CLI 68.0.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-sukrutkrdg-402
+
+Searching for existing projects…
+! This is the project’s first deployment, so it will go to production.
+  Local settings detected in vercel.json:
+  Ignore Command: bash scripts/vercel-ignore.sh
+
+  Detected Next.js (Build Command: next build, Output Directory: Next.js default)
+
+✓ Created         gnanasirikk-7629s-projects/pf-sukrutkrdg-402
+> Connecting GitHub repository: https://github.com/sukrutkrdg/402
+Error: Failed to connect the GitHub repository sukrutkrdg/402.
+Error: You need admin or write access to the repository "402" to link it. (400)
+Deploying gnanasirikk-7629s-projects/pf-sukrutkrdg-402
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/30 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== liyupi/ai-model-world (exit 1)
+dex.ts
+[input] data/models.json: 799 models, 92 vendors
+[out] 799 sprites -> public/sprites/ (10.27 MB, avg 13.2 KB)
+[out] characters used: fallback 66, icon 20, community 6, official 2
+[out] total 25.1s
+[search-index] 799 个模型 / 92 家厂商 -> public/search-index.json (78.6 KB)
+> ai-model-world@0.1.0 build
+> next build
+▲ Next.js 16.3.3 (Turbopack)
+Applying modifyConfig from Vercel
+✓ Running next.config.ts took 106ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+Creating an optimized production build ...
+✓ Compiled successfully in 6.1s
+Running TypeScript ...
+Finished TypeScript in 6.8s ...
+Collecting page data using 1 worker ...
+Generating static pages using 1 worker (0/902) ...
+Generating static pages using 1 worker (225/902)
+Error: Could not confirm the status of deployment dpl_Bz787qrQencsPMSPofXaZTmacDEu. The deployment may still complete. Run 'vercel inspect dpl_Bz787qrQencsPMSPofXaZTmacDEu' to check its status.
+
+
+=== fluke-suphanut/silpakorn-ai (exit 1)
+` to show where the warning was created)
+✓ Compiled successfully in 5.7s
+Linting and checking validity of types ...
+Collecting page data ...
+Generating static pages (0/7) ...
+Generating static pages (1/7)
+Generating static pages (3/7)
+Generating static pages (5/7)
+✓ Generating static pages (7/7)
+Finalizing page optimization ...
+Collecting build traces ...
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      131 B         102 kB
+├ ○ /_not-found                            994 B         103 kB
+├ ○ /about                                 131 B         102 kB
+└ ○ /contact                               131 B         102 kB
++ First Load JS shared by all             102 kB
+├ chunks/255-e3bf15caf1f1e0f9.js       45.7 kB
+├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+└ other shared chunks (total)           1.9 kB
+○  (Static)  prerendered as static content
+Traced Next.js server files in: 110.729ms
+Created all serverless functions in: 127.643ms
+Collected static files (public/, static/, .next/static): 6.222ms
+Build Completed in /vercel/output [35s]
+Deploying outputs...
+Error: Vulnerable version of Next.js detected, please update immediately.
+
+
+=== rocky-linux/rockylinux.org (exit null)
+.0.7632.6/linux64/chrome-linux64.zip
+|                                                                                |   0% of 167.3 MiB
+|■■■■■■■■                                                                        |  10% of 167.3 MiB
+|■■■■■■■■■■■■■■■■                                                                |  20% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 167.3 MiB
+|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 167.3 MiB
+Error: Unexpected error. Please try again later. ()
+
+
+=== nturl/topsail-bridge (exit 1)
+
+Vercel CLI 68.0.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-nturl-topsail-bridge
+
+Searching for existing projects…
+! This is the project’s first deployment, so it will go to production.
+
+  Detected Next.js (Build Command: next build, Output Directory: Next.js default)
+
+✓ Created         gnanasirikk-7629s-projects/pf-nturl-topsail-bridge
+> Connecting GitHub repository: https://github.com/nturl/topsail-bridge
+Error: Failed to connect the GitHub repository nturl/topsail-bridge.
+Error: You need admin or write access to the repository "topsail-bridge" to link it. (400)
+Deploying gnanasirikk-7629s-projects/pf-nturl-topsail-bridge
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/30 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== cybergenie-apps/real-estate-agent-crm (exit 1)
+
+Vercel CLI 68.0.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-cybergenie-apps-real-estate-agent-crm
+
+Searching for existing projects…
+! This is the project’s first deployment, so it will go to production.
+  Local settings detected in vercel.json:
+  Framework: nextjs
+  Merging default Project Settings for Next.js. Previously listed overrides are prioritized.
+
+  Detected Next.js (Build Command: next build, Output Directory: Next.js default)
+
+✓ Created         gnanasirikk-7629s-projects/pf-cybergenie-apps-real-estate-agent-crm
+> Connecting GitHub repository: https://github.com/cybergenie-apps/real-estate-agent-crm
+Error: Failed to connect the GitHub repository cybergenie-apps/real-estate-agent-crm.
+Error: You need admin or write access to the repository "real-estate-agent-crm" to link it. (400)
+Deploying gnanasirikk-7629s-projects/pf-cybergenie-apps-real-estate-agent-crm
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/5 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== Illyism/next-fast-i18n (exit 1)
+d.json
+Error: [NEXT_OUTPUT_DIR_MISSING] The Next.js output directory ".next" was not found at "/vercel/path0/.next". This is usually caused by one of the following:
+1. The "Output Directory" setting in your project is misconfigured. Check your project settings and ensure the output directory matches your Next.js configuration.
+2. If using Turborepo, ensure your task outputs include the Next.js build directory. Add ".next/**" to the "outputs" array in your turbo.json for the build task.
+3. The build command did not complete successfully. Check the build logs above for errors.
+Learn More: https://err.sh/vercel/vercel/now-next-routes-manifest
+Error: The Next.js output directory ".next" was not found at "/vercel/path0/.next". This is usually caused by one of the following:
+
+1. The "Output Directory" setting in your project is misconfigured. Check your project settings and ensure the output directory matches your Next.js configuration.
+
+2. If using Turborepo, ensure your task outputs include the Next.js build directory. Add ".next/**" to the "outputs" array in your turbo.json for the build task.
+
+3. The build command did not complete successfully. Check the build logs above for errors.
+
+
+=== Sunagatov/Iced-Latte-Frontend (exit 1)
+/preflight/deploy-risk-predictor/dataset/work/pf-sunagatov-iced-latte-frontend
+
+Searching for existing projects…
+! This is the project’s first deployment, so it will go to production.
+
+  Detected Next.js (Build Command: next build, Output Directory: Next.js default)
+
+✓ Created         gnanasirikk-7629s-projects/pf-sunagatov-iced-latte-frontend
+> Connecting GitHub repository: https://github.com/Sunagatov/Iced-Latte-Frontend
+Error: Failed to connect the GitHub repository Sunagatov/Iced-Latte-Frontend.
+Error: You need admin or write access to the repository "Iced-Latte-Frontend" to link it. (400)
+Deploying gnanasirikk-7629s-projects/pf-sunagatov-iced-latte-frontend
+Uploading [--------------------] (0.0B/1.3MB)
+Uploading [=====---------------] (336.0KB/1.3MB)
+Uploading [==========----------] (656.0KB/1.3MB)
+Uploading [===============-----] (976.0KB/1.3MB)
+Uploading [====================] (1.3MB/1.3MB)
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-sunagatov-iced-latte-frontend/8fPvjB6H5MfuvPFDmbJ2hHTEUYhh
+  Production      https://pf-sunagatov-iced-latte-frontend-210uymzgl.vercel.app
+Building…
+Error: /vercel/path0/.agents/skills/accessibility is not a valid symlink
+
+
+=== zeal422/videoh (exit 1)
+
+npm error Override without name: @typescript-eslint/typescript-estree>minimatch
+npm error A complete log of this run can be found in: /Users/gnanasiri/.npm/_logs/2026-12-01T08_15_52_431Z-debug-0.log
+
+
+=== fluke-suphanut/silpakorn-ai (exit 1)
+enerating static pages (3/7)
+Generating static pages (5/7)
+✓ Generating static pages (7/7)
+Finalizing page optimization ...
+Collecting build traces ...
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      131 B         102 kB
+├ ○ /_not-found                            994 B         103 kB
+├ ○ /about                                 131 B         102 kB
+└ ○ /contact                               131 B         102 kB
++ First Load JS shared by all             102 kB
+├ chunks/255-e3bf15caf1f1e0f9.js       45.7 kB
+├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB
+└ other shared chunks (total)           1.9 kB
+○  (Static)  prerendered as static content
+Traced Next.js server files in: 127.53ms
+Created all serverless functions in: 201.759ms
+Collected static files (public/, static/, .next/static): 6.821ms
+Build Completed in /vercel/output [40s]
+Deploying outputs...
+Build cache cleared after a dependency security block. Redeploy to build with a clean cache.
+Vulnerable version of Next.js detected, please update immediately. Learn More: https://vercel.link/CVE-2025-66478
+Error: Vulnerable version of Next.js detected, please update immediately.
+
+
+=== fluke-suphanut/silpakorn-ai (exit null)
+https://pf-fluke-suphanut-silpakorn-3xm7x30f1.vercel.app
+Vercel CLI 68.2.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-fluke-suphanut-silpakorn-ai
+
+Searching for existing projects…
+
+✓ Linked          gnanasirikk-7629s-projects/pf-fluke-suphanut-silpakorn-ai
+Deploying gnanasirikk-7629s-projects/pf-fluke-suphanut-silpakorn-ai
+Uploading [--------------------] (0.0B/58.8KB)
+Uploading [=====---------------] (16.0KB/58.8KB)
+Uploading [==========----------] (32.0KB/58.8KB)
+Uploading [================----] (48.0KB/58.8KB)
+Uploading [====================] (58.8KB/58.8KB)
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-fluke-suphanut-silpakorn-ai/H1uUaCgtVmz2M5pTc5eugoGrQUY3
+  Preview         https://pf-fluke-suphanut-silpakorn-3xm7x30f1.vercel.app
+Building…
+
+
+=== rocky-linux/rockylinux.org (exit null)
+https://pf-rocky-linux-rockylinux-dviiypuuw-gnanasirikk-7629s-projects.vercel.app
+Vercel CLI 68.2.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-rocky-linux-rockylinux-org
+
+Searching for existing projects…
+
+✓ Linked          gnanasirikk-7629s-projects/pf-rocky-linux-rockylinux-org
+Deploying gnanasirikk-7629s-projects/pf-rocky-linux-rockylinux-org
+Uploading [--------------------] (0.0B/8MB)
+Uploading [=====---------------] (2.0MB/8MB)
+Uploading [==========----------] (4.0MB/8MB)
+Uploading [===============-----] (6.0MB/8MB)
+Uploading [====================] (8.0MB/8MB)
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-rocky-linux-rockylinux-org/8e9WxDcYoLGrrVdZeErTFNsMF1tu
+  Preview         https://pf-rocky-linux-rockylinux-dviiypuuw-gnanasirikk-7629s-projects.vercel.app
+Building…
+Building…
+
+
+=== nturl/topsail-bridge (exit 1)
+
+Vercel CLI 68.2.0
+Loading teams…
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-nturl-topsail-bridge
+
+Searching for existing projects…
+
+✓ Linked          gnanasirikk-7629s-projects/pf-nturl-topsail-bridge
+Deploying gnanasirikk-7629s-projects/pf-nturl-topsail-bridge
+Error: Hobby accounts are limited to daily cron jobs. This cron expression (*/30 * * * *) would run more than once per day. Upgrade to the Pro plan to unlock all Cron Jobs features on Vercel.
+Learn More: https://vercel.link/3Fpeeb1
+
+
+=== leoon-hu/jiaci (exit null)
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-leoon-hu-jiaci
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-leoon-hu-jiaci
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-leoon-hu-jiaci/9LhSPCEGUob98xE7tqdGSKwf6Q4v
+  Preview         https://pf-leoon-hu-jiaci-fezv7m8m3-gnanasirikk-7629s-projects.vercel.app
+
+
+=== tejasM17/ghost-dev (exit 1)
+ null,
+    "environment": "preview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_GJNQ53LEb9CSS3L4FJQNHyRXcLjZ",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"npm run build\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect pf-tejasm17-ghost-kj9bij0hg-gnanasirikk-7629s-projects.vercel.app --logs --cwd dataset/work/pf-tejasm17-ghost-dev",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --cwd dataset/work/pf-tejasm17-ghost-dev",
+      "when": "retry deploy"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-tejasm17-ghost-dev
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-tejasm17-ghost-dev
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-tejasm17-ghost-dev/GJNQ53LEb9CSS3L4FJQNHyRXcLjZ
+  Preview         https://pf-tejasm17-ghost-kj9bij0hg-gnanasirikk-7629s-projects.vercel.app
+
+
+=== diegocoxta/sites (exit 1)
+get": null,
+    "environment": "preview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_81o19Gs2cJD6tsBEG6LAL5URk5Ew",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"yarn run build\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect pf-diegocoxta-sites-fpf5lq10f-gnanasirikk-7629s-projects.vercel.app --logs --cwd dataset/work/pf-diegocoxta-sites",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --cwd dataset/work/pf-diegocoxta-sites",
+      "when": "retry deploy"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-diegocoxta-sites
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-diegocoxta-sites
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-diegocoxta-sites/81o19Gs2cJD6tsBEG6LAL5URk5Ew
+  Preview         https://pf-diegocoxta-sites-fpf5lq10f-gnanasirikk-7629s-projects.vercel.app
+
+
+=== asia272/full-stack-e-commerce-website (exit 1)
+3/deployments/dpl_C2PfLcDrpE92K4w5q4Gp2XiHFPh2",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"npm run build\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect pf-asia272-full-stack-e-commerce-website-iti6thx6k.vercel.app --logs --cwd dataset/work/pf-asia272-full-stack-e-commerce-website",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --cwd dataset/work/pf-asia272-full-stack-e-commerce-website",
+      "when": "retry deploy"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-asia272-full-stack-e-commerce-website
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-asia272-full-stack-e-commerce-website
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-asia272-full-stack-e-commerce-website/C2PfLcDrpE92K4w5q4Gp2XiHFPh2
+  Preview         https://pf-asia272-full-stack-e-commerce-website-iti6thx6k.vercel.app
+
+
+=== nojusmorkunas/conatus (exit 1)
+eview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_GiRHPrQmH1BBtxYFhLBZJR7iJERu",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"npm run build\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect pf-nojusmorkunas-conatus-7p8m9jzdn-gnanasirikk-7629s-projects.vercel.app --logs --cwd dataset/work/pf-nojusmorkunas-conatus",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --cwd dataset/work/pf-nojusmorkunas-conatus",
+      "when": "retry deploy"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-nojusmorkunas-conatus
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-nojusmorkunas-conatus
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-nojusmorkunas-conatus/GiRHPrQmH1BBtxYFhLBZJR7iJERu
+  Preview         https://pf-nojusmorkunas-conatus-7p8m9jzdn-gnanasirikk-7629s-projects.vercel.app
+
+
+=== thealirazadev/woo-headless (exit 1)
+ "environment": "preview",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_9MoSAcDVr2uPHNmg8NnPzKPWp8zT",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "error": {
+      "name": "BUILD_ERROR",
+      "message": "Command \"npm run build\" exited with 1"
+    }
+  },
+  "next": [
+    {
+      "command": "vercel inspect pf-thealirazadev-woo-headless-isyj9pkzz.vercel.app --logs --cwd dataset/work/pf-thealirazadev-woo-headless",
+      "when": "read build logs"
+    },
+    {
+      "command": "vercel deploy --cwd dataset/work/pf-thealirazadev-woo-headless",
+      "when": "retry deploy"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-thealirazadev-woo-headless
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-thealirazadev-woo-headless
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-thealirazadev-woo-headless/9MoSAcDVr2uPHNmg8NnPzKPWp8zT
+  Preview         https://pf-thealirazadev-woo-headless-isyj9pkzz.vercel.app
+
+
+=== saitarrun/LeetMap-Pro (exit 1)
+ge": "Could not confirm the status of deployment dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy. The deployment may still complete. Run 'vercel inspect dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy' to check its status.",
+  "data": {
+    "remote": "may_continue",
+    "deploymentId": "dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy"
+  },
+  "next": [
+    {
+      "command": "vercel inspect dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy --cwd dataset/work/pf-saitarrun-leetmap-pro",
+      "when": "check deployment status"
+    }
+  ]
+}
+
+<claude-code-hint v="1" type="plugin" value="vercel@claude-plugins-official" />
+
+  Directory       ~/Documents/preflight/deploy-risk-predictor/dataset/work/pf-saitarrun-leetmap-pro
+
+
+✓ Linked          gnanasirikk-7629s-projects/pf-saitarrun-leetmap-pro
+Uploading…
+  Inspect         https://vercel.com/gnanasirikk-7629s-projects/pf-saitarrun-leetmap-pro/FEQsgN4oTM9YLBgzBHBsMf2NgyJy
+  Preview         https://pf-saitarrun-leetmap-onkr0nszu-gnanasirikk-7629s-projects.vercel.app
+Queued… (uploading 6.6s)
+Building… (queued 1.9s)
+Error: Could not confirm the status of deployment dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy. The deployment may still complete. Run 'vercel inspect dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy' to check its status.
+

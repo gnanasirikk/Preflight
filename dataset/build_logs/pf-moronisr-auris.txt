@@ -1,0 +1,117 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-moronisr-auris-ksodg5r4h-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T08:09:26.066Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T08:09:26.067Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T08:09:26.079Z  Retrieving list of deployment files...
+2026-12-01T08:09:26.188Z  Previous build caches not available.
+2026-12-01T08:09:26.422Z  Concatenating deployment archive files...
+2026-12-01T08:09:26.423Z  Extracting deployment files...
+2026-12-01T08:09:26.790Z  Extracted 161 deployment files...
+2026-12-01T08:09:27.760Z  Running "vercel build"
+2026-12-01T08:09:27.771Z  Vercel CLI 66.6.0
+2026-12-01T08:09:28.153Z  Installing dependencies...
+2026-12-01T08:09:28.838Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:09:36.439Z  
+2026-12-01T08:09:36.440Z  added 83 packages in 8s
+2026-12-01T08:09:36.440Z  
+2026-12-01T08:09:36.440Z  11 packages are looking for funding
+2026-12-01T08:09:36.441Z  run `npm fund` for details
+2026-12-01T08:09:36.488Z  Detected Next.js version: 16.4.6
+2026-12-01T08:09:36.507Z  Running "npm run build"
+2026-12-01T08:09:36.644Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:09:36.668Z  
+2026-12-01T08:09:36.669Z  > auris@0.1.0 build
+2026-12-01T08:09:36.669Z  > next build
+2026-12-01T08:09:36.669Z  
+2026-12-01T08:09:37.106Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-12-01T08:09:37.183Z  Applying modifyConfig from Vercel
+2026-12-01T08:09:37.188Z  ✓ Running next.config took 81ms
+2026-12-01T08:09:37.269Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T08:09:37.269Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T08:09:37.270Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T08:09:37.270Z  https://nextjs.org/telemetry
+2026-12-01T08:09:37.270Z  
+2026-12-01T08:09:37.306Z  
+2026-12-01T08:09:37.344Z  Creating an optimized production build ...
+2026-12-01T08:09:50.567Z  ✓ Compiled successfully in 13.2s
+2026-12-01T08:09:50.575Z  Running TypeScript ...
+2026-12-01T08:10:03.412Z  Finished TypeScript in 12.8s ...
+2026-12-01T08:10:03.415Z  Collecting page data using 1 worker ...
+2026-12-01T08:10:04.367Z  Generating static pages using 1 worker (0/35) ...
+2026-12-01T08:10:04.580Z  Generating static pages using 1 worker (8/35)
+2026-12-01T08:10:04.646Z  Generating static pages using 1 worker (17/35)
+2026-12-01T08:10:04.783Z  Generating static pages using 1 worker (26/35)
+2026-12-01T08:10:04.942Z  ✓ Generating static pages using 1 worker (35/35) in 574ms
+2026-12-01T08:10:04.949Z  Finalizing page optimization ...
+2026-12-01T08:10:05.065Z  Running onBuildComplete from Vercel
+2026-12-01T08:10:05.181Z  
+2026-12-01T08:10:05.183Z  Route (app)
+2026-12-01T08:10:05.183Z  ┌ ƒ /
+2026-12-01T08:10:05.184Z  ├ ○ /_not-found
+2026-12-01T08:10:05.184Z  ├ ƒ /[slug]
+2026-12-01T08:10:05.184Z  ├ ƒ /admin
+2026-12-01T08:10:05.184Z  ├ ƒ /api/admin
+2026-12-01T08:10:05.184Z  ├ ƒ /api/agendar
+2026-12-01T08:10:05.184Z  ├ ƒ /api/assinatura
+2026-12-01T08:10:05.184Z  ├ ƒ /api/assinatura/webhook
+2026-12-01T08:10:05.184Z  ├ ƒ /api/pagamento/cancelar-paciente
+2026-12-01T08:10:05.184Z  ├ ƒ /api/pagamento/cartao
+2026-12-01T08:10:05.184Z  ├ ƒ /api/pagamento/chave-publica
+2026-12-01T08:10:05.184Z  ├ ƒ /api/pagamento/conferir
+2026-12-01T08:10:05.185Z  ├ ƒ /api/pagamento/conta
+2026-12-01T08:10:05.185Z  ├ ƒ /api/pagamento/criar
+2026-12-01T08:10:05.185Z  ├ ƒ /api/pagamento/devolver
+2026-12-01T08:10:05.185Z  ├ ƒ /api/pagamento/mp/conectar
+2026-12-01T08:10:05.186Z  ├ ƒ /api/pagamento/mp/retorno
+2026-12-01T08:10:05.186Z  ├ ƒ /api/pagamento/verificar
+2026-12-01T08:10:05.186Z  ├ ƒ /api/pagamento/webhook
+2026-12-01T08:10:05.186Z  ├ ƒ /api/pagina/[slug]
+2026-12-01T08:10:05.186Z  ├ ƒ /api/processar
+2026-12-01T08:10:05.187Z  ├ ƒ /api/teleconsulta/escolha
+2026-12-01T08:10:05.187Z  ├ ƒ /api/turn
+2026-12-01T08:10:05.187Z  ├ ƒ /api/whatsapp
+2026-12-01T08:10:05.187Z  ├ ƒ /api/whatsapp/lembretes
+2026-12-01T08:10:05.187Z  ├ ○ /apple-icon.png
+2026-12-01T08:10:05.187Z  ├ ○ /assinatura
+2026-12-01T08:10:05.187Z  ├ ƒ /auth/callback
+2026-12-01T08:10:05.187Z  ├ ƒ /auth/confirm
+2026-12-01T08:10:05.187Z  ├ ○ /auth/confirmar
+2026-12-01T08:10:05.187Z  ├ ƒ /auth/google
+2026-12-01T08:10:05.188Z  ├ ƒ /auth/google/iniciar
+2026-12-01T08:10:05.188Z  ├ ○ /conheca
+2026-12-01T08:10:05.188Z  ├ ƒ /dia
+2026-12-01T08:10:05.188Z  ├ ○ /financas
+2026-12-01T08:10:05.188Z  ├ ○ /ia
+2026-12-01T08:10:05.188Z  ├ ○ /icon.svg
+2026-12-01T08:10:05.188Z  ├ ○ /login
+2026-12-01T08:10:05.188Z  ├ ○ /nova-senha
+2026-12-01T08:10:05.188Z  ├ ○ /novo
+2026-12-01T08:10:05.188Z  ├ ○ /opengraph-image.png
+2026-12-01T08:10:05.188Z  ├ ƒ /p/[codigo]
+2026-12-01T08:10:05.188Z  ├ ○ /perfil
+2026-12-01T08:10:05.188Z  ├ ƒ /presencial
+2026-12-01T08:10:05.189Z  ├ ○ /privacidade
+2026-12-01T08:10:05.189Z  ├ ƒ /registro/[id]
+2026-12-01T08:10:05.189Z  ├ ƒ /registro/[id]/assinar
+2026-12-01T08:10:05.189Z  ├ ƒ /registro/[id]/documentos
+2026-12-01T08:10:05.189Z  ├ ƒ /registro/[id]/receita
+2026-12-01T08:10:05.189Z  ├ ƒ /t/[codigo]
+2026-12-01T08:10:05.189Z  ├ ƒ /t/[codigo]/ajuda
+2026-12-01T08:10:05.189Z  ├ ○ /teleconsultas
+2026-12-01T08:10:05.190Z  ├ ƒ /teleconsultas/[id]
+2026-12-01T08:10:05.190Z  └ ○ /termos
+2026-12-01T08:10:05.190Z  
+2026-12-01T08:10:05.190Z  
+2026-12-01T08:10:05.190Z  ƒ Proxy (Middleware)
+2026-12-01T08:10:05.190Z  
+2026-12-01T08:10:05.190Z  ○  (Static)   prerendered as static content
+2026-12-01T08:10:05.190Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T08:10:05.190Z  
+2026-12-01T08:10:05.667Z  Build Completed in /vercel/output [38s]
+2026-12-01T08:10:05.697Z  Deploying outputs...
+2026-12-01T08:10:12.791Z  Deployment completed
+2026-12-01T08:10:12.794Z  Creating build cache...
+2026-12-01T08:10:21.624Z  Created build cache: 9s
+2026-12-01T08:10:21.624Z  Uploading build cache [214.00 MB]
+2026-12-01T08:10:25.825Z  Build cache uploaded: 4.201s
+status	● Ready

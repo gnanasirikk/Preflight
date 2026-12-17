@@ -1,0 +1,103 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-fluxnimbusai-tanda-miniapp-n5hwal2cc.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T07:47:29.741Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T07:47:29.742Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T07:47:29.764Z  Retrieving list of deployment files...
+2026-12-01T07:47:29.892Z  Previous build caches not available.
+2026-12-01T07:47:30.109Z  Concatenating deployment archive files...
+2026-12-01T07:47:30.110Z  Extracting deployment files...
+2026-12-01T07:47:30.646Z  Extracted 266 deployment files...
+2026-12-01T07:47:31.898Z  Running "vercel build"
+2026-12-01T07:47:31.916Z  Vercel CLI 66.6.0
+2026-12-01T07:47:32.396Z  Installing dependencies...
+2026-12-01T07:47:33.314Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:47:42.788Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-12-01T07:47:50.837Z  
+2026-12-01T07:47:50.837Z  added 524 packages in 18s
+2026-12-01T07:47:50.838Z  
+2026-12-01T07:47:50.838Z  177 packages are looking for funding
+2026-12-01T07:47:50.838Z  run `npm fund` for details
+2026-12-01T07:47:51.053Z  Detected Next.js version: 15.5.29
+2026-12-01T07:47:51.063Z  Running "npm run build"
+2026-12-01T07:47:51.242Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:47:51.270Z  
+2026-12-01T07:47:51.271Z  > @worldcoin/next-15-template@0.1.0 build
+2026-12-01T07:47:51.271Z  > next build
+2026-12-01T07:47:51.271Z  
+2026-12-01T07:47:52.487Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T07:47:52.487Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T07:47:52.487Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T07:47:52.487Z  https://nextjs.org/telemetry
+2026-12-01T07:47:52.488Z  
+2026-12-01T07:47:52.640Z  ▲ Next.js 15.5.29
+2026-12-01T07:47:52.641Z  
+2026-12-01T07:47:52.704Z  Creating an optimized production build ...
+2026-12-01T07:48:48.598Z  ✓ Compiled successfully in 51s
+2026-12-01T07:48:48.603Z  Linting and checking validity of types ...
+2026-12-01T07:48:59.491Z  
+2026-12-01T07:48:59.492Z  ./src/app/bill/[address]/__tests__/billProfile.golden.test.tsx
+2026-12-01T07:48:59.493Z  34:5  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+2026-12-01T07:48:59.493Z  
+2026-12-01T07:48:59.493Z  ./src/lib/rpSignatureGuard.ts
+2026-12-01T07:48:59.493Z  91:3  Warning: Unused eslint-disable directive (no problems were reported from 'no-control-regex').
+2026-12-01T07:48:59.493Z  
+2026-12-01T07:48:59.494Z  info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+2026-12-01T07:49:09.568Z  Collecting page data ...
+2026-12-01T07:49:13.030Z  Generating static pages (0/17) ...
+2026-12-01T07:49:14.216Z  Generating static pages (4/17)
+2026-12-01T07:49:14.217Z  Generating static pages (8/17)
+2026-12-01T07:49:14.594Z  Generating static pages (12/17)
+2026-12-01T07:49:14.595Z  ✓ Generating static pages (17/17)
+2026-12-01T07:49:14.957Z  Finalizing page optimization ...
+2026-12-01T07:49:14.960Z  Collecting build traces ...
+2026-12-01T07:49:41.744Z  
+2026-12-01T07:49:41.750Z  Route (app)                                 Size  First Load JS
+2026-12-01T07:49:41.750Z  ┌ ƒ /                                    4.58 kB         158 kB
+2026-12-01T07:49:41.751Z  ├ ƒ /_not-found                            178 B         103 kB
+2026-12-01T07:49:41.751Z  ├ ƒ /api/auth/[...nextauth]                178 B         103 kB
+2026-12-01T07:49:41.751Z  ├ ƒ /api/bill-status                       178 B         103 kB
+2026-12-01T07:49:41.751Z  ├ ƒ /api/bill-status/[hash]                178 B         103 kB
+2026-12-01T07:49:41.752Z  ├ ƒ /api/bills-for                         178 B         103 kB
+2026-12-01T07:49:41.752Z  ├ ƒ /api/chain-direct                      178 B         103 kB
+2026-12-01T07:49:41.752Z  ├ ƒ /api/claims                            178 B         103 kB
+2026-12-01T07:49:41.752Z  ├ ƒ /api/initiate-payment                  178 B         103 kB
+2026-12-01T07:49:41.753Z  ├ ƒ /api/live-status                       178 B         103 kB
+2026-12-01T07:49:41.753Z  ├ ƒ /api/notify                            178 B         103 kB
+2026-12-01T07:49:41.754Z  ├ ƒ /api/rp-signature                      178 B         103 kB
+2026-12-01T07:49:41.754Z  ├ ƒ /api/seat-grants                       178 B         103 kB
+2026-12-01T07:49:41.755Z  ├ ƒ /api/settlements                       178 B         103 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /api/track                             178 B         103 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /api/v2/minikit/transaction/[hash]     178 B         103 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /api/verify-proof                      178 B         103 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /bill/[address]                      4.16 kB         416 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /bills                               3.17 kB         295 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /bills/[id]                          5.54 kB         322 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /create                                 6 kB         217 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /explorer                              168 B         112 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /home                                5.21 kB         423 kB
+2026-12-01T07:49:41.756Z  ├ ○ /manifest.webmanifest                  178 B         103 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /privacy                               173 B         106 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /profile                             6.75 kB         155 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /proofs                              1.64 kB         217 kB
+2026-12-01T07:49:41.756Z  ├ ƒ /settlements                           178 B         103 kB
+2026-12-01T07:49:41.756Z  └ ƒ /terms                                 173 B         106 kB
+2026-12-01T07:49:41.756Z  + First Load JS shared by all             103 kB
+2026-12-01T07:49:41.756Z  ├ chunks/1255-0b424b3f247999cc.js      46.3 kB
+2026-12-01T07:49:41.756Z  ├ chunks/4bd1b696-100b9d70ed4e49c1.js  54.2 kB
+2026-12-01T07:49:41.756Z  └ other shared chunks (total)          2.04 kB
+2026-12-01T07:49:41.756Z  
+2026-12-01T07:49:41.757Z  
+2026-12-01T07:49:41.757Z  ○  (Static)   prerendered as static content
+2026-12-01T07:49:41.757Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T07:49:41.758Z  
+2026-12-01T07:49:42.032Z  Traced Next.js server files in: 104.674ms
+2026-12-01T07:49:42.396Z  Created all serverless functions in: 363.139ms
+2026-12-01T07:49:42.424Z  Collected static files (public/, static/, .next/static): 11.535ms
+2026-12-01T07:49:42.634Z  Build Completed in /vercel/output [2m]
+2026-12-01T07:49:42.669Z  Deploying outputs...
+2026-12-01T07:49:47.752Z  Deployment completed
+2026-12-01T07:49:47.758Z  Creating build cache...
+2026-12-01T07:50:07.818Z  Created build cache: 20s
+2026-12-01T07:50:07.818Z  Uploading build cache [188.71 MB]
+2026-12-01T07:50:11.428Z  Build cache uploaded: 3.610s
+status	● Ready

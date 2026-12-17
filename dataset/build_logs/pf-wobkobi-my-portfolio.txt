@@ -1,0 +1,102 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-wobkobi-my-portfolio-l6w9wir61-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T07:39:08.835Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T07:39:08.835Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T07:39:08.852Z  Retrieving list of deployment files...
+2026-12-01T07:39:08.979Z  Previous build caches not available.
+2026-12-01T07:39:09.187Z  Concatenating deployment archive files...
+2026-12-01T07:39:09.187Z  Extracting deployment files...
+2026-12-01T07:39:09.450Z  Extracted 53 deployment files...
+2026-12-01T07:39:10.564Z  Running "vercel build"
+2026-12-01T07:39:10.575Z  Vercel CLI 66.6.0
+2026-12-01T07:39:10.929Z  Warning: Due to "engines": { "node": "24.x" } in your `package.json` file, the Node.js Version defined in your Project Settings ("26.x") will not apply, Node.js Version "24.x" will be used instead. Learn More: https://vercel.link/node-version
+2026-12-01T07:39:10.947Z  Installing dependencies...
+2026-12-01T07:39:11.645Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:39:24.041Z  
+2026-12-01T07:39:24.041Z  > my-portfolio@1.9.0 prepare
+2026-12-01T07:39:24.041Z  > simple-git-hooks
+2026-12-01T07:39:24.041Z  
+2026-12-01T07:39:24.102Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.102Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.103Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.103Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.104Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.104Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.104Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.105Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.105Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.105Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.105Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.106Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.106Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.107Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.108Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.108Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.108Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.108Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.108Z  [INFO] No `.git` root folder found, skipping
+2026-12-01T07:39:24.582Z  
+2026-12-01T07:39:24.582Z  added 435 packages in 13s
+2026-12-01T07:39:24.582Z  
+2026-12-01T07:39:24.582Z  163 packages are looking for funding
+2026-12-01T07:39:24.583Z  run `npm fund` for details
+2026-12-01T07:39:24.616Z  Detected Next.js version: 16.4.6
+2026-12-01T07:39:24.632Z  Running "npm run build"
+2026-12-01T07:39:24.751Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:39:24.773Z  
+2026-12-01T07:39:24.773Z  > my-portfolio@1.9.0 build
+2026-12-01T07:39:24.773Z  > next build
+2026-12-01T07:39:24.773Z  
+2026-12-01T07:39:25.555Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-12-01T07:39:25.765Z  Applying modifyConfig from Vercel
+2026-12-01T07:39:25.773Z  ✓ Running next.config.ts took 218ms
+2026-12-01T07:39:26.130Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T07:39:26.130Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T07:39:26.130Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T07:39:26.130Z  https://nextjs.org/telemetry
+2026-12-01T07:39:26.130Z  
+2026-12-01T07:39:26.239Z  - Experiments (use with caution):
+2026-12-01T07:39:26.239Z  · optimizePackageImports
+2026-12-01T07:39:26.239Z  
+2026-12-01T07:39:26.289Z  Creating an optimized production build ...
+2026-12-01T07:39:36.265Z  ✓ Compiled successfully in 9.9s
+2026-12-01T07:39:36.279Z  Running TypeScript ...
+2026-12-01T07:39:41.393Z  Finished TypeScript in 5.1s ...
+2026-12-01T07:39:41.398Z  Collecting page data using 1 worker ...
+2026-12-01T07:39:42.109Z  Generating static pages using 1 worker (0/6) ...
+2026-12-01T07:39:42.142Z  Generating static pages using 1 worker (1/6)
+2026-12-01T07:39:42.421Z  Generating static pages using 1 worker (2/6)
+2026-12-01T07:39:42.502Z  Generating static pages using 1 worker (4/6)
+2026-12-01T07:39:42.503Z  ✓ Generating static pages using 1 worker (6/6) in 394ms
+2026-12-01T07:39:42.514Z  Finalizing page optimization ...
+2026-12-01T07:39:42.572Z  Running onBuildComplete from Vercel
+2026-12-01T07:39:42.638Z  Warning: Due to "engines": { "node": "24.x" } in your `package.json` file, the Node.js Version defined in your Project Settings ("26.x") will not apply, Node.js Version "24.x" will be used instead. Learn More: https://vercel.link/node-version
+2026-12-01T07:39:42.901Z  
+2026-12-01T07:39:42.905Z  Route (app)
+2026-12-01T07:39:42.905Z  ┌ ○ /
+2026-12-01T07:39:42.905Z  ├ ○ /_not-found
+2026-12-01T07:39:42.905Z  ├ ƒ /api/email
+2026-12-01T07:39:42.905Z  ├ ○ /robots.txt
+2026-12-01T07:39:42.906Z  └ ○ /sitemap.xml
+2026-12-01T07:39:42.906Z  
+2026-12-01T07:39:42.906Z  
+2026-12-01T07:39:42.906Z  ○  (Static)   prerendered as static content
+2026-12-01T07:39:42.906Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T07:39:42.906Z  
+2026-12-01T07:39:43.202Z  Build Completed in /vercel/output [32s]
+2026-12-01T07:39:43.235Z  Deploying outputs...
+2026-12-01T07:39:48.074Z  Deployment completed
+2026-12-01T07:39:48.080Z  Creating build cache...
+2026-12-01T07:40:04.881Z  Created build cache: 17s
+2026-12-01T07:40:04.882Z  Uploading build cache [167.74 MB]
+2026-12-01T07:40:08.304Z  Build cache uploaded: 3.422s
+status	● Ready

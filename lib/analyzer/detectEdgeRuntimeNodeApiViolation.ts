@@ -39,5 +39,7 @@ export function detectEdgeRuntimeNodeApiViolation(sourceFile: SourceFile): Findi
 export function runTest(filePath: string) {
   const project = new Project();
   const sourceFile = project.addSourceFileAtPath(filePath);
-  console.log(JSON.stringify(detectEdgeRuntimeNodeApiViolation(sourceFile), null, 2));
+  const out = detectEdgeRuntimeNodeApiViolation(sourceFile);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

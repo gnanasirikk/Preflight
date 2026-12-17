@@ -1,0 +1,299 @@
+
+== AN-maz/assetlens
+scanned 26 files, 5 issues, deploying...
+outcome: success (1/65)
+
+== AdityaKodez/trazo
+scanned 104 files, 3 issues, deploying...
+outcome: success (2/65)
+
+== Akshat-Gurnani/local-orbit
+scanned 40 files, 24 issues, deploying...
+outcome: success (3/65)
+
+== Andrii-Mitko/zadachnik-next_js
+scanned 16 files, 0 issues, deploying...
+outcome: success (4/65)
+
+== BosEriko/life
+scanned 207 files, 1 issues, deploying...
+outcome: success (5/65)
+
+== Exmachia/Sinagua
+scanned 62 files, 5 issues, deploying...
+outcome: success (6/65)
+
+== FluxNimbusAi/tanda-miniapp
+scanned 425 files, 174 issues, deploying...
+outcome: success (7/65)
+
+== Gilmore3088/PathTwoFI
+scanned 101 files, 19 issues, deploying...
+outcome: success (8/65)
+
+== Gilmore3088/v3-jamesgilmore.xyz
+scanned 43 files, 12 issues, deploying...
+outcome: failed (9/65)
+
+== GrayJS/pipedeck
+scanned 78 files, 29 issues, deploying...
+outcome: success (10/65)
+
+== IainMosima/spaceflix
+scanned 123 files, 11 issues, deploying...
+outcome: success (11/65)
+
+== Joeboontoub/jojocode-portfolio
+scanned 17 files, 2 issues, deploying...
+outcome: success (12/65)
+
+== K-dubey09/aero
+scanned 229 files, 88 issues, deploying...
+outcome: success (13/65)
+
+== Khalidabdi1/factory
+scanned 86 files, 0 issues, deploying...
+outcome: success (14/65)
+
+== Martikk/plenum
+scanned 126 files, 3 issues, deploying...
+outcome: success (15/65)
+
+== Owen-Wangg/AgentVault
+scanned 389 files, 52 issues, deploying...
+outcome: success (16/65)
+
+== Rafael-TOZATO/rafael-tozato-portfolio-dev
+scanned 4 files, 0 issues, deploying...
+outcome: success (17/65)
+
+== Rumahkodingku/ravika-pos
+skip: Command failed: git clone --depth 1 https://github.com/Rumahkodingku/ravika-pos.git dataset/work/pf-rumahkodingku-ravika-pos
+
+== Sagudelo01/scryer
+scanned 51 files, 0 issues, deploying...
+outcome: success (18/65)
+
+== SophiaScherer/portfolio
+scanned 58 files, 3 issues, deploying...
+outcome: success (19/65)
+
+== TheVicky1/Pact_OS
+scanned 641 files, 27 issues, deploying...
+outcome: success (20/65)
+
+== Vertexvis/collaboration-demo
+scanned 33 files, 3 issues, deploying...
+outcome: success (21/65)
+
+== Yeezy2277/portfolio-hub
+scanned 24 files, 2 issues, deploying...
+outcome: success (22/65)
+
+== Zach-Fogle/TableTap-MVP
+scanned 32 files, 2 issues, deploying...
+outcome: success (23/65)
+
+== alanfrigo/pixel-studio
+scanned 475 files, 104 issues, deploying...
+outcome: success (24/65)
+
+== anshk1234/MEDUCID
+scanned 52 files, 19 issues, deploying...
+outcome: success (25/65)
+
+== bsjuuny/today-signal
+scanned 27 files, 9 issues, deploying...
+outcome: success (26/65)
+
+== cdklabs/cdk-nextjs
+scanned 482 files, 56 issues, deploying...
+outcome: failed (27/65)
+
+== ch-bas/threejs-sims-house-builder
+scanned 1835 files, 18 issues, deploying...
+outcome: success (28/65)
+
+== codebrise/website
+scanned 132 files, 0 issues, deploying...
+outcome: success (29/65)
+
+== codexlin/UnoRAG
+scanned 623 files, 250 issues, deploying...
+outcome: success (30/65)
+
+== curogihu/public-ohisama-portal
+scanned 77 files, 7 issues, deploying...
+outcome: success (31/65)
+
+== filan214/AIFinanceTracker
+scanned 161 files, 14 issues, deploying...
+outcome: success (32/65)
+
+== focusontec/finance-calc
+scanned 54 files, 0 issues, deploying...
+outcome: success (33/65)
+
+== forbiddenlink/codecraft-dev
+scanned 271 files, 12 issues, deploying...
+outcome: success (34/65)
+
+== geeks-accelerator/in-bed-ai
+scanned 277 files, 12 issues, deploying...
+outcome: failed (35/65)
+
+== gfazioli/next-app-nextra-template
+scanned 71 files, 3 issues, deploying...
+outcome: success (36/65)
+
+== heroui-inc/tailwind-variants-docs
+scanned 89 files, 2 issues, deploying...
+outcome: success (37/65)
+
+== huybuidac/shadcn-datetime-picker
+scanned 25 files, 1 issues, deploying...
+outcome: failed (38/65)
+
+== itsoumya-d/ContentForge-AI
+scanned 99 files, 6 issues, deploying...
+outcome: success (39/65)
+
+== joshuadeguzman/gemini_photobooth
+scanned 91 files, 3 issues, deploying...
+outcome: success (40/65)
+
+== justjavac/glitch-token
+scanned 50 files, 2 issues, deploying...
+outcome: success (41/65)
+
+== kumailrizvi890/Pulse-Find
+scanned 225 files, 7 issues, deploying...
+outcome: success (42/65)
+
+== liyupi/ai-model-world
+scanned 155 files, 27 issues, deploying...
+outcome: success (43/65)
+
+== matheusmongarde/pega-oferta
+scanned 137 files, 46 issues, deploying...
+outcome: success (44/65)
+
+== mehatab/fettle
+scanned 20 files, 0 issues, deploying...
+outcome: failed (45/65)
+
+== moronisr/auris
+skip: Command failed: git clone --depth 1 https://github.com/moronisr/auris.git dataset/work/pf-moronisr-auris
+
+== nalutbae/peace-profile
+skip: Command failed: git clone --depth 1 https://github.com/nalutbae/peace-profile.git dataset/work/pf-nalutbae-peace-profile
+
+== panda850819/pdzeng.com
+scanned 86 files, 1 issues, deploying...
+outcome: success (46/65)
+
+== php369/GoogleMaps-LinkFixer
+scanned 37 files, 14 issues, deploying...
+outcome: success (47/65)
+
+== pmyash911/cis-docker-baseline-case-study
+scanned 39 files, 1 issues, deploying...
+outcome: success (48/65)
+
+== prestonmecham01/pr-queue
+scanned 63 files, 1 issues, deploying...
+outcome: success (49/65)
+
+== pwillia7/sorant
+scanned 159 files, 12 issues, deploying...
+outcome: success (50/65)
+
+== pycolors-io/pycolors-starter-free
+scanned 57 files, 3 issues, deploying...
+outcome: success (51/65)
+
+== rajput-hemant/lipi
+scanned 111 files, 8 issues, deploying...
+outcome: failed (52/65)
+
+== saadshabir/personal-website
+scanned 28 files, 0 issues, deploying...
+outcome: success (53/65)
+
+== saitarrun/LeetMap-Pro
+scanned 81 files, 13 issues, deploying...
+CLI lost track of dpl_FEQsgN4oTM9YLBgzBHBsMf2NgyJy, waiting for it with vercel inspect...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== shutingyow/BEAT
+skip: Command failed: git clone --depth 1 https://github.com/shutingyow/BEAT.git dataset/work/pf-shutingyow-beat
+
+== soumya100/chatplus
+skip: Command failed: git clone --depth 1 https://github.com/soumya100/chatplus.git dataset/work/pf-soumya100-chatplus
+
+== spree/storefront
+skip: Command failed: git clone --depth 1 https://github.com/spree/storefront.git dataset/work/pf-spree-storefront
+
+== stiles/la-speed-cameras
+skip: Command failed: git clone --depth 1 https://github.com/stiles/la-speed-cameras.git dataset/work/pf-stiles-la-speed-cameras
+
+== takeisan24/invitation-studio
+skip: Command failed: git clone --depth 1 https://github.com/takeisan24/invitation-studio.git dataset/work/pf-takeisan24-invitation-studio
+
+== toddcooke/namechecker
+skip: Command failed: git clone --depth 1 https://github.com/toddcooke/namechecker.git dataset/work/pf-toddcooke-namechecker
+
+== vmnog/calendarcn
+skip: Command failed: git clone --depth 1 https://github.com/vmnog/calendarcn.git dataset/work/pf-vmnog-calendarcn
+
+== wobkobi/my-portfolio
+skip: Command failed: git clone --depth 1 https://github.com/wobkobi/my-portfolio.git dataset/work/pf-wobkobi-my-portfolio
+
+Done. 53 rows in dataset/dataset.csv
+
+== Rumahkodingku/ravika-pos
+skip: Command failed: git clone --depth 1 https://github.com/Rumahkodingku/ravika-pos.git dataset/work/pf-rumahkodingku-ravika-pos
+
+== moronisr/auris
+skip: Command failed: git clone --depth 1 https://github.com/moronisr/auris.git dataset/work/pf-moronisr-auris
+
+== nalutbae/peace-profile
+skip: Command failed: git clone --depth 1 https://github.com/nalutbae/peace-profile.git dataset/work/pf-nalutbae-peace-profile
+
+== saitarrun/LeetMap-Pro
+scanned 81 files, 13 issues, deploying...
+outcome: success (54/65)
+
+== shutingyow/BEAT
+scanned 55 files, 22 issues, deploying...
+outcome: success (55/65)
+
+== soumya100/chatplus
+scanned 184 files, 9 issues, deploying...
+outcome: success (56/65)
+
+== spree/storefront
+scanned 370 files, 23 issues, deploying...
+outcome: failed (57/65)
+
+== stiles/la-speed-cameras
+scanned 55 files, 3 issues, deploying...
+outcome: success (58/65)
+
+== takeisan24/invitation-studio
+scanned 51 files, 8 issues, deploying...
+outcome: success (59/65)
+
+== toddcooke/namechecker
+scanned 24 files, 5 issues, deploying...
+outcome: success (60/65)
+
+== vmnog/calendarcn
+scanned 354 files, 4 issues, deploying...
+outcome: success (61/65)
+
+== wobkobi/my-portfolio
+scanned 30 files, 5 issues, deploying...
+outcome: success (62/65)
+
+Done. 62 rows in dataset/dataset.csv

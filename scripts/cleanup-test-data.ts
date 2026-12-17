@@ -15,6 +15,7 @@ async function main() {
 
   for (const repo of staleRepos) {
     const scanIds = repo.scans.map((s) => s.id);
+    await prisma.deploymentOutcome.deleteMany({ where: { scanId: { in: scanIds } } });
     await prisma.issue.deleteMany({ where: { scanId: { in: scanIds } } });
     await prisma.scan.deleteMany({ where: { id: { in: scanIds } } });
     await prisma.repo.delete({ where: { id: repo.id } });

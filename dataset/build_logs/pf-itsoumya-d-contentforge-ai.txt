@@ -1,0 +1,83 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-itsoumya-d-contentforge-ce22htpxz-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T07:55:56.979Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T07:55:56.980Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T07:55:56.996Z  Retrieving list of deployment files...
+2026-12-01T07:55:57.113Z  Previous build caches not available.
+2026-12-01T07:55:57.335Z  Concatenating deployment archive files...
+2026-12-01T07:55:57.340Z  Extracting deployment files...
+2026-12-01T07:55:57.693Z  Extracted 123 deployment files...
+2026-12-01T07:55:58.904Z  Running "vercel build"
+2026-12-01T07:55:58.928Z  Vercel CLI 66.6.0
+2026-12-01T07:55:59.379Z  Installing dependencies...
+2026-12-01T07:56:00.352Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:56:21.733Z  
+2026-12-01T07:56:21.734Z  added 886 packages in 22s
+2026-12-01T07:56:21.734Z  
+2026-12-01T07:56:21.734Z  269 packages are looking for funding
+2026-12-01T07:56:21.735Z  run `npm fund` for details
+2026-12-01T07:56:21.736Z  npm warn install-scripts 4 packages have install scripts not yet covered by allowScripts:
+2026-12-01T07:56:21.737Z  npm warn install-scripts   @firebase/util@1.13.0 (postinstall: node ./postinstall.js)
+2026-12-01T07:56:21.737Z  npm warn install-scripts   protobufjs@7.5.4 (postinstall: node scripts/postinstall)
+2026-12-01T07:56:21.737Z  npm warn install-scripts   sharp@0.34.5 (install: node install/check.js || npm run build)
+2026-12-01T07:56:21.737Z  npm warn install-scripts   unrs-resolver@1.11.1 (postinstall: napi-postinstall unrs-resolver 1.11.1 check)
+2026-12-01T07:56:21.738Z  npm warn install-scripts
+2026-12-01T07:56:21.738Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-01T07:56:21.855Z  Detected Next.js version: 16.1.0
+2026-12-01T07:56:21.880Z  Running "npm run build"
+2026-12-01T07:56:22.026Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:56:22.046Z  
+2026-12-01T07:56:22.047Z  > sas@0.1.0 build
+2026-12-01T07:56:22.047Z  > next build
+2026-12-01T07:56:22.047Z  
+2026-12-01T07:56:23.379Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T07:56:23.379Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T07:56:23.380Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T07:56:23.380Z  https://nextjs.org/telemetry
+2026-12-01T07:56:23.380Z  
+2026-12-01T07:56:23.397Z  ▲ Next.js 16.1.0 (Turbopack)
+2026-12-01T07:56:23.398Z  
+2026-12-01T07:56:23.410Z  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-12-01T07:56:23.454Z  Creating an optimized production build ...
+2026-12-01T07:56:28.966Z  (node:142) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+2026-12-01T07:56:28.966Z  (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:56:52.464Z  ✓ Compiled successfully in 28.2s
+2026-12-01T07:56:52.476Z  Running TypeScript ...
+2026-12-01T07:57:03.190Z  Collecting page data using 1 worker ...
+2026-12-01T07:57:04.002Z  Generating static pages using 1 worker (0/12) ...
+2026-12-01T07:57:04.227Z  Generating static pages using 1 worker (3/12)
+2026-12-01T07:57:04.280Z  Generating static pages using 1 worker (6/12)
+2026-12-01T07:57:04.546Z  Generating static pages using 1 worker (9/12)
+2026-12-01T07:57:04.548Z  ✓ Generating static pages using 1 worker (12/12) in 545.5ms
+2026-12-01T07:57:04.554Z  Finalizing page optimization ...
+2026-12-01T07:57:04.559Z  
+2026-12-01T07:57:04.564Z  Route (app)
+2026-12-01T07:57:04.565Z  ┌ ○ /
+2026-12-01T07:57:04.565Z  ├ ○ /_not-found
+2026-12-01T07:57:04.566Z  ├ ƒ /api/chat
+2026-12-01T07:57:04.566Z  ├ ƒ /api/webhooks/stripe
+2026-12-01T07:57:04.566Z  ├ ƒ /dashboard
+2026-12-01T07:57:04.567Z  ├ ƒ /dashboard/documents/[id]
+2026-12-01T07:57:04.567Z  ├ ƒ /dashboard/documents/upload
+2026-12-01T07:57:04.567Z  ├ ƒ /dashboard/transform
+2026-12-01T07:57:04.567Z  ├ ○ /login
+2026-12-01T07:57:04.567Z  ├ ○ /pricing
+2026-12-01T07:57:04.567Z  └ ○ /signup
+2026-12-01T07:57:04.567Z  
+2026-12-01T07:57:04.567Z  
+2026-12-01T07:57:04.567Z  ƒ Proxy (Middleware)
+2026-12-01T07:57:04.567Z  
+2026-12-01T07:57:04.567Z  ○  (Static)   prerendered as static content
+2026-12-01T07:57:04.567Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T07:57:04.568Z  
+2026-12-01T07:57:05.317Z  Traced Next.js server files in: 112.32ms
+2026-12-01T07:57:06.299Z  Created all serverless functions in: 980.426ms
+2026-12-01T07:57:06.377Z  Collected static files (public/, static/, .next/static): 4.398ms
+2026-12-01T07:57:06.543Z  Build Completed in /vercel/output [1m]
+2026-12-01T07:57:06.592Z  Deploying outputs...
+2026-12-01T07:57:14.004Z  Deployment completed
+2026-12-01T07:57:14.008Z  Creating build cache...
+2026-12-01T07:57:32.979Z  Created build cache: 19s
+2026-12-01T07:57:32.979Z  Uploading build cache [214.57 MB]
+2026-12-01T07:57:35.046Z  Build cache uploaded: 2.067s
+status	● Ready

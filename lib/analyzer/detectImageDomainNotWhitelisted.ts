@@ -53,5 +53,7 @@ export function detectImageDomainNotWhitelisted(sourceFile: SourceFile, projectR
 export function runTest(filePath: string, projectRoot: string) {
   const project = new Project({ compilerOptions: { jsx: 4 } });
   const sourceFile = project.addSourceFileAtPath(filePath);
-  console.log(JSON.stringify(detectImageDomainNotWhitelisted(sourceFile, projectRoot), null, 2));
+  const out = detectImageDomainNotWhitelisted(sourceFile, projectRoot);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

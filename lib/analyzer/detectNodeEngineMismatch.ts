@@ -37,5 +37,7 @@ export function detectNodeEngineMismatch(projectRoot: string): Finding[] {
 }
 
 export function runTest(projectRoot: string) {
-  console.log(JSON.stringify(detectNodeEngineMismatch(projectRoot), null, 2));
+  const out = detectNodeEngineMismatch(projectRoot);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

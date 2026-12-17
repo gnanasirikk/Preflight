@@ -1,0 +1,76 @@
+recheck: removed 23 failed rows with no recorded reason (backup: dataset/dataset.csv.bak-2026-12-02T04-38-02-594Z)
+
+== mehatab/fettle
+scanned 20 files, 0 issues, deploying...
+outcome: failed (57/79)
+
+== leoon-hu/jiaci
+scanned 206 files, 19 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== tejasM17/ghost-dev
+scanned 78 files, 7 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== jihen22/JihenPortfolio
+skip: spawnSync git ETIMEDOUT
+
+== StellarHyperion/stellarhyperion-frontend
+skip: spawnSync git ETIMEDOUT
+
+== chaynHQ/bloom-frontend
+skip: spawnSync git ETIMEDOUT
+
+== takeisan24/invitation-studio
+scanned 51 files, 8 issues, deploying...
+outcome: success (58/79)
+
+== cdklabs/cdk-nextjs
+scanned 481 files, 55 issues, deploying...
+outcome: failed (59/79)
+
+== spree/storefront
+scanned 345 files, 18 issues, deploying...
+outcome: failed (60/79)
+
+== diegocoxta/sites
+scanned 139 files, 3 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== geeks-accelerator/in-bed-ai
+scanned 261 files, 11 issues, deploying...
+outcome: failed (61/79)
+
+== Gilmore3088/v3-jamesgilmore.xyz
+scanned 43 files, 12 issues, deploying...
+outcome: failed (62/79)
+
+== huybuidac/shadcn-datetime-picker
+scanned 25 files, 1 issues, deploying...
+outcome: failed (63/79)
+
+== panda850819/pdzeng.com
+scanned 53 files, 1 issues, deploying...
+outcome: success (64/79)
+
+== rajput-hemant/lipi
+scanned 111 files, 7 issues, deploying...
+outcome: failed (65/79)
+
+== asia272/full-stack-e-commerce-website
+scanned 89 files, 19 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== nojusmorkunas/conatus
+scanned 386 files, 50 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+
+== apdesch/remove-silence
+skip: Command failed: git clone --depth 1 https://github.com/apdesch/remove-silence.git dataset/work/pf-apdesch-remove-silence
+
+== thealirazadev/woo-headless
+scanned 81 files, 2 issues, deploying...
+deploy did not reach a real build (token, limit or network?). See dataset/deploy-errors.log. Nothing was recorded for this repo.
+3 in a row: stopping. Fix the problem in deploy-errors.log, then re-run.
+
+Done. 65 rows in dataset/dataset.csv

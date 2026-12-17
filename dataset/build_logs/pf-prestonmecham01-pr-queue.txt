@@ -1,0 +1,63 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-prestonmecham01-pr-queue-j6h7jdl7o.vercel.app" in gnanasirikk-7629s-projects
+2026-11-30T08:30:56.887Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-30T08:30:56.887Z  Build machine configuration: 2 cores, 8 GB
+2026-11-30T08:30:56.906Z  Retrieving list of deployment files...
+2026-11-30T08:30:57.032Z  Previous build caches not available.
+2026-11-30T08:30:57.241Z  Concatenating deployment archive files...
+2026-11-30T08:30:57.242Z  Extracting deployment files...
+2026-11-30T08:30:57.404Z  Extracted 50 deployment files...
+2026-11-30T08:30:58.659Z  Running "vercel build"
+2026-11-30T08:30:58.672Z  Vercel CLI 66.6.0
+2026-11-30T08:30:59.092Z  Installing dependencies...
+2026-11-30T08:31:00.027Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:31:06.569Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-11-30T08:31:11.459Z  
+2026-11-30T08:31:11.460Z  added 484 packages in 12s
+2026-11-30T08:31:11.460Z  
+2026-11-30T08:31:11.460Z  179 packages are looking for funding
+2026-11-30T08:31:11.460Z  run `npm fund` for details
+2026-11-30T08:31:11.523Z  Detected Next.js version: 16.4.6
+2026-11-30T08:31:11.540Z  Running "npm run build"
+2026-11-30T08:31:11.680Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:31:11.705Z  
+2026-11-30T08:31:11.706Z  > pr-queue@0.1.0 build
+2026-11-30T08:31:11.706Z  > next build
+2026-11-30T08:31:11.706Z  
+2026-11-30T08:31:12.204Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-11-30T08:31:12.305Z  Applying modifyConfig from Vercel
+2026-11-30T08:31:12.311Z  ✓ Running next.config.ts took 107ms
+2026-11-30T08:31:12.425Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-11-30T08:31:12.426Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-11-30T08:31:12.426Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-11-30T08:31:12.426Z  https://nextjs.org/telemetry
+2026-11-30T08:31:12.426Z  
+2026-11-30T08:31:12.462Z  
+2026-11-30T08:31:12.487Z  Creating an optimized production build ...
+2026-11-30T08:31:18.211Z  ✓ Compiled successfully in 5.7s
+2026-11-30T08:31:18.224Z  Running TypeScript ...
+2026-11-30T08:31:22.449Z  Finished TypeScript in 4.2s ...
+2026-11-30T08:31:22.453Z  Collecting page data using 1 worker ...
+2026-11-30T08:31:22.943Z  Generating static pages using 1 worker (0/4) ...
+2026-11-30T08:31:23.079Z  Generating static pages using 1 worker (1/4)
+2026-11-30T08:31:23.129Z  Generating static pages using 1 worker (2/4)
+2026-11-30T08:31:23.133Z  Generating static pages using 1 worker (3/4)
+2026-11-30T08:31:23.134Z  ✓ Generating static pages using 1 worker (4/4) in 191ms
+2026-11-30T08:31:23.140Z  Finalizing page optimization ...
+2026-11-30T08:31:23.675Z  Running onBuildComplete from Vercel
+2026-11-30T08:31:23.724Z  
+2026-11-30T08:31:23.726Z  Route (app)
+2026-11-30T08:31:23.726Z  ┌ ○ /
+2026-11-30T08:31:23.726Z  └ ○ /_not-found
+2026-11-30T08:31:23.726Z  
+2026-11-30T08:31:23.726Z  
+2026-11-30T08:31:23.726Z  ○  (Static)  prerendered as static content
+2026-11-30T08:31:23.727Z  
+2026-11-30T08:31:23.841Z  Build Completed in /vercel/output [25s]
+2026-11-30T08:31:23.867Z  Deploying outputs...
+2026-11-30T08:31:25.131Z  Deployment completed
+2026-11-30T08:31:25.135Z  Creating build cache...
+2026-11-30T08:31:36.535Z  Created build cache: 11s
+2026-11-30T08:31:36.535Z  Uploading build cache [150.13 MB]
+2026-11-30T08:31:39.701Z  Build cache uploaded: 3.166s
+status	● Ready

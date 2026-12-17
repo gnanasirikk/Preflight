@@ -1,0 +1,20 @@
+{
+  "n": 62,
+  "failed": 7,
+  "best_model": "Rule: risk score >= 50",
+  "importance": {
+    "browser-api-in-server-component": 0.0034,
+    "esm-cjs-conflict": 0.004,
+    "oversized-serverless-function": 0.0069,
+    "node-engine-mismatch": 0.017,
+    "llm-json-markdown-wrapping": 0.0276,
+    "open-ended-node-engine": 0.0287,
+    "low": 0.0427,
+    "next-config-env-no-fallback": 0.0696,
+    "high": 0.1315,
+    "missing-env-var-declaration": 0.1431,
+    "medium": 0.155,
+    "hardcoded-localhost-url": 0.1727,
+    "missing-dynamic-export": 0.1979
+  }
+}

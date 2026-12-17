@@ -49,5 +49,7 @@ export function runTest(filePath: string) {
   const project = new Project();
   const sourceFile = project.addSourceFileAtPath(filePath);
   const results = detectTopLevelClientInit(sourceFile);
-  console.log(JSON.stringify(results, null, 2));
+  const out = results;
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

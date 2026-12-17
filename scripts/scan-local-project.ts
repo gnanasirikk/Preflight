@@ -16,6 +16,10 @@ import { detectOversizedServerlessFunction } from "../lib/analyzer/detectOversiz
 import { detectClerkInstanceKeyMismatch } from "../lib/analyzer/detectClerkInstanceKeyMismatch";
 import { detectHardcodedLocalhostUrl } from "../lib/analyzer/detectHardcodedLocalhostUrl";
 import { detectLlmJsonMarkdownWrapping } from "../lib/analyzer/detectLlmJsonMarkdownWrapping";
+import { detectNextConfigEnvNoFallback } from "../lib/analyzer/detectNextConfigEnvNoFallback";
+import { detectOpenEndedNodeEngine } from "../lib/analyzer/detectOpenEndedNodeEngine";
+import { detectBrowserApiInServerComponent } from "../lib/analyzer/detectBrowserApiInServerComponent";
+import { detectImportPathCaseMismatch, listRepoFiles } from "../lib/analyzer/detectImportPathCaseMismatch";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -39,8 +43,11 @@ function hashToInt(str: string): number {
   return Math.abs(hash);
 }
 
-function runFileLevelDetectors(sourceFile: SourceFile, projectRoot: string): Finding[] {
+function runFileLevelDetectors(sourceFile: SourceFile, projectRoot: string, repoFiles: string[]): Finding[] {
+  const relPath = path.relative(projectRoot, sourceFile.getFilePath()).split(path.sep).join("/");
   return [
+    ...detectBrowserApiInServerComponent(sourceFile, relPath),
+    ...detectImportPathCaseMismatch(sourceFile, relPath, repoFiles),
     ...detectMissingDynamicExport(sourceFile),
     ...detectTopLevelClientInit(sourceFile),
     ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
@@ -58,6 +65,8 @@ function runProjectLevelDetectors(projectRoot: string): Finding[] {
     ...detectPrismaGenerateMissingInBuild(projectRoot),
     ...detectNodeEngineMismatch(projectRoot),
     ...detectClerkInstanceKeyMismatch(projectRoot),
+    ...detectNextConfigEnvNoFallback(projectRoot),
+    ...detectOpenEndedNodeEngine(projectRoot),
   ];
 }
 
@@ -101,8 +110,9 @@ async function main() {
     `!${projectRoot}/**/node_modules/**`,
   ]);
 
+  const repoFiles = listRepoFiles(projectRoot);
   for (const sourceFile of project.getSourceFiles()) {
-    allFindings.push(...runFileLevelDetectors(sourceFile, projectRoot));
+    allFindings.push(...runFileLevelDetectors(sourceFile, projectRoot, repoFiles));
   }
 
   console.log(`Found ${allFindings.length} issue(s).`);

@@ -1,0 +1,8 @@
+repo,reason
+mehatab/fettle," status :  error   |  reason :  deploy_failed   | Error: Command  yarn run build  exited with 1"
+cdklabs/cdk-nextjs," status :  error   |  reason :  deploy_failed   | Error: Command  pnpm run build  exited with 1"
+spree/storefront," status :  error   |  reason :  deploy_failed   | Error: Command  pnpm install  exited with 1"
+geeks-accelerator/in-bed-ai," status :  error   |  reason :  deploy_failed   | Error: Command  npm run build  exited with 1"
+Gilmore3088/v3-jamesgilmore.xyz," status :  error   |  reason :  deploy_failed   | Error: Command  pnpm run build  exited with 1"
+huybuidac/shadcn-datetime-picker," status :  error   |  reason :  deploy_failed   | Error: Command  npm install  exited with 1"
+rajput-hemant/lipi," status :  error   |  reason :  deploy_failed   | Error: Command  bun run build  exited with 1"

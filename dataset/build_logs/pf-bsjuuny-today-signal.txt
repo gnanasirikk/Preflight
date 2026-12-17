@@ -1,0 +1,69 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-bsjuuny-today-signal-mn2hjny9f-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T07:57:23.160Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T07:57:23.160Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T07:57:23.177Z  Retrieving list of deployment files...
+2026-12-01T07:57:23.281Z  Previous build caches not available.
+2026-12-01T07:57:23.557Z  Concatenating deployment archive files...
+2026-12-01T07:57:23.558Z  Extracting deployment files...
+2026-12-01T07:57:23.851Z  Extracted 192 deployment files...
+2026-12-01T07:57:24.900Z  Running "vercel build"
+2026-12-01T07:57:24.912Z  Vercel CLI 68.0.0
+2026-12-01T07:57:25.282Z  Installing dependencies...
+2026-12-01T07:57:25.958Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:57:37.521Z  
+2026-12-01T07:57:37.521Z  added 366 packages in 12s
+2026-12-01T07:57:37.521Z  
+2026-12-01T07:57:37.521Z  147 packages are looking for funding
+2026-12-01T07:57:37.521Z  run `npm fund` for details
+2026-12-01T07:57:37.522Z  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-12-01T07:57:37.522Z  npm warn install-scripts   esbuild@0.27.4 (postinstall: node install.js)
+2026-12-01T07:57:37.522Z  npm warn install-scripts   unrs-resolver@1.11.1 (postinstall: napi-postinstall unrs-resolver 1.11.1 check)
+2026-12-01T07:57:37.522Z  npm warn install-scripts
+2026-12-01T07:57:37.522Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-01T07:57:37.626Z  Detected Next.js version: 16.3.3
+2026-12-01T07:57:37.636Z  Running "npm run build"
+2026-12-01T07:57:37.725Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:57:37.742Z  
+2026-12-01T07:57:37.743Z  > today-signal@0.1.0 build
+2026-12-01T07:57:37.743Z  > next build
+2026-12-01T07:57:37.743Z  
+2026-12-01T07:57:38.182Z  ▲ Next.js 16.3.3 (Turbopack)
+2026-12-01T07:57:38.281Z  Applying modifyConfig from Vercel
+2026-12-01T07:57:38.283Z  ✓ Running next.config.ts took 101ms
+2026-12-01T07:57:38.339Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T07:57:38.339Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T07:57:38.340Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T07:57:38.340Z  https://nextjs.org/telemetry
+2026-12-01T07:57:38.340Z  
+2026-12-01T07:57:38.352Z  
+2026-12-01T07:57:38.397Z  Creating an optimized production build ...
+2026-12-01T07:57:40.394Z  (node:102) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+2026-12-01T07:57:40.394Z  (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-01T07:57:42.784Z  ✓ Compiled successfully in 3.6s
+2026-12-01T07:57:42.784Z  Running TypeScript ...
+2026-12-01T07:57:45.558Z  Finished TypeScript in 2.8s ...
+2026-12-01T07:57:45.561Z  Collecting page data using 1 worker ...
+2026-12-01T07:57:45.980Z  Generating static pages using 1 worker (0/4) ...
+2026-12-01T07:57:46.142Z  Generating static pages using 1 worker (1/4)
+2026-12-01T07:57:46.193Z  Generating static pages using 1 worker (2/4)
+2026-12-01T07:57:46.196Z  Generating static pages using 1 worker (3/4)
+2026-12-01T07:57:46.196Z  ✓ Generating static pages using 1 worker (4/4) in 216ms
+2026-12-01T07:57:46.200Z  Finalizing page optimization ...
+2026-12-01T07:57:46.726Z  Running onBuildComplete from Vercel
+2026-12-01T07:57:46.821Z  
+2026-12-01T07:57:46.823Z  Route (app)
+2026-12-01T07:57:46.823Z  ┌ ○ /
+2026-12-01T07:57:46.823Z  └ ○ /_not-found
+2026-12-01T07:57:46.823Z  
+2026-12-01T07:57:46.823Z  
+2026-12-01T07:57:46.823Z  ○  (Static)  prerendered as static content
+2026-12-01T07:57:46.823Z  
+2026-12-01T07:57:47.046Z  Build Completed in /vercel/output [22s]
+2026-12-01T07:57:47.074Z  Deploying outputs...
+2026-12-01T07:57:48.222Z  Deployment completed
+2026-12-01T07:57:48.226Z  Creating build cache...
+2026-12-01T07:57:57.914Z  Created build cache: 10s
+2026-12-01T07:57:57.914Z  Uploading build cache [180.78 MB]
+2026-12-01T07:57:59.782Z  Build cache uploaded: 1.868s
+status	● Ready

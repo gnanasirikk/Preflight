@@ -21,6 +21,8 @@ interface Finding {
 }
 
 interface ScanResult {
+  scanId?: string | null;
+  ml?: { failure_probability: number; level: string } | null;
   riskScore: number;
   scannedFiles: number;
   issuesFound: number;
@@ -33,11 +35,6 @@ const SEVERITY_STYLES: Record<Finding["severity"], string> = {
   LOW: "bg-[#E1F0E7] text-[#2E7D5B]",
 };
 
-function riskScore(findings: Finding[]) {
-  const weight = { HIGH: 15, MEDIUM: 7, LOW: 3 };
-  const raw = findings.reduce((sum, f) => sum + weight[f.severity], 0);
-  return Math.min(100, raw);
-}
 
 function riskLabel(score: number) {
   if (score >= 50) return { text: "HIGH RISK", cls: "bg-[#FBE7DF] text-[#B84A26]" };
@@ -101,6 +98,128 @@ function FindingRow({ f }: { f: Finding }) {
   );
 }
 
+interface Metrics {
+  threshold: number;
+  total: number;
+  correct: number;
+  accuracy: number | null;
+  precision: number | null;
+  recall: number | null;
+}
+interface Accuracy {
+  recorded: number;
+  ml: Metrics;
+  rules: Metrics;
+}
+
+function pct(v: number | null) {
+  return v == null ? "—" : `${Math.round(v * 100)}%`;
+}
+
+// Dashboard-level panel: how well predictions matched real deployments. Loads on its own,
+// so it is there after a page refresh, and reloads whenever `refreshKey` changes.
+function AccuracyPanel({ refreshKey }: { refreshKey: number }) {
+  const [acc, setAcc] = useState<Accuracy | null>(null);
+  const [err, setErr] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/outcomes/accuracy")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d: Accuracy) => { if (!cancelled) { setAcc(d); setErr(false); } })
+      .catch(() => { if (!cancelled) setErr(true); });
+    return () => { cancelled = true; };
+  }, [refreshKey]);
+
+  const ml = acc?.ml;
+  return (
+    <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-4 mb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h2 className="text-sm font-bold">ML prediction accuracy</h2>
+        {ml && (
+          <span className="text-xs text-[#5E7A70]">
+            Predicts failure at {Math.round(ml.threshold * 100)}% or more
+          </span>
+        )}
+      </div>
+      {err && <p className="text-sm text-[#C0392B]">Could not load accuracy figures.</p>}
+      {!acc && !err && <p className="text-sm text-[#5E7A70]">Loading…</p>}
+      {acc && ml && (
+        <>
+          <div className="grid grid-cols-3 gap-4">
+            <div>
+              <div className="text-2xl font-extrabold">{ml.total}</div>
+              <div className="text-xs text-[#5E7A70]">Recorded outcomes</div>
+            </div>
+            <div>
+              <div className="text-2xl font-extrabold">{pct(ml.accuracy)}</div>
+              <div className="text-xs text-[#5E7A70]">Accuracy</div>
+            </div>
+            <div>
+              <div className="text-2xl font-extrabold">{pct(ml.precision)}</div>
+              <div className="text-xs text-[#5E7A70]">Precision</div>
+            </div>
+          </div>
+          <p className="text-xs text-[#5E7A70] mt-3">
+            {ml.total === 0
+              ? "No outcomes yet. Scan a repo, deploy it, then record what happened."
+              : ml.precision == null
+              ? "Precision appears once the model has predicted at least one failure."
+              : `${ml.correct} of ${ml.total} predictions correct.`}
+            {acc.rules.total > 0 && ` Rule-based risk score for comparison: ${pct(acc.rules.accuracy)} accuracy over ${acc.rules.total}.`}
+            {acc.recorded > ml.total && ` ${acc.recorded - ml.total} outcome${acc.recorded - ml.total === 1 ? "" : "s"} had no ML prediction and are not counted.`}
+          </p>
+        </>
+      )}
+    </div>
+  );
+}
+
+function OutcomePanel({ scanId, onSaved }: { scanId: string; onSaved: () => void }) {
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function record(result: "SUCCESS" | "FAILED") {
+    setBusy(true);
+    setMsg(null);
+    try {
+      const res = await fetch("/api/outcome", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scanId, result }),
+      });
+      const data = await res.json();
+      if (!res.ok) setMsg(data.error || "Could not save the outcome.");
+      else {
+        const correct = data.outcome.mlPredictionCorrect;
+        setMsg(
+          correct == null
+            ? "Saved. This scan had no ML prediction, so it is not counted in ML accuracy."
+            : correct
+            ? "Saved. The ML prediction was correct."
+            : "Saved. The ML prediction was wrong."
+        );
+        onSaved();
+      }
+    } catch {
+      setMsg("Could not reach the server.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-4 text-sm space-y-2">
+      <h2 className="font-bold">After you deploy: what happened?</h2>
+      <div className="flex gap-2">
+        <button disabled={busy} onClick={() => record("SUCCESS")} className="px-3 py-1.5 rounded bg-[#E1F0E7] text-[#2E7D5B] font-semibold">Deploy succeeded</button>
+        <button disabled={busy} onClick={() => record("FAILED")} className="px-3 py-1.5 rounded bg-[#FBE1DC] text-[#C0392B] font-semibold">Deploy failed</button>
+      </div>
+      {msg && <p className="text-[#5E7A70]">{msg}</p>}
+    </div>
+  );
+}
+
 export default function Home() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [repos, setRepos] = useState<Repo[]>([]);
@@ -111,6 +230,7 @@ export default function Home() {
   const [scanning, setScanning] = useState(false);
   const [scanError, setScanError] = useState<string | null>(null);
   const [result, setResult] = useState<ScanResult | null>(null);
+  const [accKey, setAccKey] = useState(0);
 
   useEffect(() => {
     loadRepos();
@@ -201,6 +321,8 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
           </div>
         )}
 
+        {authed && <AccuracyPanel refreshKey={accKey} />}
+
         {authed && (
 <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-6">            {/* Repo list */}
             <aside className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden h-fit">
@@ -282,8 +404,8 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
 
                   {result && (
                     <>
-                      <div className="flex gap-4 mb-4">
-                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 w-48 flex flex-col items-center">
+                      <div className="flex flex-col sm:flex-row gap-4 mb-4">
+                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 sm:w-48 flex flex-col items-center">
                           <div className="text-3xl font-extrabold text-[#B84A26]">
                             {result.riskScore}
                           </div>
@@ -296,7 +418,7 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                             {riskLabel(result.riskScore).text}
                           </span>
                         </div>
-                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 flex-1 grid grid-cols-3 gap-4">
+                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 flex-1 min-w-0 grid grid-cols-3 gap-4">
                           {(["HIGH", "MEDIUM", "LOW"] as const).map((sev) => (
                             <div key={sev}>
                               <div
@@ -310,12 +432,19 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                               >
                                 {result.findings.filter((f) => f.severity === sev).length}
                               </div>
-                              <div className="text-xs text-[#5E7A70]">{sev}-severity</div>
+                              <div className="text-xs text-[#5E7A70] break-words">{sev}-severity</div>
                             </div>
                           ))}
                         </div>
                       </div>
 
+                      {result.ml && (
+                        <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-3 text-sm">
+                          <span className="font-bold">ML failure probability: </span>
+                          {Math.round(result.ml.failure_probability * 100)}% ({result.ml.level})
+                        </div>
+                      )}
+                      {result.scanId && <OutcomePanel scanId={result.scanId} onSaved={() => setAccKey((k) => k + 1)} />}
                       <div className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden">
                         <h2 className="text-sm font-bold px-5 py-3 border-b border-[#EEF1EF]">
                           Findings ({result.issuesFound})

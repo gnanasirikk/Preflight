@@ -49,4 +49,20 @@ export const TAXONOMY: Record<string, { why: string; fix: string }> = {
     why: "LLMs sometimes wrap JSON in ```json fences, which makes JSON.parse throw.",
     fix: "Strip the markdown fences before calling JSON.parse.",
   },
+  "next-config-env-no-fallback": {
+    why: "next.config runs during the build; a process.env value with no default is undefined when the variable is not set in Vercel, which crashes the build or ships \"undefined\".",
+    fix: "Give the value a default (process.env.X ?? \"...\") or throw a clear error when it is missing, and set it in Vercel.",
+  },
+  "open-ended-node-engine": {
+    why: "An engines.node range with no upper bound (like >=18) lets Vercel build with the newest Node major, so a new release can change or break the build.",
+    fix: "Pin a major version in engines.node, for example \"20.x\", and use the same version locally.",
+  },
+  "browser-api-in-server-component": {
+    why: "Files in app/ without \"use client\" are Server Components and run on the server, where window, document and localStorage do not exist.",
+    fix: "Add \"use client\" at the top and move the browser code into useEffect, or move it into a separate client component.",
+  },
+  "import-path-case-mismatch": {
+    why: "macOS and Windows ignore letter case in file names but Vercel's Linux build does not, so the import fails with Module not found.",
+    fix: "Make the import path match the file name's casing exactly (rename with git mv if the file is what should change).",
+  },
 };

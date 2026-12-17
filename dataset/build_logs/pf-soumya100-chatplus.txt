@@ -1,0 +1,142 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-soumya100-chatplus-g0928m9cf-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T08:00:10.753Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T08:00:10.754Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T08:00:10.773Z  Retrieving list of deployment files...
+2026-12-01T08:00:10.956Z  Previous build caches not available.
+2026-12-01T08:00:11.220Z  Concatenating deployment archive files...
+2026-12-01T08:00:11.221Z  Extracting deployment files...
+2026-12-01T08:00:11.806Z  Extracted 231 deployment files...
+2026-12-01T08:00:13.022Z  Running "vercel build"
+2026-12-01T08:00:13.043Z  Vercel CLI 66.6.0
+2026-12-01T08:00:13.417Z  Warning: Detected "engines": { "node": ">=22.0.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-12-01T08:00:13.426Z  Installing dependencies...
+2026-12-01T08:00:13.890Z  yarn install v1.22.19
+2026-12-01T08:00:13.979Z  [1/5] Validating package.json...
+2026-12-01T08:00:13.984Z  [2/5] Resolving packages...
+2026-12-01T08:00:14.011Z  warning Resolution field "uuid@11.1.1" is incompatible with requested version "uuid@^8.3.2"
+2026-12-01T08:00:14.017Z  warning Resolution field "zod@4.6.6" is incompatible with requested version "zod@4.1.11"
+2026-12-01T08:00:14.033Z  warning Resolution field "postcss@8.5.33" is incompatible with requested version "postcss@8.4.31"
+2026-12-01T08:00:14.150Z  warning Resolution field "picomatch@4.0.7" is incompatible with requested version "picomatch@^2.3.1"
+2026-12-01T08:00:14.225Z  warning Resolution field "picomatch@4.0.7" is incompatible with requested version "picomatch@^2.0.4"
+2026-12-01T08:00:14.225Z  warning Resolution field "picomatch@4.0.7" is incompatible with requested version "picomatch@^2.2.1"
+2026-12-01T08:00:14.249Z  [3/5] Fetching packages...
+2026-12-01T08:00:42.202Z  [4/5] Linking dependencies...
+2026-12-01T08:00:49.059Z  [5/5] Building fresh packages...
+2026-12-01T08:00:49.076Z  Done in 35.20s.
+2026-12-01T08:00:49.383Z  Detected Next.js version: 15.5.29
+2026-12-01T08:00:49.388Z  Running "yarn run build"
+2026-12-01T08:00:49.625Z  yarn run v1.22.19
+2026-12-01T08:00:49.673Z  $ next build
+2026-12-01T08:00:51.660Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T08:00:51.660Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T08:00:51.661Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T08:00:51.661Z  https://nextjs.org/telemetry
+2026-12-01T08:00:51.661Z  
+2026-12-01T08:00:51.896Z  ▲ Next.js 15.5.29
+2026-12-01T08:00:51.896Z  
+2026-12-01T08:00:52.035Z  Creating an optimized production build ...
+2026-12-01T08:01:24.941Z  ⚠ Compiled with warnings in 31.5s
+2026-12-01T08:01:24.942Z  
+2026-12-01T08:01:24.942Z  ./node_modules/pdfnative/dist/index.js
+2026-12-01T08:01:24.942Z  Critical dependency: the request of a dependency is an expression
+2026-12-01T08:01:24.942Z  
+2026-12-01T08:01:24.942Z  Import trace for requested module:
+2026-12-01T08:01:24.942Z  ./node_modules/pdfnative/dist/index.js
+2026-12-01T08:01:24.942Z  ./src/app/api/ai/pdf/route.ts
+2026-12-01T08:01:24.942Z  
+2026-12-01T08:01:42.465Z  ✓ Compiled successfully in 46s
+2026-12-01T08:01:42.468Z  Linting and checking validity of types ...
+2026-12-01T08:01:59.503Z  Collecting page data ...
+2026-12-01T08:02:03.302Z  Generating static pages (0/34) ...
+2026-12-01T08:02:05.794Z  Generating static pages (8/34)
+2026-12-01T08:02:05.795Z  Generating static pages (16/34)
+2026-12-01T08:02:05.795Z  Generating static pages (25/34)
+2026-12-01T08:02:05.796Z  ✓ Generating static pages (34/34)
+2026-12-01T08:02:10.926Z  Finalizing page optimization ...
+2026-12-01T08:02:10.927Z  Collecting build traces ...
+2026-12-01T08:02:26.777Z  
+2026-12-01T08:02:26.795Z  Route (app)                                        Size  First Load JS
+2026-12-01T08:02:26.796Z  ┌ ○ /                                           2.29 kB         105 kB
+2026-12-01T08:02:26.796Z  ├ ○ /_not-found                                   252 B         103 kB
+2026-12-01T08:02:26.796Z  ├ ƒ /api/ai/attachments/upload                    252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/ai/chat                                  252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/ai/conversations                         252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/ai/images                                252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/ai/pdf                                   252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/auth/[...nextauth]                       252 B         103 kB
+2026-12-01T08:02:26.797Z  ├ ƒ /api/auth/email-otp                           252 B         103 kB
+2026-12-01T08:02:26.798Z  ├ ƒ /api/auth/email-otp/verify                    252 B         103 kB
+2026-12-01T08:02:26.798Z  ├ ƒ /api/auth/password-reset/confirm              252 B         103 kB
+2026-12-01T08:02:26.798Z  ├ ƒ /api/auth/password-reset/request              252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/auth/register                            252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/community                                252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/community/[communityId]                  252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/community/[communityId]/announcements    252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/community/[communityId]/groups           252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/cron/cleanup-expired-messages            252 B         103 kB
+2026-12-01T08:02:26.799Z  ├ ƒ /api/friends/accept                           252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/friends/add                              252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/friends/deny                             252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/friends/list                             252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/group/[groupId]/features                 252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/group/[groupId]/manage                   252 B         103 kB
+2026-12-01T08:02:26.800Z  ├ ƒ /api/group/[groupId]/members                  252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/group/[groupId]/pin                      252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/group/create                             252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/group/list                               252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/group/members/add                        252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/health/redis                             252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/maintenance/media-cleanup                252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/message/delete                           252 B         103 kB
+2026-12-01T08:02:26.801Z  ├ ƒ /api/message/edit                             252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/history                          252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/react                            252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/read                             252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/search                           252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/send                             252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/message/typing                           252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/pusher/auth                              252 B         103 kB
+2026-12-01T08:02:26.802Z  ├ ƒ /api/superadmin/audit                         252 B         103 kB
+2026-12-01T08:02:26.803Z  ├ ƒ /api/superadmin/overview                      252 B         103 kB
+2026-12-01T08:02:26.803Z  ├ ƒ /api/upload                                   252 B         103 kB
+2026-12-01T08:02:26.803Z  ├ ƒ /api/user/avatar                              252 B         103 kB
+2026-12-01T08:02:26.803Z  ├ ƒ /api/user/group-preferences                   252 B         103 kB
+2026-12-01T08:02:26.803Z  ├ ƒ /api/users/search                             252 B         103 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard                                    239 B         176 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard/ai                                 27 kB         178 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard/chats/[chatId]                   29.2 kB         400 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard/communities                      7.86 kB         141 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard/requests                         2.49 kB         339 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /dashboard/superadmin                       3.92 kB         137 kB
+2026-12-01T08:02:26.804Z  ├ ○ /forgot-password                            1.75 kB         135 kB
+2026-12-01T08:02:26.804Z  ├ ○ /icon.svg                                       0 B            0 B
+2026-12-01T08:02:26.804Z  ├ ○ /login                                      4.09 kB         131 kB
+2026-12-01T08:02:26.804Z  ├ ○ /manifest.webmanifest                         252 B         103 kB
+2026-12-01T08:02:26.804Z  ├ ƒ /reset-password                             2.44 kB         136 kB
+2026-12-01T08:02:26.806Z  ├ ○ /robots.txt                                   252 B         103 kB
+2026-12-01T08:02:26.806Z  ├ ○ /signup                                     6.36 kB         146 kB
+2026-12-01T08:02:26.807Z  └ ○ /sitemap.xml                                  252 B         103 kB
+2026-12-01T08:02:26.807Z  + First Load JS shared by all                    103 kB
+2026-12-01T08:02:26.807Z  ├ chunks/1255-d8a1861c775d9bcc.js             46.3 kB
+2026-12-01T08:02:26.807Z  ├ chunks/4bd1b696-100b9d70ed4e49c1.js         54.2 kB
+2026-12-01T08:02:26.807Z  └ other shared chunks (total)                 2.14 kB
+2026-12-01T08:02:26.808Z  
+2026-12-01T08:02:26.808Z  
+2026-12-01T08:02:26.808Z  ƒ Middleware                                    63.4 kB
+2026-12-01T08:02:26.810Z  
+2026-12-01T08:02:26.810Z  ○  (Static)   prerendered as static content
+2026-12-01T08:02:26.810Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T08:02:26.810Z  
+2026-12-01T08:02:26.860Z  Done in 97.24s.
+2026-12-01T08:02:27.205Z  Traced Next.js server files in: 124.495ms
+2026-12-01T08:02:28.209Z  Created all serverless functions in: 1.003s
+2026-12-01T08:02:28.277Z  Collected static files (public/, static/, .next/static): 11.727ms
+2026-12-01T08:02:28.480Z  Build Completed in /vercel/output [2m]
+2026-12-01T08:02:28.515Z  Deploying outputs...
+2026-12-01T08:02:37.818Z  Deployment completed
+2026-12-01T08:02:37.822Z  Creating build cache...
+2026-12-01T08:03:08.384Z  Created build cache: 31s
+2026-12-01T08:03:08.384Z  Uploading build cache [597.91 MB]
+2026-12-01T08:03:19.115Z  Build cache uploaded: 10.731s
+status	● Ready

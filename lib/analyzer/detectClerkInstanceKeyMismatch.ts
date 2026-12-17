@@ -39,5 +39,7 @@ export function detectClerkInstanceKeyMismatch(projectRoot: string): Finding[] {
 }
 
 export function runTest(projectRoot: string) {
-  console.log(JSON.stringify(detectClerkInstanceKeyMismatch(projectRoot), null, 2));
+  const out = detectClerkInstanceKeyMismatch(projectRoot);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

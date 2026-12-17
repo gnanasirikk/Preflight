@@ -1,0 +1,59 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-khalidabdi1-factory-qvfiu6aqd-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T06:14:58.467Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T06:14:58.468Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T06:14:58.478Z  Retrieving list of deployment files...
+2026-12-01T06:14:58.564Z  Previous build caches not available.
+2026-12-01T06:14:58.807Z  Concatenating deployment archive files...
+2026-12-01T06:14:58.808Z  Extracting deployment files...
+2026-12-01T06:14:59.080Z  Extracted 105 deployment files...
+2026-12-01T06:14:59.885Z  Running "vercel build"
+2026-12-01T06:14:59.894Z  Vercel CLI 66.6.0
+2026-12-01T06:15:00.194Z  Installing dependencies...
+2026-12-01T06:15:00.803Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T06:15:07.179Z  
+2026-12-01T06:15:07.179Z  added 56 packages in 7s
+2026-12-01T06:15:07.179Z  
+2026-12-01T06:15:07.179Z  8 packages are looking for funding
+2026-12-01T06:15:07.179Z  run `npm fund` for details
+2026-12-01T06:15:07.216Z  Detected Next.js version: 16.3.8
+2026-12-01T06:15:07.225Z  Running "npm run build"
+2026-12-01T06:15:07.346Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T06:15:07.363Z  
+2026-12-01T06:15:07.363Z  > factory-yard@1.0.0 build
+2026-12-01T06:15:07.364Z  > next build
+2026-12-01T06:15:07.364Z  
+2026-12-01T06:15:07.777Z  ▲ Next.js 16.3.8 (Turbopack)
+2026-12-01T06:15:07.842Z  Applying modifyConfig from Vercel
+2026-12-01T06:15:07.853Z  ✓ Running next.config.ts took 76ms
+2026-12-01T06:15:07.877Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T06:15:07.878Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T06:15:07.878Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T06:15:07.878Z  https://nextjs.org/telemetry
+2026-12-01T06:15:07.878Z  
+2026-12-01T06:15:07.891Z  
+2026-12-01T06:15:07.918Z  Creating an optimized production build ...
+2026-12-01T06:15:16.391Z  ✓ Compiled successfully in 7.7s
+2026-12-01T06:15:16.395Z  Running TypeScript ...
+2026-12-01T06:15:21.685Z  Finished TypeScript in 5.3s ...
+2026-12-01T06:15:21.688Z  Collecting page data using 1 worker ...
+2026-12-01T06:15:22.141Z  Generating static pages using 1 worker (0/3) ...
+2026-12-01T06:15:22.278Z  ✓ Generating static pages using 1 worker (3/3) in 137ms
+2026-12-01T06:15:22.281Z  Finalizing page optimization ...
+2026-12-01T06:15:22.804Z  Running onBuildComplete from Vercel
+2026-12-01T06:15:22.852Z  
+2026-12-01T06:15:22.855Z  Route (app)
+2026-12-01T06:15:22.855Z  ┌ ○ /
+2026-12-01T06:15:22.855Z  └ ○ /_not-found
+2026-12-01T06:15:22.855Z  
+2026-12-01T06:15:22.855Z  
+2026-12-01T06:15:22.855Z  ○  (Static)  prerendered as static content
+2026-12-01T06:15:22.855Z  
+2026-12-01T06:15:22.933Z  Build Completed in /vercel/output [23s]
+2026-12-01T06:15:22.957Z  Deploying outputs...
+2026-12-01T06:15:23.976Z  Deployment completed
+2026-12-01T06:15:23.979Z  Creating build cache...
+2026-12-01T06:15:31.903Z  Created build cache: 8s
+2026-12-01T06:15:31.903Z  Uploading build cache [163.78 MB]
+2026-12-01T06:15:35.025Z  Build cache uploaded: 3.122s
+status	● Ready

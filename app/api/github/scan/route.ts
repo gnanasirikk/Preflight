@@ -18,6 +18,11 @@ import { detectImageDomainNotWhitelisted } from "@/lib/analyzer/detectImageDomai
 import { detectMissingEnvVarDeclaration } from "@/lib/analyzer/detectMissingEnvVarDeclaration";
 import { detectNodeEngineMismatch } from "@/lib/analyzer/detectNodeEngineMismatch";
 import { detectPrismaGenerateMissingInBuild } from "@/lib/analyzer/detectPrismaGenerateMissingInBuild";
+import { detectClerkInstanceKeyMismatch } from "@/lib/analyzer/detectClerkInstanceKeyMismatch";
+import { detectNextConfigEnvNoFallback } from "@/lib/analyzer/detectNextConfigEnvNoFallback";
+import { detectOpenEndedNodeEngine } from "@/lib/analyzer/detectOpenEndedNodeEngine";
+import { detectBrowserApiInServerComponent } from "@/lib/analyzer/detectBrowserApiInServerComponent";
+import { detectImportPathCaseMismatch } from "@/lib/analyzer/detectImportPathCaseMismatch";
 import { prisma } from "@/lib/prisma";
 
 interface GitHubTreeItem {
@@ -45,7 +50,7 @@ class GitHubApiError extends Error {
 }
 
 function isGitHubApiError(err: unknown): err is GitHubApiError {
-  return typeof err === "object" && err !== null && (err as any).isGitHubApiError === true;
+  return typeof err === "object" && err !== null && (err as { isGitHubApiError?: unknown }).isGitHubApiError === true;
 }
 function computeRiskScore(findings: Finding[]) {
   const weight = { HIGH: 15, MEDIUM: 7, LOW: 3 };
@@ -144,6 +149,10 @@ async function buildProjectRootSnapshot(
     "next.config.js",
     "next.config.ts",
     "next.config.mjs",
+    "next.config.cjs",
+    // Only for the Clerk key check, and only if the repo commits it. The detector reports
+    // key prefixes, never values, and the temp folder is deleted when the scan ends.
+    ".env",
   ];
   const existingPaths = new Set(tree.map((t) => t.path));
 
@@ -165,6 +174,30 @@ function relativizeFindings(findings: Finding[], tempDir: string): Finding[] {
     ...f,
     filePath: f.filePath.startsWith(tempDir) ? f.filePath.slice(tempDir.length + 1) : f.filePath,
   }));
+}
+
+// Optional: ask the Python ML service for a failure probability. Never blocks the scan.
+async function getMlPrediction(findings: Finding[]): Promise<{ failure_probability: number; level: string } | null> {
+  const url = process.env.ML_SERVICE_URL;
+  if (!url) return null;
+  const pattern_counts: Record<string, number> = {};
+  for (const f of findings) pattern_counts[f.patternId] = (pattern_counts[f.patternId] ?? 0) + 1;
+  try {
+    const res = await fetch(`${url}/predict`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        pattern_counts,
+        high: findings.filter((f) => f.severity === "HIGH").length,
+        medium: findings.filter((f) => f.severity === "MEDIUM").length,
+        low: findings.filter((f) => f.severity === "LOW").length,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
@@ -233,6 +266,10 @@ export async function POST(request: NextRequest) {
     // Project-root-level checks run once per scan, not per file.
     allFindings.push(...relativizeFindings(detectNodeEngineMismatch(projectRoot) as Finding[], projectRoot));
     allFindings.push(...relativizeFindings(detectPrismaGenerateMissingInBuild(projectRoot) as Finding[], projectRoot));
+    allFindings.push(...relativizeFindings(detectClerkInstanceKeyMismatch(projectRoot) as Finding[], projectRoot));
+    allFindings.push(...relativizeFindings(detectNextConfigEnvNoFallback(projectRoot) as Finding[], projectRoot));
+    allFindings.push(...relativizeFindings(detectOpenEndedNodeEngine(projectRoot) as Finding[], projectRoot));
+    const repoFiles = tree.filter((t) => t.type === "blob").map((t) => t.path);
 
         const contents = await mapWithConcurrency(candidateFiles, 8, (f) =>
       fetchFileContent(owner, repo, f.path, token)
@@ -261,6 +298,8 @@ export async function POST(request: NextRequest) {
         ...detectEsmCjsConflict(sourceFile, projectRoot),
         ...detectImageDomainNotWhitelisted(sourceFile, projectRoot),
         ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
+        ...detectBrowserApiInServerComponent(sourceFile, file.path),
+        ...detectImportPathCaseMismatch(sourceFile, file.path, repoFiles),
       ];
 
       allFindings.push(
@@ -273,6 +312,7 @@ export async function POST(request: NextRequest) {
 
   allFindings = groupEnvVarFindings(allFindings);
   const riskScore = computeRiskScore(allFindings);
+  const ml = await getMlPrediction(allFindings);
   let scanId: string | null = null;
 
   try {
@@ -287,6 +327,8 @@ export async function POST(request: NextRequest) {
         repoId: repoRecord.id,
         status: "COMPLETED",
         riskScore,
+        mlProbability: ml?.failure_probability ?? null,
+        mlLevel: ml?.level ?? null,
         completedAt: new Date(),
         issues: {
           create: allFindings.map((f) => ({
@@ -312,6 +354,7 @@ export async function POST(request: NextRequest) {
     });
     if (oldScans.length > 0) {
       const oldIds = oldScans.map((s) => s.id);
+      await prisma.deploymentOutcome.deleteMany({ where: { scanId: { in: oldIds } } });
       await prisma.issue.deleteMany({ where: { scanId: { in: oldIds } } });
       await prisma.scan.deleteMany({ where: { id: { in: oldIds } } });
     }
@@ -321,6 +364,7 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({
     scanId,
     riskScore,
+    ml,
     scannedFiles: candidateFiles.length,
     issuesFound: allFindings.length,
     findings: allFindings,

@@ -1,0 +1,108 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-kumailrizvi890-pulse-find-176qc303j.vercel.app" in gnanasirikk-7629s-projects
+2026-11-30T08:01:56.841Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-30T08:01:56.842Z  Build machine configuration: 2 cores, 8 GB
+2026-11-30T08:01:56.861Z  Retrieving list of deployment files...
+2026-11-30T08:01:56.982Z  Previous build caches not available.
+2026-11-30T08:01:57.179Z  Concatenating deployment archive files...
+2026-11-30T08:01:57.179Z  Extracting deployment files...
+2026-11-30T08:01:57.595Z  Extracted 268 deployment files...
+2026-11-30T08:01:58.379Z  Running "vercel build"
+2026-11-30T08:01:58.390Z  Vercel CLI 66.6.0
+2026-11-30T08:01:58.689Z  Warning: Detected "engines": { "node": ">=20" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:01:58.709Z  Installing dependencies...
+2026-11-30T08:01:59.488Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:02:01.792Z  npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+2026-11-30T08:02:02.056Z  npm warn deprecated lodash.isequal@4.5.0: This package is deprecated. Use require('node:util').isDeepStrictEqual instead.
+2026-11-30T08:02:02.445Z  npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+2026-11-30T08:02:02.539Z  npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-11-30T08:02:04.214Z  npm warn deprecated fstream@1.0.12: This package is no longer supported.
+2026-11-30T08:02:07.743Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-11-30T08:02:13.338Z  
+2026-11-30T08:02:13.338Z  added 600 packages in 14s
+2026-11-30T08:02:13.339Z  
+2026-11-30T08:02:13.339Z  198 packages are looking for funding
+2026-11-30T08:02:13.339Z  run `npm fund` for details
+2026-11-30T08:02:13.340Z  npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-11-30T08:02:13.340Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-11-30T08:02:13.340Z  npm warn install-scripts
+2026-11-30T08:02:13.341Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-30T08:02:13.440Z  Detected Next.js version: 16.4.6
+2026-11-30T08:02:13.463Z  Running "npm run build"
+2026-11-30T08:02:13.586Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:02:13.596Z  
+2026-11-30T08:02:13.597Z  > pulse-find@0.1.0 build
+2026-11-30T08:02:13.597Z  > next build
+2026-11-30T08:02:13.597Z  
+2026-11-30T08:02:14.096Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-11-30T08:02:14.182Z  Applying modifyConfig from Vercel
+2026-11-30T08:02:14.190Z  ✓ Running next.config.ts took 89ms
+2026-11-30T08:02:14.308Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-11-30T08:02:14.309Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-11-30T08:02:14.309Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-11-30T08:02:14.309Z  https://nextjs.org/telemetry
+2026-11-30T08:02:14.309Z  
+2026-11-30T08:02:14.341Z  
+2026-11-30T08:02:14.386Z  Creating an optimized production build ...
+2026-11-30T08:02:32.616Z  ✓ Compiled successfully in 18.2s
+2026-11-30T08:02:32.623Z  Running TypeScript ...
+2026-11-30T08:02:46.187Z  Finished TypeScript in 13.6s ...
+2026-11-30T08:02:46.190Z  Collecting page data using 1 worker ...
+2026-11-30T08:02:46.782Z  Generating static pages using 1 worker (0/18) ...
+2026-11-30T08:02:47.079Z  Generating static pages using 1 worker (4/18)
+2026-11-30T08:02:47.083Z  Generating static pages using 1 worker (8/18)
+2026-11-30T08:02:47.218Z  (node:137) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+2026-11-30T08:02:47.218Z  (Use `node --trace-warnings ...` to show where the warning was created)
+2026-11-30T08:02:47.309Z  Generating static pages using 1 worker (13/18)
+2026-11-30T08:02:47.367Z  ✓ Generating static pages using 1 worker (18/18) in 588ms
+2026-11-30T08:02:47.374Z  Finalizing page optimization ...
+2026-11-30T08:02:47.486Z  Running onBuildComplete from Vercel
+2026-11-30T08:02:47.554Z  Warning: Detected "engines": { "node": ">=20" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:02:47.560Z  Warning: Detected "engines": { "node": ">=20" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:02:47.613Z  
+2026-11-30T08:02:47.616Z  Route (app)
+2026-11-30T08:02:47.616Z  ┌ ƒ /
+2026-11-30T08:02:47.616Z  ├ ○ /_not-found
+2026-11-30T08:02:47.616Z  ├ ○ /about
+2026-11-30T08:02:47.616Z  ├ ƒ /api/account/delete
+2026-11-30T08:02:47.616Z  ├ ƒ /api/account/export
+2026-11-30T08:02:47.616Z  ├ ƒ /api/auth/attempt
+2026-11-30T08:02:47.616Z  ├ ƒ /api/cron/sync-sheet
+2026-11-30T08:02:47.616Z  ├ ƒ /app
+2026-11-30T08:02:47.616Z  ├ ƒ /app/connect
+2026-11-30T08:02:47.616Z  ├ ƒ /app/leads
+2026-11-30T08:02:47.616Z  ├ ƒ /app/networking
+2026-11-30T08:02:47.616Z  ├ ƒ /app/setup
+2026-11-30T08:02:47.616Z  ├ ƒ /app/sheet
+2026-11-30T08:02:47.617Z  ├ ƒ /auth/callback
+2026-11-30T08:02:47.617Z  ├ ○ /auth/reset-password
+2026-11-30T08:02:47.617Z  ├ ƒ /auth/signout
+2026-11-30T08:02:47.617Z  ├ ○ /bookmarklet
+2026-11-30T08:02:47.617Z  ├ ƒ /demo
+2026-11-30T08:02:47.617Z  ├ ○ /demo/connect
+2026-11-30T08:02:47.617Z  ├ ○ /demo/jobs
+2026-11-30T08:02:47.617Z  ├ ○ /demo/leads
+2026-11-30T08:02:47.617Z  ├ ○ /demo/networking
+2026-11-30T08:02:47.617Z  ├ ○ /demo/sheet
+2026-11-30T08:02:47.617Z  ├ ○ /forgot-password
+2026-11-30T08:02:47.617Z  ├ ○ /icon.svg
+2026-11-30T08:02:47.617Z  ├ ƒ /jobs
+2026-11-30T08:02:47.617Z  ├ ○ /login
+2026-11-30T08:02:47.617Z  ├ ○ /privacy
+2026-11-30T08:02:47.617Z  ├ ƒ /save
+2026-11-30T08:02:47.617Z  └ ○ /signup
+2026-11-30T08:02:47.617Z  
+2026-11-30T08:02:47.617Z  
+2026-11-30T08:02:47.617Z  ƒ Proxy (Middleware)
+2026-11-30T08:02:47.617Z  
+2026-11-30T08:02:47.617Z  ○  (Static)   prerendered as static content
+2026-11-30T08:02:47.619Z  ƒ  (Dynamic)  server-rendered on demand
+2026-11-30T08:02:47.619Z  
+2026-11-30T08:02:48.130Z  Build Completed in /vercel/output [49s]
+2026-11-30T08:02:48.162Z  Deploying outputs...
+2026-11-30T08:02:55.024Z  Deployment completed
+2026-11-30T08:02:55.029Z  Creating build cache...
+2026-11-30T08:03:08.940Z  Created build cache: 14s
+2026-11-30T08:03:08.940Z  Uploading build cache [262.43 MB]
+2026-11-30T08:03:14.450Z  Build cache uploaded: 5.510s
+status	● Ready

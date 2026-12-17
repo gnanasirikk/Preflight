@@ -41,5 +41,7 @@ export function detectEsmCjsConflict(sourceFile: SourceFile, projectRoot: string
 export function runTest(filePath: string, projectRoot: string) {
   const project = new Project();
   const sourceFile = project.addSourceFileAtPath(filePath);
-  console.log(JSON.stringify(detectEsmCjsConflict(sourceFile, projectRoot), null, 2));
+  const out = detectEsmCjsConflict(sourceFile, projectRoot);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

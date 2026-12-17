@@ -1,0 +1,243 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-joshuadeguzman-gemini-photobooth-mtm373fmk.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T06:16:44.944Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T06:16:44.945Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T06:16:44.970Z  Retrieving list of deployment files...
+2026-12-01T06:16:45.103Z  Previous build caches not available.
+2026-12-01T06:16:45.320Z  Concatenating deployment archive files...
+2026-12-01T06:16:45.321Z  Extracting deployment files...
+2026-12-01T06:16:45.742Z  Extracted 111 deployment files...
+2026-12-01T06:16:46.770Z  Running "vercel build"
+2026-12-01T06:16:46.783Z  Vercel CLI 66.6.0
+2026-12-01T06:16:47.195Z  Installing dependencies...
+2026-12-01T06:16:48.182Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T06:16:51.400Z  npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-01T06:17:01.740Z  
+2026-12-01T06:17:01.740Z  added 206 packages in 14s
+2026-12-01T06:17:01.740Z  
+2026-12-01T06:17:01.740Z  41 packages are looking for funding
+2026-12-01T06:17:01.740Z  run `npm fund` for details
+2026-12-01T06:17:01.741Z  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-12-01T06:17:01.742Z  npm warn install-scripts   ffmpeg-static@5.3.0 (install: node install.js)
+2026-12-01T06:17:01.742Z  npm warn install-scripts   protobufjs@7.6.6 (postinstall: node scripts/postinstall)
+2026-12-01T06:17:01.742Z  npm warn install-scripts
+2026-12-01T06:17:01.743Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-01T06:17:01.810Z  Detected Next.js version: 16.4.6
+2026-12-01T06:17:01.830Z  Running "npm run build"
+2026-12-01T06:17:01.969Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T06:17:01.991Z  
+2026-12-01T06:17:01.991Z  > gemini-omni-photobooth@0.1.0 build
+2026-12-01T06:17:01.991Z  > next build
+2026-12-01T06:17:01.991Z  
+2026-12-01T06:17:02.527Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-12-01T06:17:02.641Z  Applying modifyConfig from Vercel
+2026-12-01T06:17:02.645Z  ✓ Running next.config.ts took 117ms
+2026-12-01T06:17:02.681Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T06:17:02.683Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T06:17:02.684Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T06:17:02.684Z  https://nextjs.org/telemetry
+2026-12-01T06:17:02.684Z  
+2026-12-01T06:17:02.712Z  
+2026-12-01T06:17:02.759Z  Creating an optimized production build ...
+2026-12-01T06:17:17.728Z  ✓ Compiled successfully in 15.0s
+2026-12-01T06:17:17.730Z  Running TypeScript ...
+2026-12-01T06:17:21.177Z  Finished TypeScript in 3.4s ...
+2026-12-01T06:17:21.183Z  Collecting page data using 1 worker ...
+2026-12-01T06:17:22.338Z  Generating static pages using 1 worker (0/6) ...
+2026-12-01T06:17:22.648Z  Generating static pages using 1 worker (1/6)
+2026-12-01T06:17:22.659Z  Generating static pages using 1 worker (2/6)
+2026-12-01T06:17:22.668Z  Generating static pages using 1 worker (4/6)
+2026-12-01T06:17:22.669Z  ✓ Generating static pages using 1 worker (6/6) in 330ms
+2026-12-01T06:17:22.675Z  Turbopack build encountered 5 warnings:
+2026-12-01T06:17:22.677Z  ./src/lib/server/compress.ts:88:17
+2026-12-01T06:17:22.677Z  Warning: Dynamic filesystem access causes tracing of the whole project
+2026-12-01T06:17:22.677Z  86 |     await fs.writeFile(src, input);
+2026-12-01T06:17:22.677Z  87 |     await new Promise<void>((resolve, reject) => {
+2026-12-01T06:17:22.677Z  > 88 |       const p = spawn(bin, [
+2026-12-01T06:17:22.677Z  |                 ^^^^^^^^^^^
+2026-12-01T06:17:22.677Z  > 89 |         "-v", "error", "-y", "-i", src,
+2026-12-01T06:17:22.677Z  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.678Z  > 90 |         "-c:v", "libx264", "-preset", COMPRESS.preset, "-crf", String(COMPRESS.crf), "-pix...
+2026-12-01T06:17:22.678Z  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.678Z  > 91 |         "-c:a", "aac", "-b:a", `${COMPRESS.audioKbps}k`,
+2026-12-01T06:17:22.678Z  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.678Z  > 92 |         "-movflags", "+faststart",
+2026-12-01T06:17:22.678Z  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.678Z  > 93 |         out,
+2026-12-01T06:17:22.678Z  | ^^^^^^^^^^^^
+2026-12-01T06:17:22.678Z  > 94 |       ]);
+2026-12-01T06:17:22.678Z  | ^^^^^^^^
+2026-12-01T06:17:22.678Z  95 |       const t = setTimeout(() => { p.kill("SIGKILL"); reject(new Error("ffmpeg timeout"));...
+2026-12-01T06:17:22.678Z  96 |       p.on("error", (e) => { clearTimeout(t); reject(e); });
+2026-12-01T06:17:22.679Z  97 |       p.on("close", (code) => { clearTimeout(t); code === 0 ? resolve() : reject(new Error...
+2026-12-01T06:17:22.679Z  
+2026-12-01T06:17:22.679Z  Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+2026-12-01T06:17:22.679Z  This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+2026-12-01T06:17:22.679Z  This can slow down deployments or lead to failures when size limits are exceeded.
+2026-12-01T06:17:22.679Z  To resolve this, you can
+2026-12-01T06:17:22.680Z  - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+2026-12-01T06:17:22.680Z  - only use them in development, or
+2026-12-01T06:17:22.680Z  - opt out by adding an ignore comment to the highlighted call: child_process.spawn(/*turbopackIgnore: true*/ ...), or
+2026-12-01T06:17:22.680Z  - remove them.
+2026-12-01T06:17:22.680Z  
+2026-12-01T06:17:22.681Z  Import traces:
+2026-12-01T06:17:22.681Z  #1 [App Route]:
+2026-12-01T06:17:22.681Z  ./src/lib/server/compress.ts
+2026-12-01T06:17:22.681Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.681Z  ./src/app/api/gallery/[name]/route.ts
+2026-12-01T06:17:22.681Z  
+2026-12-01T06:17:22.681Z  #2 [App Route]:
+2026-12-01T06:17:22.681Z  ./src/lib/server/compress.ts
+2026-12-01T06:17:22.681Z  ./src/lib/server/videoJobs.ts
+2026-12-01T06:17:22.681Z  ./src/app/api/video/status/route.ts
+2026-12-01T06:17:22.681Z  
+2026-12-01T06:17:22.681Z  
+2026-12-01T06:17:22.681Z  ./src/lib/server/gallery.ts:114:19
+2026-12-01T06:17:22.681Z  Warning: Dynamic filesystem access causes tracing of the whole project
+2026-12-01T06:17:22.681Z  112 |   let names: string[];
+2026-12-01T06:17:22.681Z  113 |   try {
+2026-12-01T06:17:22.681Z  > 114 |     names = await fs.readdir(GALLERY_DIR);
+2026-12-01T06:17:22.681Z  |                   ^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.681Z  115 |   } catch {
+2026-12-01T06:17:22.681Z  116 |     return [];
+2026-12-01T06:17:22.681Z  117 |   }
+2026-12-01T06:17:22.681Z  
+2026-12-01T06:17:22.681Z  Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+2026-12-01T06:17:22.684Z  This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+2026-12-01T06:17:22.684Z  This can slow down deployments or lead to failures when size limits are exceeded.
+2026-12-01T06:17:22.684Z  To resolve this, you can
+2026-12-01T06:17:22.684Z  - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+2026-12-01T06:17:22.684Z  - only use them in development, or
+2026-12-01T06:17:22.684Z  - opt out by adding an ignore comment to the highlighted call: fs.readdir(/*turbopackIgnore: true*/ ...), or
+2026-12-01T06:17:22.685Z  - remove them.
+2026-12-01T06:17:22.685Z  
+2026-12-01T06:17:22.685Z  Import traces:
+2026-12-01T06:17:22.685Z  App Route:
+2026-12-01T06:17:22.686Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.686Z  ./src/app/api/gallery/[name]/route.ts
+2026-12-01T06:17:22.686Z  
+2026-12-01T06:17:22.686Z  Server Component:
+2026-12-01T06:17:22.686Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.686Z  ./src/app/gallery/page.tsx
+2026-12-01T06:17:22.686Z  
+2026-12-01T06:17:22.687Z  
+2026-12-01T06:17:22.687Z  ./src/lib/server/gallery.ts:121:22
+2026-12-01T06:17:22.687Z  Warning: Dynamic filesystem access causes tracing of the whole project
+2026-12-01T06:17:22.687Z  119 |   for (const file of names) {
+2026-12-01T06:17:22.687Z  120 |     if (!isSafeName(file)) continue;
+2026-12-01T06:17:22.687Z  > 121 |     const st = await fs.stat(path.join(GALLERY_DIR, file)).catch(() => null);
+2026-12-01T06:17:22.687Z  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.687Z  122 |     if (!st?.isFile()) continue;
+2026-12-01T06:17:22.687Z  123 |     items.push(toItem(file, `/api/gallery/${file}`, st.mtimeMs));
+2026-12-01T06:17:22.687Z  124 |   }
+2026-12-01T06:17:22.687Z  
+2026-12-01T06:17:22.687Z  Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+2026-12-01T06:17:22.688Z  This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+2026-12-01T06:17:22.688Z  This can slow down deployments or lead to failures when size limits are exceeded.
+2026-12-01T06:17:22.688Z  To resolve this, you can
+2026-12-01T06:17:22.688Z  - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+2026-12-01T06:17:22.688Z  - only use them in development, or
+2026-12-01T06:17:22.688Z  - opt out by adding an ignore comment to the highlighted call: fs.stat(/*turbopackIgnore: true*/ ...), or
+2026-12-01T06:17:22.688Z  - remove them.
+2026-12-01T06:17:22.688Z  
+2026-12-01T06:17:22.688Z  Import traces:
+2026-12-01T06:17:22.688Z  App Route:
+2026-12-01T06:17:22.688Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.688Z  ./src/app/api/gallery/[name]/route.ts
+2026-12-01T06:17:22.688Z  
+2026-12-01T06:17:22.688Z  Server Component:
+2026-12-01T06:17:22.688Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.688Z  ./src/app/gallery/page.tsx
+2026-12-01T06:17:22.688Z  
+2026-12-01T06:17:22.688Z  
+2026-12-01T06:17:22.688Z  ./src/lib/server/gallery.ts:121:30
+2026-12-01T06:17:22.688Z  Warning: Dynamic filesystem access causes tracing of the whole project
+2026-12-01T06:17:22.688Z  119 |   for (const file of names) {
+2026-12-01T06:17:22.689Z  120 |     if (!isSafeName(file)) continue;
+2026-12-01T06:17:22.689Z  > 121 |     const st = await fs.stat(path.join(GALLERY_DIR, file)).catch(() => null);
+2026-12-01T06:17:22.689Z  |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.689Z  122 |     if (!st?.isFile()) continue;
+2026-12-01T06:17:22.689Z  123 |     items.push(toItem(file, `/api/gallery/${file}`, st.mtimeMs));
+2026-12-01T06:17:22.689Z  124 |   }
+2026-12-01T06:17:22.689Z  
+2026-12-01T06:17:22.689Z  Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+2026-12-01T06:17:22.689Z  This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+2026-12-01T06:17:22.689Z  This can slow down deployments or lead to failures when size limits are exceeded.
+2026-12-01T06:17:22.689Z  To resolve this, you can
+2026-12-01T06:17:22.689Z  - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+2026-12-01T06:17:22.689Z  - only use them in development, or
+2026-12-01T06:17:22.689Z  - opt out by adding an ignore comment to the highlighted call: path.join(/*turbopackIgnore: true*/ ...), or
+2026-12-01T06:17:22.689Z  - remove them.
+2026-12-01T06:17:22.689Z  
+2026-12-01T06:17:22.689Z  Import traces:
+2026-12-01T06:17:22.689Z  App Route:
+2026-12-01T06:17:22.690Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.690Z  ./src/app/api/gallery/[name]/route.ts
+2026-12-01T06:17:22.690Z  
+2026-12-01T06:17:22.690Z  Server Component:
+2026-12-01T06:17:22.690Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.690Z  ./src/app/gallery/page.tsx
+2026-12-01T06:17:22.690Z  
+2026-12-01T06:17:22.690Z  
+2026-12-01T06:17:22.690Z  ./src/lib/server/gallery.ts:15:28
+2026-12-01T06:17:22.690Z  Warning: Dynamic filesystem access causes tracing of the whole project
+2026-12-01T06:17:22.690Z  13 | ...s the date. See gallery/README.md.
+2026-12-01T06:17:22.691Z  14 | ...
+2026-12-01T06:17:22.691Z  > 15 | ...IR = path.resolve(process.env.GALLERY_DIR || path.join(process.cwd(), "gallery"));
+2026-12-01T06:17:22.692Z  |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-01T06:17:22.692Z  16 | ...
+2026-12-01T06:17:22.692Z  17 | ...ted by "Add to gallery". Omni 720p clips are ~1 MB per second. */
+2026-12-01T06:17:22.692Z  18 | ...AX_BYTES = 40 * 1024 * 1024;
+2026-12-01T06:17:22.693Z  
+2026-12-01T06:17:22.693Z  Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+2026-12-01T06:17:22.693Z  This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+2026-12-01T06:17:22.693Z  This can slow down deployments or lead to failures when size limits are exceeded.
+2026-12-01T06:17:22.693Z  To resolve this, you can
+2026-12-01T06:17:22.694Z  - make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+2026-12-01T06:17:22.694Z  - only use them in development, or
+2026-12-01T06:17:22.694Z  - opt out by adding an ignore comment to the highlighted call: path.resolve(/*turbopackIgnore: true*/ ...), or
+2026-12-01T06:17:22.694Z  - remove them.
+2026-12-01T06:17:22.694Z  
+2026-12-01T06:17:22.695Z  Import traces:
+2026-12-01T06:17:22.695Z  App Route:
+2026-12-01T06:17:22.695Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.695Z  ./src/app/api/gallery/[name]/route.ts
+2026-12-01T06:17:22.695Z  
+2026-12-01T06:17:22.696Z  Server Component:
+2026-12-01T06:17:22.696Z  ./src/lib/server/gallery.ts
+2026-12-01T06:17:22.696Z  ./src/app/gallery/page.tsx
+2026-12-01T06:17:22.696Z  
+2026-12-01T06:17:22.697Z  
+2026-12-01T06:17:22.697Z  Finalizing page optimization ...
+2026-12-01T06:17:22.826Z  Running onBuildComplete from Vercel
+2026-12-01T06:17:22.983Z  
+2026-12-01T06:17:22.984Z  Route (app)
+2026-12-01T06:17:22.985Z  ┌ ○ /
+2026-12-01T06:17:22.985Z  ├ ○ /_not-found
+2026-12-01T06:17:22.985Z  ├ ƒ /api/config
+2026-12-01T06:17:22.985Z  ├ ƒ /api/gallery
+2026-12-01T06:17:22.985Z  ├ ƒ /api/gallery/[name]
+2026-12-01T06:17:22.986Z  ├ ƒ /api/image
+2026-12-01T06:17:22.986Z  ├ ƒ /api/unlock
+2026-12-01T06:17:22.986Z  ├ ƒ /api/video
+2026-12-01T06:17:22.986Z  ├ ƒ /api/video/file
+2026-12-01T06:17:22.986Z  ├ ƒ /api/video/status
+2026-12-01T06:17:22.986Z  ├ ƒ /gallery
+2026-12-01T06:17:22.987Z  ├ ○ /privacy
+2026-12-01T06:17:22.987Z  ├ ○ /terms
+2026-12-01T06:17:22.987Z  └ ○ /unlock
+2026-12-01T06:17:22.987Z  
+2026-12-01T06:17:22.987Z  
+2026-12-01T06:17:22.988Z  ƒ Proxy (Middleware)
+2026-12-01T06:17:22.988Z  
+2026-12-01T06:17:22.989Z  ○  (Static)   prerendered as static content
+2026-12-01T06:17:22.989Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T06:17:22.989Z  
+2026-12-01T06:17:23.453Z  Build Completed in /vercel/output [36s]
+2026-12-01T06:17:23.523Z  Deploying outputs...
+2026-12-01T06:17:38.314Z  Deployment completed
+2026-12-01T06:17:38.319Z  Creating build cache...
+2026-12-01T06:17:56.331Z  Created build cache: 18s
+2026-12-01T06:17:56.332Z  Uploading build cache [220.70 MB]
+2026-12-01T06:17:59.334Z  Build cache uploaded: 3.002s
+status	● Ready

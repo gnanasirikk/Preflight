@@ -1,0 +1,18 @@
+{
+  "n": 65,
+  "failed": 7,
+  "best_model": "Logistic regression",
+  "importance": {
+    "top-level-client-init": 0.0042,
+    "esm-cjs-conflict": 0.0054,
+    "oversized-serverless-function": 0.0109,
+    "low": 0.0174,
+    "node-engine-mismatch": 0.0184,
+    "llm-json-markdown-wrapping": 0.0637,
+    "high": 0.1333,
+    "missing-env-var-declaration": 0.1638,
+    "hardcoded-localhost-url": 0.186,
+    "medium": 0.196,
+    "missing-dynamic-export": 0.2007
+  }
+}

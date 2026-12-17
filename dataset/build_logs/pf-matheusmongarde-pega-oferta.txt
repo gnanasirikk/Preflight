@@ -1,0 +1,126 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-matheusmongarde-pega-oferta-8n7xspr1c.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T08:04:28.395Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T08:04:28.396Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T08:04:28.412Z  Retrieving list of deployment files...
+2026-12-01T08:04:28.529Z  Previous build caches not available.
+2026-12-01T08:04:28.769Z  Concatenating deployment archive files...
+2026-12-01T08:04:28.770Z  Extracting deployment files...
+2026-12-01T08:04:29.172Z  Extracted 137 deployment files...
+2026-12-01T08:04:30.357Z  Running "vercel build"
+2026-12-01T08:04:30.370Z  Vercel CLI 66.6.0
+2026-12-01T08:04:30.762Z  Warning: Detected "engines": { "node": ">=22.5" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-12-01T08:04:30.776Z  Installing dependencies...
+2026-12-01T08:04:31.842Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:04:40.651Z  
+2026-12-01T08:04:40.651Z  added 52 packages in 10s
+2026-12-01T08:04:40.651Z  
+2026-12-01T08:04:40.652Z  16 packages are looking for funding
+2026-12-01T08:04:40.652Z  run `npm fund` for details
+2026-12-01T08:04:40.777Z  Detected Next.js version: 15.5.29
+2026-12-01T08:04:40.785Z  Running "npm run build"
+2026-12-01T08:04:40.981Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:04:41.003Z  
+2026-12-01T08:04:41.003Z  > pega-oferta@1.2.4 build
+2026-12-01T08:04:41.003Z  > next build
+2026-12-01T08:04:41.004Z  
+2026-12-01T08:04:42.023Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T08:04:42.023Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T08:04:42.023Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T08:04:42.023Z  https://nextjs.org/telemetry
+2026-12-01T08:04:42.024Z  
+2026-12-01T08:04:42.138Z  ▲ Next.js 15.5.29
+2026-12-01T08:04:42.139Z  
+2026-12-01T08:04:42.206Z  Creating an optimized production build ...
+2026-12-01T08:05:02.118Z  ✓ Compiled successfully in 16.5s
+2026-12-01T08:05:02.155Z  Linting and checking validity of types ...
+2026-12-01T08:05:12.919Z  Collecting page data ...
+2026-12-01T08:05:15.548Z  Generating static pages (0/18) ...
+2026-12-01T08:05:16.785Z  Generating static pages (4/18)
+2026-12-01T08:05:16.788Z  Generating static pages (8/18)
+2026-12-01T08:05:16.790Z  Generating static pages (13/18)
+2026-12-01T08:05:17.115Z  ✓ Generating static pages (18/18)
+2026-12-01T08:05:17.910Z  Finalizing page optimization ...
+2026-12-01T08:05:17.910Z  Collecting build traces ...
+2026-12-01T08:05:26.708Z  
+2026-12-01T08:05:26.714Z  Route (app)                                 Size  First Load JS
+2026-12-01T08:05:26.714Z  ┌ ƒ /                                    3.45 kB         110 kB
+2026-12-01T08:05:26.715Z  ├ ○ /_not-found                            999 B         104 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/afiliados/shopee                  234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/auth                              234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/automacao                         234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/cascata                           234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/conexoes                          234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/conexoes/testar                   234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/config                            234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/crm                               234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/crm/auto                          234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/crm/avisar                        234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/cupons                            234 B         103 kB
+2026-12-01T08:05:26.715Z  ├ ƒ /api/cupons/[id]/disparar              234 B         103 kB
+2026-12-01T08:05:26.716Z  ├ ƒ /api/cupons/[id]/reportar              234 B         103 kB
+2026-12-01T08:05:26.716Z  ├ ƒ /api/cupons/capturar                   234 B         103 kB
+2026-12-01T08:05:26.717Z  ├ ƒ /api/cupons/padrao                     234 B         103 kB
+2026-12-01T08:05:26.717Z  ├ ƒ /api/cupons/status-auto                234 B         103 kB
+2026-12-01T08:05:26.718Z  ├ ƒ /api/extensao/download                 234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/fila                              234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/fontes                            234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/fontes/[id]                       234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/fontes/coletar                    234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/grupos                            234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/limpar-dados                      234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/marcas                            234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/marcas/[id]                       234 B         103 kB
+2026-12-01T08:05:26.719Z  ├ ƒ /api/monitor                           234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/monitor/checar                    234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/ofertas                           234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/ofertas/[id]                      234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/ofertas/[id]/disparar             234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/parser                            234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/termos                            234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/tokens                            234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/v1/cupons                         234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/v1/disparar                       234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/v1/grupos                         234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/v1/ofertas                        234 B         103 kB
+2026-12-01T08:05:26.720Z  ├ ƒ /api/v1/status                         234 B         103 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /api/whatsapp/baileys                  234 B         103 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /cascata                             5.29 kB         121 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /conexoes                            7.45 kB         110 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /conta                               4.78 kB         108 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /crm                                 5.38 kB         108 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /cupons                              10.8 kB         117 kB
+2026-12-01T08:05:26.721Z  ├ ○ /entrar                                990 B         107 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /entrar/[slug]                         234 B         103 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /fila                                 9.1 kB         125 kB
+2026-12-01T08:05:26.721Z  ├ ƒ /fontes                              13.9 kB         120 kB
+2026-12-01T08:05:26.722Z  ├ ○ /icon.svg                                0 B            0 B
+2026-12-01T08:05:26.722Z  ├ ○ /instalar                            1.58 kB         111 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /instalar/[passo]                    6.41 kB         113 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /ir/[id]                               234 B         103 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /marcas                              11.7 kB         114 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /monitor                             5.73 kB         108 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /ofertas                             9.64 kB         112 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /pedagio                             2.45 kB         105 kB
+2026-12-01T08:05:26.722Z  ├ ƒ /termos                                971 B         107 kB
+2026-12-01T08:05:26.723Z  └ ƒ /vitrine                             2.07 kB         108 kB
+2026-12-01T08:05:26.723Z  + First Load JS shared by all             103 kB
+2026-12-01T08:05:26.723Z  ├ chunks/1255-b84741b894bb9354.js      46.6 kB
+2026-12-01T08:05:26.723Z  ├ chunks/4bd1b696-f785427dddbba9fb.js  54.2 kB
+2026-12-01T08:05:26.723Z  └ other shared chunks (total)          1.94 kB
+2026-12-01T08:05:26.723Z  
+2026-12-01T08:05:26.727Z  
+2026-12-01T08:05:26.727Z  ○  (Static)   prerendered as static content
+2026-12-01T08:05:26.728Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T08:05:26.728Z  
+2026-12-01T08:05:26.998Z  Traced Next.js server files in: 109.137ms
+2026-12-01T08:05:27.438Z  Created all serverless functions in: 439.872ms
+2026-12-01T08:05:27.502Z  Collected static files (public/, static/, .next/static): 19.135ms
+2026-12-01T08:05:27.663Z  Build Completed in /vercel/output [57s]
+2026-12-01T08:05:27.705Z  Deploying outputs...
+2026-12-01T08:05:34.752Z  Deployment completed
+2026-12-01T08:05:34.756Z  Creating build cache...
+2026-12-01T08:05:46.173Z  Created build cache: 11s
+2026-12-01T08:05:46.173Z  Uploading build cache [119.71 MB]
+2026-12-01T08:05:49.511Z  Build cache uploaded: 3.338s
+status	● Ready

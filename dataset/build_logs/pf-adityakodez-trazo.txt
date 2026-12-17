@@ -1,0 +1,94 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-adityakodez-trazo-jyrmeoc8q-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T08:07:30.586Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T08:07:30.587Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T08:07:30.598Z  Retrieving list of deployment files...
+2026-12-01T08:07:30.688Z  Previous build caches not available.
+2026-12-01T08:07:30.922Z  Concatenating deployment archive files...
+2026-12-01T08:07:30.923Z  Extracting deployment files...
+2026-12-01T08:07:31.188Z  Extracted 194 deployment files...
+2026-12-01T08:07:32.014Z  Running "vercel build"
+2026-12-01T08:07:32.022Z  Vercel CLI 66.6.0
+2026-12-01T08:07:32.285Z  Warning: Detected "engines": { "node": ">=20.9.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-12-01T08:07:32.297Z  Installing dependencies...
+2026-12-01T08:07:32.957Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:07:39.290Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-12-01T08:07:45.945Z  
+2026-12-01T08:07:45.946Z  added 473 packages in 13s
+2026-12-01T08:07:45.946Z  
+2026-12-01T08:07:45.946Z  155 packages are looking for funding
+2026-12-01T08:07:45.947Z  run `npm fund` for details
+2026-12-01T08:07:46.007Z  Detected Next.js version: 16.4.6
+2026-12-01T08:07:46.024Z  Running "npm run build"
+2026-12-01T08:07:46.132Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:07:46.154Z  
+2026-12-01T08:07:46.155Z  > trazo-site@0.1.0 build
+2026-12-01T08:07:46.155Z  > npm run pkg:build && next build
+2026-12-01T08:07:46.155Z  
+2026-12-01T08:07:46.291Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T08:07:46.315Z  
+2026-12-01T08:07:46.315Z  > trazo-site@0.1.0 pkg:build
+2026-12-01T08:07:46.315Z  > node packages/trazo/scripts/build.mjs
+2026-12-01T08:07:46.315Z  
+2026-12-01T08:07:49.329Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-12-01T08:07:49.426Z  Applying modifyConfig from Vercel
+2026-12-01T08:07:49.433Z  ✓ Running next.config.ts took 103ms
+2026-12-01T08:07:49.475Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T08:07:49.475Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T08:07:49.475Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T08:07:49.475Z  https://nextjs.org/telemetry
+2026-12-01T08:07:49.476Z  
+2026-12-01T08:07:49.510Z  - Experiments (use with caution):
+2026-12-01T08:07:49.510Z  · optimizePackageImports
+2026-12-01T08:07:49.511Z  
+2026-12-01T08:07:49.556Z  Creating an optimized production build ...
+2026-12-01T08:07:58.905Z  ✓ Compiled successfully in 9.3s
+2026-12-01T08:07:58.910Z  Running TypeScript ...
+2026-12-01T08:08:06.871Z  Finished TypeScript in 8.0s ...
+2026-12-01T08:08:06.876Z  Collecting page data using 1 worker ...
+2026-12-01T08:08:07.584Z  Generating static pages using 1 worker (0/254) ...
+2026-12-01T08:08:11.021Z  Generating static pages using 1 worker (63/254)
+2026-12-01T08:08:12.620Z  Generating static pages using 1 worker (126/254)
+2026-12-01T08:08:12.679Z  Generating static pages using 1 worker (190/254)
+2026-12-01T08:08:13.531Z  ✓ Generating static pages using 1 worker (254/254) in 5.9s
+2026-12-01T08:08:13.678Z  Finalizing page optimization ...
+2026-12-01T08:08:13.789Z  Running onBuildComplete from Vercel
+2026-12-01T08:08:14.073Z  Warning: Detected "engines": { "node": ">=20.9.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-12-01T08:08:15.227Z  
+2026-12-01T08:08:15.232Z  Route (app)                                  Revalidate  Expire
+2026-12-01T08:08:15.232Z  ┌ ○ /                                                5m      1y
+2026-12-01T08:08:15.232Z  ├ ○ /_not-found
+2026-12-01T08:08:15.232Z  ├ ○ /icon
+2026-12-01T08:08:15.232Z  ├ ○ /library                                         5m      1y
+2026-12-01T08:08:15.232Z  ├   /library/[id]
+2026-12-01T08:08:15.232Z  │ ├ ● /library/baby-squid                            5m      1y
+2026-12-01T08:08:15.233Z  │ ├ ● /library/conch-shell                           5m      1y
+2026-12-01T08:08:15.233Z  │ ├ ● /library/flapjack-octopus                      5m      1y
+2026-12-01T08:08:15.233Z  │ └ ● [+118 more paths]
+2026-12-01T08:08:15.233Z  ├ ƒ /library/[id]/opengraph-image-1dmenc
+2026-12-01T08:08:15.233Z  ├   /library/[id]/sticker.svg
+2026-12-01T08:08:15.234Z  │ ├ ● /library/baby-squid/sticker.svg
+2026-12-01T08:08:15.234Z  │ ├ ● /library/conch-shell/sticker.svg
+2026-12-01T08:08:15.234Z  │ ├ ● /library/flapjack-octopus/sticker.svg
+2026-12-01T08:08:15.234Z  │ └ ● [+118 more paths]
+2026-12-01T08:08:15.234Z  ├ ○ /library/bookmarks                               5m      1y
+2026-12-01T08:08:15.234Z  ├ ○ /library/skill                                   5m      1y
+2026-12-01T08:08:15.234Z  ├ ○ /llms-full.txt
+2026-12-01T08:08:15.234Z  ├ ○ /llms.txt
+2026-12-01T08:08:15.235Z  ├ ○ /opengraph-image
+2026-12-01T08:08:15.235Z  ├ ○ /robots.txt
+2026-12-01T08:08:15.235Z  └ ○ /sitemap.xml
+2026-12-01T08:08:15.235Z  
+2026-12-01T08:08:15.235Z  
+2026-12-01T08:08:15.235Z  ○  (Static)   prerendered as static content
+2026-12-01T08:08:15.235Z  ●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+2026-12-01T08:08:15.236Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T08:08:15.236Z  
+2026-12-01T08:08:16.110Z  Build Completed in /vercel/output [44s]
+2026-12-01T08:08:16.135Z  Deploying outputs...
+2026-12-01T08:08:22.192Z  Deployment completed
+2026-12-01T08:08:22.195Z  Creating build cache...
+2026-12-01T08:08:35.051Z  Created build cache: 13s
+2026-12-01T08:08:35.051Z  Uploading build cache [253.76 MB]
+2026-12-01T08:08:38.103Z  Build cache uploaded: 3.052s
+status	● Ready

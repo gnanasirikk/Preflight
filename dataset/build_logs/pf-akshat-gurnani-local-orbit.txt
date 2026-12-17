@@ -1,0 +1,112 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-akshat-gurnani-local-orbit-9f4ax1ii0.vercel.app" in gnanasirikk-7629s-projects
+2026-11-30T08:28:58.908Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-30T08:28:58.909Z  Build machine configuration: 2 cores, 8 GB
+2026-11-30T08:28:58.931Z  Retrieving list of deployment files...
+2026-11-30T08:28:59.049Z  Previous build caches not available.
+2026-11-30T08:28:59.256Z  Concatenating deployment archive files...
+2026-11-30T08:28:59.257Z  Extracting deployment files...
+2026-11-30T08:28:59.634Z  Extracted 56 deployment files...
+2026-11-30T08:29:00.768Z  Running "vercel build"
+2026-11-30T08:29:00.784Z  Vercel CLI 66.6.0
+2026-11-30T08:29:01.210Z  Warning: Detected "engines": { "node": ">=22" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:29:01.231Z  Installing dependencies...
+2026-11-30T08:29:01.995Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:29:21.054Z  
+2026-11-30T08:29:21.055Z  added 312 packages in 20s
+2026-11-30T08:29:21.055Z  
+2026-11-30T08:29:21.056Z  149 packages are looking for funding
+2026-11-30T08:29:21.056Z  run `npm fund` for details
+2026-11-30T08:29:21.056Z  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-11-30T08:29:21.056Z  npm warn install-scripts   better-sqlite3@13.0.3 (install: node-gyp rebuild)
+2026-11-30T08:29:21.057Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-11-30T08:29:21.057Z  npm warn install-scripts
+2026-11-30T08:29:21.057Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-30T08:29:21.139Z  Detected Next.js version: 16.4.3
+2026-11-30T08:29:21.159Z  Running "npm run build"
+2026-11-30T08:29:21.319Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:29:21.339Z  
+2026-11-30T08:29:21.340Z  > local-orbit@0.1.0 build
+2026-11-30T08:29:21.340Z  > npm run build:server && npm run build:web
+2026-11-30T08:29:21.340Z  
+2026-11-30T08:29:21.488Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:29:21.515Z  
+2026-11-30T08:29:21.515Z  > local-orbit@0.1.0 build:server
+2026-11-30T08:29:21.516Z  > tsup
+2026-11-30T08:29:21.516Z  
+2026-11-30T08:29:21.741Z  CLI Building entry: {"cli":"src/cli.ts","mcp/server":"src/mcp/server.ts"}
+2026-11-30T08:29:21.742Z  CLI Using tsconfig: tsconfig.json
+2026-11-30T08:29:21.742Z  CLI tsup v9.0.0
+2026-11-30T08:29:21.742Z  CLI Using tsup config: /vercel/path0/tsup.config.ts
+2026-11-30T08:29:21.744Z  CLI Target: node22
+2026-11-30T08:29:21.748Z  CLI Cleaning output folder
+2026-11-30T08:29:21.750Z  ESM Build start
+2026-11-30T08:29:21.782Z  ESM dist/cli.js            17.49 KB
+2026-11-30T08:29:21.782Z  ESM dist/chunk-WWYTFIRI.js 26.14 KB
+2026-11-30T08:29:21.782Z  ESM dist/mcp/server.js     15.71 KB
+2026-11-30T08:29:21.783Z  ESM ⚡️ Build success in 33ms
+2026-11-30T08:29:21.956Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:29:21.983Z  
+2026-11-30T08:29:21.983Z  > local-orbit@0.1.0 build:web
+2026-11-30T08:29:21.983Z  > next build
+2026-11-30T08:29:21.983Z  
+2026-11-30T08:29:22.675Z  ▲ Next.js 16.4.3 (Turbopack)
+2026-11-30T08:29:22.815Z  Applying modifyConfig from Vercel
+2026-11-30T08:29:22.821Z  ✓ Running next.config.ts took 145ms
+2026-11-30T08:29:22.905Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-11-30T08:29:22.906Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-11-30T08:29:22.906Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-11-30T08:29:22.906Z  https://nextjs.org/telemetry
+2026-11-30T08:29:22.906Z  
+2026-11-30T08:29:22.941Z  
+2026-11-30T08:29:22.993Z  Creating an optimized production build ...
+2026-11-30T08:29:33.164Z  ✓ Compiled successfully in 10.1s
+2026-11-30T08:29:33.165Z  Running TypeScript ...
+2026-11-30T08:29:36.163Z  Finished TypeScript in 3.0s ...
+2026-11-30T08:29:36.167Z  Collecting page data using 1 worker ...
+2026-11-30T08:29:37.025Z  Generating static pages using 1 worker (0/7) ...
+2026-11-30T08:29:37.476Z  Generating static pages using 1 worker (1/7)
+2026-11-30T08:29:37.494Z  Generating static pages using 1 worker (3/7)
+2026-11-30T08:29:37.495Z  Generating static pages using 1 worker (5/7)
+2026-11-30T08:29:37.496Z  ✓ Generating static pages using 1 worker (7/7) in 472ms
+2026-11-30T08:29:37.505Z  Finalizing page optimization ...
+2026-11-30T08:29:37.606Z  Running onBuildComplete from Vercel
+2026-11-30T08:29:37.667Z  Warning: Detected "engines": { "node": ">=22" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:29:37.688Z  Warning: Detected "engines": { "node": ">=22" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:29:37.811Z  
+2026-11-30T08:29:37.815Z  Route (app)
+2026-11-30T08:29:37.815Z  ┌ ○ /
+2026-11-30T08:29:37.815Z  ├ ○ /_not-found
+2026-11-30T08:29:37.815Z  ├ ƒ /api/commands
+2026-11-30T08:29:37.816Z  ├ ƒ /api/commands/[id]
+2026-11-30T08:29:37.816Z  ├ ƒ /api/events
+2026-11-30T08:29:37.816Z  ├ ƒ /api/files
+2026-11-30T08:29:37.816Z  ├ ƒ /api/files/[id]
+2026-11-30T08:29:37.816Z  ├ ƒ /api/files/[id]/raw
+2026-11-30T08:29:37.816Z  ├ ƒ /api/orbits
+2026-11-30T08:29:37.816Z  ├ ƒ /api/projects
+2026-11-30T08:29:37.816Z  ├ ƒ /api/runs
+2026-11-30T08:29:37.817Z  ├ ƒ /api/runs/[id]
+2026-11-30T08:29:37.817Z  ├ ƒ /api/state
+2026-11-30T08:29:37.817Z  ├ ƒ /api/vault
+2026-11-30T08:29:37.817Z  ├ ƒ /api/vault/[id]
+2026-11-30T08:29:37.817Z  ├ ƒ /api/vault/[id]/promote
+2026-11-30T08:29:37.818Z  ├ ○ /files
+2026-11-30T08:29:37.818Z  ├ ○ /orbits
+2026-11-30T08:29:37.818Z  ├ ○ /state
+2026-11-30T08:29:37.818Z  └ ○ /vault
+2026-11-30T08:29:37.818Z  
+2026-11-30T08:29:37.818Z  
+2026-11-30T08:29:37.818Z  ƒ Proxy (Middleware)
+2026-11-30T08:29:37.819Z  
+2026-11-30T08:29:37.819Z  ○  (Static)   prerendered as static content
+2026-11-30T08:29:37.820Z  ƒ  (Dynamic)  server-rendered on demand
+2026-11-30T08:29:37.820Z  
+2026-11-30T08:29:38.281Z  Build Completed in /vercel/output [37s]
+2026-11-30T08:29:38.322Z  Deploying outputs...
+2026-11-30T08:29:45.107Z  Deployment completed
+2026-11-30T08:29:45.114Z  Creating build cache...
+2026-11-30T08:29:58.937Z  Created build cache: 14s
+2026-11-30T08:29:58.938Z  Uploading build cache [168.80 MB]
+2026-11-30T08:30:02.971Z  Build cache uploaded: 4.033s
+status	● Ready

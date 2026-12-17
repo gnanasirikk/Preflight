@@ -1,0 +1,240 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-alanfrigo-pixel-studio-h7vnh09x5-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-11-30T08:04:43.108Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-30T08:04:43.109Z  Build machine configuration: 2 cores, 8 GB
+2026-11-30T08:04:43.128Z  Retrieving list of deployment files...
+2026-11-30T08:04:43.264Z  Previous build caches not available.
+2026-11-30T08:04:43.467Z  Concatenating deployment archive files...
+2026-11-30T08:04:43.473Z  Extracting deployment files...
+2026-11-30T08:04:44.487Z  Extracted 651 deployment files...
+2026-11-30T08:04:45.442Z  Running "vercel build"
+2026-11-30T08:04:45.464Z  Vercel CLI 66.6.0
+2026-11-30T08:04:45.888Z  Warning: Detected "engines": { "node": ">=24.0.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:04:45.913Z  Installing dependencies...
+2026-11-30T08:04:46.787Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:04:47.212Z  npm warn ERESOLVE overriding peer dependency
+2026-11-30T08:04:47.214Z  npm warn While resolving: eslint-plugin-import@2.32.0
+2026-11-30T08:04:47.214Z  npm warn Found: eslint@10.15.0
+2026-11-30T08:04:47.214Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.214Z  npm warn   dev eslint@"10.15.0" from the root project
+2026-11-30T08:04:47.214Z  npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-11-30T08:04:47.214Z  npm warn
+2026-11-30T08:04:47.214Z  npm warn Could not resolve dependency:
+2026-11-30T08:04:47.215Z  npm warn peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-11-30T08:04:47.215Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-11-30T08:04:47.215Z  npm warn   eslint-plugin-import@"^2.32.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.215Z  npm warn   node_modules/eslint-config-next
+2026-11-30T08:04:47.215Z  npm warn   1 more (eslint-import-resolver-typescript)
+2026-11-30T08:04:47.215Z  npm warn
+2026-11-30T08:04:47.215Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-11-30T08:04:47.215Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.215Z  npm warn   peer eslint@"^2 || ^3 || ^4 || ^5 || ^6 || ^7.2.0 || ^8 || ^9" from eslint-plugin-import@2.32.0
+2026-11-30T08:04:47.215Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-import
+2026-11-30T08:04:47.215Z  npm warn     eslint-plugin-import@"^2.32.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.215Z  npm warn     node_modules/eslint-config-next
+2026-11-30T08:04:47.215Z  npm warn     1 more (eslint-import-resolver-typescript)
+2026-11-30T08:04:47.271Z  npm warn ERESOLVE overriding peer dependency
+2026-11-30T08:04:47.273Z  npm warn While resolving: eslint-plugin-jsx-a11y@6.10.2
+2026-11-30T08:04:47.273Z  npm warn Found: eslint@10.15.0
+2026-11-30T08:04:47.273Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.273Z  npm warn   dev eslint@"10.15.0" from the root project
+2026-11-30T08:04:47.273Z  npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-11-30T08:04:47.276Z  npm warn
+2026-11-30T08:04:47.276Z  npm warn Could not resolve dependency:
+2026-11-30T08:04:47.276Z  npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-11-30T08:04:47.276Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-11-30T08:04:47.276Z  npm warn   eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.276Z  npm warn   node_modules/eslint-config-next
+2026-11-30T08:04:47.276Z  npm warn
+2026-11-30T08:04:47.276Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-11-30T08:04:47.276Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.276Z  npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9" from eslint-plugin-jsx-a11y@6.10.2
+2026-11-30T08:04:47.276Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-jsx-a11y
+2026-11-30T08:04:47.276Z  npm warn     eslint-plugin-jsx-a11y@"^6.10.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.276Z  npm warn     node_modules/eslint-config-next
+2026-11-30T08:04:47.313Z  npm warn ERESOLVE overriding peer dependency
+2026-11-30T08:04:47.314Z  npm warn While resolving: eslint-plugin-react@7.37.5
+2026-11-30T08:04:47.314Z  npm warn Found: eslint@10.15.0
+2026-11-30T08:04:47.314Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.314Z  npm warn   dev eslint@"10.15.0" from the root project
+2026-11-30T08:04:47.314Z  npm warn   10 more (@eslint-community/eslint-utils, ...)
+2026-11-30T08:04:47.314Z  npm warn
+2026-11-30T08:04:47.314Z  npm warn Could not resolve dependency:
+2026-11-30T08:04:47.314Z  npm warn peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-11-30T08:04:47.314Z  npm warn node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-11-30T08:04:47.314Z  npm warn   eslint-plugin-react@"^7.37.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.314Z  npm warn   node_modules/eslint-config-next
+2026-11-30T08:04:47.314Z  npm warn
+2026-11-30T08:04:47.314Z  npm warn Conflicting peer dependency: eslint@9.39.5
+2026-11-30T08:04:47.314Z  npm warn node_modules/eslint
+2026-11-30T08:04:47.314Z  npm warn   peer eslint@"^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9.7" from eslint-plugin-react@7.37.5
+2026-11-30T08:04:47.314Z  npm warn   node_modules/eslint-config-next/node_modules/eslint-plugin-react
+2026-11-30T08:04:47.314Z  npm warn     eslint-plugin-react@"^7.37.0" from eslint-config-next@16.4.6
+2026-11-30T08:04:47.314Z  npm warn     node_modules/eslint-config-next
+2026-11-30T08:04:57.749Z  
+2026-11-30T08:04:57.750Z  added 417 packages in 11s
+2026-11-30T08:04:57.750Z  
+2026-11-30T08:04:57.750Z  152 packages are looking for funding
+2026-11-30T08:04:57.750Z  run `npm fund` for details
+2026-11-30T08:04:57.750Z  npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+2026-11-30T08:04:57.750Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-11-30T08:04:57.750Z  npm warn install-scripts
+2026-11-30T08:04:57.751Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-11-30T08:04:57.810Z  Detected Next.js version: 16.4.6
+2026-11-30T08:04:57.851Z  Running "npm run build"
+2026-11-30T08:04:57.981Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:04:58.006Z  
+2026-11-30T08:04:58.007Z  > pixel-studio@0.1.0 build
+2026-11-30T08:04:58.007Z  > next build
+2026-11-30T08:04:58.007Z  
+2026-11-30T08:04:58.444Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-11-30T08:04:58.565Z  Applying modifyConfig from Vercel
+2026-11-30T08:04:58.569Z  ✓ Running next.config.ts took 127ms
+2026-11-30T08:04:58.667Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-11-30T08:04:58.667Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-11-30T08:04:58.667Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-11-30T08:04:58.667Z  https://nextjs.org/telemetry
+2026-11-30T08:04:58.667Z  
+2026-11-30T08:04:58.701Z  
+2026-11-30T08:04:58.765Z  Creating an optimized production build ...
+2026-11-30T08:05:17.395Z  ✓ Compiled successfully in 18.6s
+2026-11-30T08:05:17.402Z  Running TypeScript ...
+2026-11-30T08:05:42.841Z  Finished TypeScript in 25.4s ...
+2026-11-30T08:05:42.844Z  Collecting page data using 1 worker ...
+2026-11-30T08:05:44.469Z  Generating static pages using 1 worker (0/9) ...
+2026-11-30T08:05:44.605Z  Generating static pages using 1 worker (2/9)
+2026-11-30T08:05:44.605Z  Generating static pages using 1 worker (4/9)
+2026-11-30T08:05:44.621Z  Generating static pages using 1 worker (6/9)
+2026-11-30T08:05:44.665Z  ✓ Generating static pages using 1 worker (9/9) in 196ms
+2026-11-30T08:05:44.678Z  Finalizing page optimization ...
+2026-11-30T08:05:44.979Z  Running onBuildComplete from Vercel
+2026-11-30T08:05:45.042Z  Warning: Detected "engines": { "node": ">=24.0.0" } in your `package.json` that will automatically upgrade when a new major Node.js Version is released. Learn More: https://vercel.link/node-version
+2026-11-30T08:05:45.181Z  
+2026-11-30T08:05:45.184Z  Route (app)
+2026-11-30T08:05:45.185Z  ┌ ƒ /
+2026-11-30T08:05:45.185Z  ├ ƒ /_not-found
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/export-profiles
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/health
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/motion
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/objects
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/retime
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/run
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/states
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/animation/views
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/assets
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/assets/[assetId]
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/assets/[assetId]/draft
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/assets/[assetId]/reviews
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/assets/[assetId]/revisions
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/expressions/compare
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/fonts/coverage
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/fonts/import
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/fonts/render
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/portraits/review
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/speech
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/speech/preview
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/dialogue/speech/retarget
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/cell
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/clips/share
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/compose
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/coverage/plan
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/coverage/run
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/demo
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/extract
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/loadouts
+2026-11-30T08:05:45.185Z  ├ ƒ /api/v1/projects/[projectId]/equipment/loadouts/swap
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/equipment/overlays
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/equipment/overlays/rebind
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/equipment/overlays/reuse
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/equipment/resolve
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/exports
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/exports/[exportId]
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/exports/[exportId]/download
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/generation-plans
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/jobs
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/jobs/[jobId]
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/jobs/[jobId]/cancel
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/jobs/[jobId]/outputs/[index]
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/jobs/[jobId]/retry
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/affected
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/canvas
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/duplicate
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/mirror
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/remove
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/tags
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/library/ungroup
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/media/[fileId]
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/revisions/[revisionId]/dependents
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/compose
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/compose/preview
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/layers
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/layers/check
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/layers/cut
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/layers/shift
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/objects/review
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/review
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/review/preview
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/[revisionId]/kit
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/[revisionId]/preview
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/compose
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/cutout
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/cutout/preview
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/edit
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/import
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/kit-map
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/link
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/scenes/rooms/to-map
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/style
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/menu-items
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/screens
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/screens/rebind
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/split
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/states/focus
+2026-11-30T08:05:45.186Z  ├ ƒ /api/v1/projects/[projectId]/ui/states/local
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/uploads
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/uploads/[uploadId]
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/maps
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/maps/[assetId]
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/maps/[assetId]/copy
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/maps/[assetId]/publish
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/objects
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/textures
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/textures/check
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/tilesets/check
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/tilesets/import
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/projects/[projectId]/world/tilesets/template
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/settings/providers
+2026-11-30T08:05:45.187Z  ├ ƒ /api/v1/settings/providers/[profileId]/check
+2026-11-30T08:05:45.187Z  ├ ƒ /examples
+2026-11-30T08:05:45.187Z  ├ ○ /opengraph-image.jpg
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/animation
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/dialogue
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/equipment
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/inpaint
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/scenes
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/ui
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/ui/[assetId]
+2026-11-30T08:05:45.187Z  ├ ƒ /projects/[projectId]/world
+2026-11-30T08:05:45.188Z  └ ƒ /settings
+2026-11-30T08:05:45.188Z  
+2026-11-30T08:05:45.188Z  
+2026-11-30T08:05:45.188Z  ○  (Static)   prerendered as static content
+2026-11-30T08:05:45.188Z  ƒ  (Dynamic)  server-rendered on demand
+2026-11-30T08:05:45.188Z  
+2026-11-30T08:05:45.526Z  Build Completed in /vercel/output [60s]
+2026-11-30T08:05:45.558Z  Deploying outputs...
+2026-11-30T08:05:50.391Z  Deployment completed
+2026-11-30T08:05:50.395Z  Creating build cache...
+2026-11-30T08:06:00.632Z  Created build cache: 10s
+2026-11-30T08:06:00.632Z  Uploading build cache [209.91 MB]
+2026-11-30T08:06:04.726Z  Build cache uploaded: 4.094s
+status	● Ready

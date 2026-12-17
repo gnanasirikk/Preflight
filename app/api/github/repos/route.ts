@@ -1,5 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 
+// The subset of GitHub's repo payload this route uses.
+type GitHubRepo = {
+  id: number;
+  name: string;
+  full_name: string;
+  owner: { login: string };
+  private: boolean;
+  updated_at: string;
+};
+
 export async function GET(request: NextRequest) {
   const token = request.cookies.get("github_access_token")?.value;
 
@@ -20,10 +30,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Failed to fetch repositories" }, { status: response.status });
   }
 
-  const repos = await response.json();
+  const repos: GitHubRepo[] = await response.json();
 
   // Return only what we actually need — not GitHub's full payload
-  const simplified = repos.map((r: any) => ({
+  const simplified = repos.map((r) => ({
     githubId: r.id,
     name: r.name,
     fullName: r.full_name,

@@ -42,3 +42,11 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+
+# dataset working folders (cloned repos)
+dataset/work/
+
+# python
+ml/.venv/
+__pycache__/
+*.pyc

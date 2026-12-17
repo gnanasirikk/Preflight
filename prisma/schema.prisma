@@ -25,9 +25,12 @@ model Scan{
   commitSha   String?
   status      ScanStatus @default(PENDING)
   riskScore   Float?
+  mlProbability Float?   // failure probability from the ML service, 0-1; null if the service was unreachable
+  mlLevel       String?  // LOW, MEDIUM or HIGH, as the ML service labelled it
   createdAt   DateTime @default(now())
   completedAt DateTime?
   issues      Issue[]
+  outcome     DeploymentOutcome?
 }
 
 enum ScanStatus {
@@ -54,4 +57,22 @@ enum Severity {
   LOW
   MEDIUM
   HIGH
+}
+enum DeployResult {
+  SUCCESS
+  FAILED
+}
+
+model DeploymentOutcome {
+  id                String       @id @default(cuid())
+  scan              Scan         @relation(fields: [scanId], references: [id])
+  scanId            String       @unique
+  result            DeployResult
+  predictedFailure  Boolean
+  predictionCorrect Boolean      // rule-based risk score vs what happened
+  mlPredictedFailure  Boolean?   // ML probability >= ML_FAIL_THRESHOLD; null if the scan had no ML prediction
+  mlPredictionCorrect Boolean?
+  source            String       @default("manual") // "manual" or "vercel"
+  vercelDeployment  String?
+  recordedAt        DateTime     @default(now())
 }

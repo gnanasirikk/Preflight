@@ -1,0 +1,106 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-thevicky1-pact-4hq6ohnmk-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-12-01T07:41:30.286Z  Running build in Washington, D.C., USA (East) – iad1
+2026-12-01T07:41:30.287Z  Build machine configuration: 2 cores, 8 GB
+2026-12-01T07:41:30.304Z  Retrieving list of deployment files...
+2026-12-01T07:41:30.419Z  Previous build caches not available.
+2026-12-01T07:41:30.683Z  Concatenating deployment archive files...
+2026-12-01T07:41:30.684Z  Extracting deployment files...
+2026-12-01T07:41:31.771Z  Extracted 803 deployment files...
+2026-12-01T07:41:32.656Z  Running "vercel build"
+2026-12-01T07:41:32.666Z  Vercel CLI 66.6.0
+2026-12-01T07:41:33.063Z  Installing dependencies...
+2026-12-01T07:41:33.812Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:41:40.409Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-12-01T07:41:45.913Z  
+2026-12-01T07:41:45.914Z  added 502 packages in 13s
+2026-12-01T07:41:45.914Z  
+2026-12-01T07:41:45.914Z  169 packages are looking for funding
+2026-12-01T07:41:45.914Z  run `npm fund` for details
+2026-12-01T07:41:45.915Z  npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+2026-12-01T07:41:45.915Z  npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+2026-12-01T07:41:45.915Z  npm warn install-scripts   unrs-resolver@1.12.2 (postinstall: node postinstall.js)
+2026-12-01T07:41:45.915Z  npm warn install-scripts
+2026-12-01T07:41:45.915Z  npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+2026-12-01T07:41:45.967Z  Detected Next.js version: 16.4.3
+2026-12-01T07:41:45.990Z  Running "npm run build"
+2026-12-01T07:41:46.132Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-12-01T07:41:46.157Z  
+2026-12-01T07:41:46.158Z  > pact-os@0.2.0 build
+2026-12-01T07:41:46.158Z  > next build
+2026-12-01T07:41:46.158Z  
+2026-12-01T07:41:46.724Z  ▲ Next.js 16.4.3 (Turbopack)
+2026-12-01T07:41:46.789Z  Applying modifyConfig from Vercel
+2026-12-01T07:41:46.794Z  ✓ Running next.config.mjs took 69ms
+2026-12-01T07:41:46.847Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-12-01T07:41:46.847Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-12-01T07:41:46.848Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-12-01T07:41:46.848Z  https://nextjs.org/telemetry
+2026-12-01T07:41:46.848Z  
+2026-12-01T07:41:46.884Z  
+2026-12-01T07:41:46.887Z  ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+2026-12-01T07:41:46.887Z  
+2026-12-01T07:41:46.887Z  To migrate automatically, run:
+2026-12-01T07:41:46.887Z  npx @next/codemod@canary middleware-to-proxy .
+2026-12-01T07:41:46.887Z  
+2026-12-01T07:41:46.887Z  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+2026-12-01T07:41:46.944Z  Creating an optimized production build ...
+2026-12-01T07:42:06.302Z  ✓ Compiled successfully in 19.4s
+2026-12-01T07:42:06.312Z  Running TypeScript ...
+2026-12-01T07:42:25.738Z  Finished TypeScript in 19.4s ...
+2026-12-01T07:42:25.740Z  Collecting page data using 1 worker ...
+2026-12-01T07:42:26.477Z  Generating static pages using 1 worker (0/29) ...
+2026-12-01T07:42:26.727Z  Generating static pages using 1 worker (7/29)
+2026-12-01T07:42:26.770Z  Generating static pages using 1 worker (14/29)
+2026-12-01T07:42:26.817Z  Generating static pages using 1 worker (21/29)
+2026-12-01T07:42:26.906Z  ✓ Generating static pages using 1 worker (29/29) in 430ms
+2026-12-01T07:42:26.913Z  Finalizing page optimization ...
+2026-12-01T07:42:27.009Z  Running onBuildComplete from Vercel
+2026-12-01T07:42:27.164Z  
+2026-12-01T07:42:27.166Z  Route (app)
+2026-12-01T07:42:27.166Z  ┌ ○ /
+2026-12-01T07:42:27.167Z  ├ ○ /_not-found
+2026-12-01T07:42:27.167Z  ├ ƒ /api/cron/sweep-deadlines
+2026-12-01T07:42:27.167Z  ├ ƒ /api/finance/webhook
+2026-12-01T07:42:27.167Z  ├ ƒ /api/health
+2026-12-01T07:42:27.167Z  ├ ƒ /api/health/deep
+2026-12-01T07:42:27.167Z  ├ ƒ /api/notifications/dispatch
+2026-12-01T07:42:27.167Z  ├ ƒ /api/sync/delta
+2026-12-01T07:42:27.167Z  ├ ƒ /api/user/export
+2026-12-01T07:42:27.167Z  ├ ƒ /app
+2026-12-01T07:42:27.167Z  ├ ƒ /app/accountability
+2026-12-01T07:42:27.167Z  ├ ƒ /app/analytics
+2026-12-01T07:42:27.167Z  ├ ƒ /app/calendar
+2026-12-01T07:42:27.167Z  ├ ƒ /app/finance
+2026-12-01T07:42:27.167Z  ├ ƒ /app/focus
+2026-12-01T07:42:27.167Z  ├ ƒ /app/goals
+2026-12-01T07:42:27.168Z  ├ ƒ /app/habits
+2026-12-01T07:42:27.168Z  ├ ƒ /app/integrations/[provider]/activity
+2026-12-01T07:42:27.168Z  ├ ƒ /app/onboarding
+2026-12-01T07:42:27.168Z  ├ ƒ /app/planner
+2026-12-01T07:42:27.168Z  ├ ƒ /app/projects
+2026-12-01T07:42:27.168Z  ├ ƒ /app/projects/[id]
+2026-12-01T07:42:27.168Z  ├ ƒ /app/review
+2026-12-01T07:42:27.168Z  ├ ƒ /app/settings
+2026-12-01T07:42:27.169Z  ├ ƒ /app/sunset
+2026-12-01T07:42:27.169Z  ├ ƒ /app/tasks
+2026-12-01T07:42:27.169Z  ├ ○ /apple-icon.png
+2026-12-01T07:42:27.169Z  ├ ƒ /auth/callback
+2026-12-01T07:42:27.169Z  ├ ○ /icon.png
+2026-12-01T07:42:27.169Z  ├ ○ /login
+2026-12-01T07:42:27.170Z  └ ○ /register
+2026-12-01T07:42:27.170Z  
+2026-12-01T07:42:27.170Z  
+2026-12-01T07:42:27.170Z  ƒ Proxy (Middleware)
+2026-12-01T07:42:27.170Z  
+2026-12-01T07:42:27.170Z  ○  (Static)   prerendered as static content
+2026-12-01T07:42:27.171Z  ƒ  (Dynamic)  server-rendered on demand
+2026-12-01T07:42:27.171Z  
+2026-12-01T07:42:27.586Z  Build Completed in /vercel/output [55s]
+2026-12-01T07:42:27.615Z  Deploying outputs...
+2026-12-01T07:42:35.266Z  Deployment completed
+2026-12-01T07:42:35.273Z  Creating build cache...
+2026-12-01T07:42:46.802Z  Created build cache: 12s
+2026-12-01T07:42:46.802Z  Uploading build cache [220.82 MB]
+2026-12-01T07:42:50.598Z  Build cache uploaded: 3.796s
+status	● Ready

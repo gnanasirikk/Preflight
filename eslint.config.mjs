@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Not app code: cloned third-party repos, intentionally broken fixtures, ML output, generated client.
+    "dataset/**",
+    "test-fixtures/**",
+    "ml/**",
+    "app/generated/**",
   ]),
 ]);
 

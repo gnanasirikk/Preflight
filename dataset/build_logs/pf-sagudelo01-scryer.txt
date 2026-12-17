@@ -1,0 +1,75 @@
+Vercel CLI 68.9.0
+Fetching deployment "pf-sagudelo01-scryer-fashly2du-gnanasirikk-7629s-projects.vercel.app" in gnanasirikk-7629s-projects
+2026-11-30T08:32:03.301Z  Running build in Washington, D.C., USA (East) – iad1
+2026-11-30T08:32:03.302Z  Build machine configuration: 2 cores, 8 GB
+2026-11-30T08:32:03.320Z  Retrieving list of deployment files...
+2026-11-30T08:32:03.426Z  Previous build caches not available.
+2026-11-30T08:32:03.635Z  Concatenating deployment archive files...
+2026-11-30T08:32:03.635Z  Extracting deployment files...
+2026-11-30T08:32:04.063Z  Extracted 72 deployment files...
+2026-11-30T08:32:05.048Z  Running "vercel build"
+2026-11-30T08:32:05.059Z  Vercel CLI 66.6.0
+2026-11-30T08:32:05.440Z  Installing dependencies...
+2026-11-30T08:32:06.166Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:32:11.560Z  npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+2026-11-30T08:32:16.696Z  
+2026-11-30T08:32:16.697Z  added 402 packages in 11s
+2026-11-30T08:32:16.697Z  
+2026-11-30T08:32:16.697Z  157 packages are looking for funding
+2026-11-30T08:32:16.698Z  run `npm fund` for details
+2026-11-30T08:32:16.754Z  Detected Next.js version: 16.4.6
+2026-11-30T08:32:16.772Z  Running "npm run build"
+2026-11-30T08:32:16.898Z  npm warn Unknown env config "cache-dir". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+2026-11-30T08:32:16.922Z  
+2026-11-30T08:32:16.922Z  > scryer@0.1.0 build
+2026-11-30T08:32:16.922Z  > next build
+2026-11-30T08:32:16.922Z  
+2026-11-30T08:32:17.418Z  ▲ Next.js 16.4.6 (Turbopack)
+2026-11-30T08:32:17.546Z  Applying modifyConfig from Vercel
+2026-11-30T08:32:17.552Z  ✓ Running next.config.ts took 133ms
+2026-11-30T08:32:17.602Z  Attention: Next.js now collects completely anonymous telemetry regarding usage.
+2026-11-30T08:32:17.602Z  This information is used to shape Next.js' roadmap and prioritize features.
+2026-11-30T08:32:17.602Z  You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+2026-11-30T08:32:17.603Z  https://nextjs.org/telemetry
+2026-11-30T08:32:17.603Z  
+2026-11-30T08:32:17.636Z  - Cache Components enabled
+2026-11-30T08:32:17.637Z  - Partial Prefetching enabled
+2026-11-30T08:32:17.637Z  
+2026-11-30T08:32:17.676Z  Creating an optimized production build ...
+2026-11-30T08:32:27.745Z  ✓ Compiled successfully in 10.1s
+2026-11-30T08:32:27.754Z  Running TypeScript ...
+2026-11-30T08:32:34.148Z  Finished TypeScript in 6.4s ...
+2026-11-30T08:32:34.152Z  Collecting page data using 1 worker ...
+2026-11-30T08:32:34.772Z  Generating static pages using 1 worker (0/8) ...
+2026-11-30T08:32:35.314Z  Generating static pages using 1 worker (2/8)
+2026-11-30T08:32:35.367Z  Generating static pages using 1 worker (4/8)
+2026-11-30T08:32:35.444Z  Generating static pages using 1 worker (6/8)
+2026-11-30T08:32:35.488Z  ✓ Generating static pages using 1 worker (8/8) in 716ms
+2026-11-30T08:32:35.498Z  Finalizing page optimization ...
+2026-11-30T08:32:35.546Z  Running onBuildComplete from Vercel
+2026-11-30T08:32:35.652Z  
+2026-11-30T08:32:35.655Z  Route (app)                Revalidate  Expire
+2026-11-30T08:32:35.656Z  ┌ ○ /
+2026-11-30T08:32:35.656Z  ├ ○ /_not-found
+2026-11-30T08:32:35.656Z  ├ ƒ /api/scouting
+2026-11-30T08:32:35.656Z  ├ ○ /draft                         1d      1y
+2026-11-30T08:32:35.657Z  ├   /room/[code]
+2026-11-30T08:32:35.657Z  │ └ ◐ /room/[code]
+2026-11-30T08:32:35.657Z  ├   /room/[code]/report
+2026-11-30T08:32:35.657Z  │ └ ◐ /room/[code]/report
+2026-11-30T08:32:35.657Z  └   /room/[code]/stream
+2026-11-30T08:32:35.657Z  └ ◐ /room/[code]/stream
+2026-11-30T08:32:35.657Z  
+2026-11-30T08:32:35.657Z  
+2026-11-30T08:32:35.658Z  ○  (Static)             prerendered as static content
+2026-11-30T08:32:35.658Z  ◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+2026-11-30T08:32:35.658Z  ƒ  (Dynamic)            server-rendered on demand
+2026-11-30T08:32:35.658Z  
+2026-11-30T08:32:36.168Z  Build Completed in /vercel/output [31s]
+2026-11-30T08:32:36.190Z  Deploying outputs...
+2026-11-30T08:32:40.685Z  Deployment completed
+2026-11-30T08:32:40.690Z  Creating build cache...
+2026-11-30T08:32:51.284Z  Created build cache: 11s
+2026-11-30T08:32:51.284Z  Uploading build cache [164.64 MB]
+2026-11-30T08:32:53.607Z  Build cache uploaded: 2.323s
+status	● Ready

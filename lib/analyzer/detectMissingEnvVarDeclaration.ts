@@ -40,7 +40,7 @@ export function detectMissingEnvVarDeclaration(
 
   // Step 2: read .env.example to see which vars are documented
   const envExamplePath = path.join(projectRoot, ".env.example");
-  let declaredVars = new Set<string>();
+  const declaredVars = new Set<string>();
 
   if (fs.existsSync(envExamplePath)) {
     const content = fs.readFileSync(envExamplePath, "utf-8");
@@ -72,5 +72,7 @@ export function runTest(filePath: string, projectRoot: string) {
   const project = new Project();
   const sourceFile = project.addSourceFileAtPath(filePath);
   const results = detectMissingEnvVarDeclaration(sourceFile, projectRoot);
-  console.log(JSON.stringify(results, null, 2));
+  const out = results;
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }

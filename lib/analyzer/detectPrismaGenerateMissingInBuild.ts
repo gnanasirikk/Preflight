@@ -38,5 +38,7 @@ export function detectPrismaGenerateMissingInBuild(projectRoot: string): Finding
 }
 
 export function runTest(projectRoot: string) {
-  console.log(JSON.stringify(detectPrismaGenerateMissingInBuild(projectRoot), null, 2));
+  const out = detectPrismaGenerateMissingInBuild(projectRoot);
+  console.log(JSON.stringify(out, null, 2));
+  return out;
 }
