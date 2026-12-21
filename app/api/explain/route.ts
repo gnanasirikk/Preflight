@@ -4,7 +4,7 @@ import { TAXONOMY } from "@/lib/taxonomy";
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
-// Removes ```json fences that LLMs sometimes add (taxonomy pattern 12).
+// Removes ```json fences that LLMs sometimes add around their JSON.
 function stripFences(text: string): string {
   return text.replace(/^\s*```(?:json)?\s*/i, "").replace(/\s*```\s*$/, "").trim();
 }
@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "patternId and title are required." }, { status: 400 });
   }
 
-  const known = TAXONOMY[f.patternId];
+  const known = (TAXONOMY as Record<string, { why: string; fix: string } | undefined>)[f.patternId];
   const prompt = `You are helping a developer fix a deployment problem found by a static analysis tool before they deploy a Next.js app to Vercel.
 
 Finding:

@@ -1,0 +1,17 @@
+{
+  "name": "fixture",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "next": "15.5.7",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "@prisma/client": "6.1.0"
+  },
+  "devDependencies": {
+    "prisma": "6.1.0"
+  }
+}

@@ -1,0 +1,6 @@
+import { cookies } from "next/headers";
+
+export async function GET() {
+  const token = cookies().get("token")?.value;
+  return Response.json({ signedIn: !!token });
+}

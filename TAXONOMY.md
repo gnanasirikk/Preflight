@@ -225,11 +225,15 @@ mostly ones that deployed fine.
 
 ## 7. peer-dependency-conflict
 
-**Trigger:** The project installs with npm (a `package-lock.json`, or no
-lockfile), and a dependency declares a `peerDependencies` range for `react`,
-`react-dom`, `next` or another installed package that the project's version
-does not satisfy. Checking this needs each dependency's metadata from the npm
-registry.
+**Trigger:** The project installs with npm (a `package-lock.json`, no
+lockfile, or `"installCommand": "npm install"` in `vercel.json`), and a direct
+dependency declares a `peerDependencies` range for `react`, `react-dom`, `next`
+or another installed package that the project's version does not satisfy.
+Checking this needs each dependency's metadata from the npm registry.
+
+**Limit:** Only direct dependencies are checked. A conflict between packages
+deeper in the tree (shadcn-datetime-picker's: vite, pulled in by vitest, needed
+a newer `@types/node`) needs the full dependency tree and is not detected.
 
 **Why it fails:** npm stops the install with "ERESOLVE could not resolve" when
 peer dependencies conflict. The project often works locally because it was
@@ -275,17 +279,21 @@ fired on 21 of 62 repos and rarely causes a failure.
 
 **Trigger:** The project uses Prisma (`prisma` or `@prisma/client` in
 `package.json`), but `prisma generate` is not run during install or build (no
-`postinstall` script running it and no `prisma generate` in the `build` script).
+`postinstall` script running it and no `prisma generate` in the `build` script,
+a script it calls, or `vercel.json`).
 
-**Why it fails:** Vercel caches `node_modules` between builds, so the generated
-Prisma Client can be missing or out of date. The build or the first request then
-fails with "Prisma has detected that this project was built on Vercel ..." or
-"@prisma/client did not initialize yet".
+**Why it fails:** Prisma 7, and the newer `prisma-client` generator, never
+generate the client on install, so the build cannot find it. Older Prisma
+generates it when `@prisma/client` is installed, but Vercel caches
+`node_modules` between builds, so after a schema change the client is out of
+date and the build or first request fails with "Prisma has detected that this
+project was built on Vercel ...".
 
 **Fix:** Add `"postinstall": "prisma generate"` to `package.json` scripts, or run
 `prisma generate && next build` as the build script.
 
-**Severity:** High
+**Severity:** High (Prisma 7 or the `prisma-client` generator) / Medium (older
+Prisma: the first deploy works)
 **Evidence:** Strong (documented). Documented by Prisma for Vercel; about 134
 questions about Prisma on Vercel.
 **Change from v1:** Kept.
@@ -422,7 +430,9 @@ a route that is forced to be static:
 - the route has `export const dynamic = "force-static"` or `"error"`;
 - `next.config` sets `output: "export"`;
 - the call is inside a `try`/`catch` that swallows the error Next.js throws to
-  switch the route to dynamic rendering.
+  switch the route to dynamic rendering, directly in a page or layout that has
+  no other dynamic call (not with `cacheComponents`, where these calls do not
+  throw while prerendering).
 
 **Why it fails:** Next.js normally switches a route to dynamic rendering by
 itself when it sees these calls. In the cases above it cannot. The build fails

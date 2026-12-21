@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Project } from "ts-morph";
 import * as fs from "fs";
 import * as os from "os";
 import * as path from "path";
@@ -7,37 +6,15 @@ import * as path from "path";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-import { detectMissingDynamicExport } from "@/lib/analyzer/detectMissingDynamicExport";
-import { detectTopLevelClientInit } from "@/lib/analyzer/detectTopLevelClientInit";
-import { detectHardcodedLocalhostUrl } from "@/lib/analyzer/detectHardcodedLocalhostUrl";
-import { detectLlmJsonMarkdownWrapping } from "@/lib/analyzer/detectLlmJsonMarkdownWrapping";
-import { detectEdgeRuntimeNodeApiViolation } from "@/lib/analyzer/detectEdgeRuntimeNodeApiViolation";
-import { detectOversizedServerlessFunction } from "@/lib/analyzer/detectOversizedServerlessFunction";
-import { detectEsmCjsConflict } from "@/lib/analyzer/detectEsmCjsConflict";
-import { detectImageDomainNotWhitelisted } from "@/lib/analyzer/detectImageDomainNotWhitelisted";
-import { detectMissingEnvVarDeclaration } from "@/lib/analyzer/detectMissingEnvVarDeclaration";
-import { detectNodeEngineMismatch } from "@/lib/analyzer/detectNodeEngineMismatch";
-import { detectPrismaGenerateMissingInBuild } from "@/lib/analyzer/detectPrismaGenerateMissingInBuild";
-import { detectClerkInstanceKeyMismatch } from "@/lib/analyzer/detectClerkInstanceKeyMismatch";
-import { detectNextConfigEnvNoFallback } from "@/lib/analyzer/detectNextConfigEnvNoFallback";
-import { detectOpenEndedNodeEngine } from "@/lib/analyzer/detectOpenEndedNodeEngine";
-import { detectBrowserApiInServerComponent } from "@/lib/analyzer/detectBrowserApiInServerComponent";
-import { detectImportPathCaseMismatch } from "@/lib/analyzer/detectImportPathCaseMismatch";
+import { analyzeProject, type Finding } from "@/lib/analyzer";
+import { selectFilesToDownload } from "@/lib/analyzer/selectFiles";
 import { prisma } from "@/lib/prisma";
 
 interface GitHubTreeItem {
   path: string;
   type: string;
   url: string;
-}
-
-interface Finding {
-  patternId: string;
-  filePath: string;
-  lineNumber: number;
-  severity: "LOW" | "MEDIUM" | "HIGH";
-  title: string;
-  description: string;
+  size?: number;
 }
 
 class GitHubApiError extends Error {
@@ -64,25 +41,6 @@ function computeRiskScore(findings: Finding[]) {
     raw += weight[f.severity];
   }
   return Math.min(100, raw);
-}
-
-// Many "undeclared env var" findings read as noise, so collapse them into one.
-function groupEnvVarFindings(findings: Finding[]): Finding[] {
-  const envFindings = findings.filter((f) => f.patternId === "missing-env-var-declaration");
-  if (envFindings.length <= 1) return findings;
-
-  const vars = new Set<string>();
-  for (const f of envFindings) {
-    const m = f.description.match(/process\.env\.([A-Z0-9_]+)/);
-    if (m) vars.add(m[1]);
-  }
-
-  const grouped: Finding = {
-    ...envFindings[0],
-    title: `${vars.size} undeclared environment variable${vars.size === 1 ? "" : "s"}`,
-    description: `These variables are used in code but not documented in .env.example: ${[...vars].join(", ")}. Undocumented variables are easy to forget in Vercel's dashboard, leaving them undefined in production.`,
-  };
-  return [...findings.filter((f) => f.patternId !== "missing-env-var-declaration"), grouped];
 }
 
 async function fetchRepoFileTree(owner: string, repo: string, token: string) {
@@ -131,49 +89,22 @@ async function fetchFileContent(owner: string, repo: string, path: string, token
   }
 }
 
-// Some detectors read local config files (package.json, .env.example, next.config.*,
-// prisma/schema.prisma) instead of parsing source. Since a scan only has GitHub API
-// access, not a real checkout, mirror just those few files into a throwaway temp
-// folder so those detectors can run unmodified against it.
-async function buildProjectRootSnapshot(
-  owner: string,
-  repo: string,
-  tree: GitHubTreeItem[],
-  token: string
-): Promise<string> {
+// The scan only has GitHub API access, not a checkout, so it downloads the files the detectors
+// need into a throwaway temp folder (same paths as in the repo) and analyzes that folder.
+// Returns the folder and the code files that were downloaded.
+async function downloadProject(owner: string, repo: string, tree: GitHubTreeItem[], token: string) {
+  const allPaths = tree.filter((t) => t.type === "blob").map((t) => t.path);
+  const { config, code, totalCode } = selectFilesToDownload(allPaths);
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "preflight-"));
-  const filesToMirror = [
-    "package.json",
-    ".env.example",
-    "prisma/schema.prisma",
-    "next.config.js",
-    "next.config.ts",
-    "next.config.mjs",
-    "next.config.cjs",
-    // Only for the Clerk key check, and only if the repo commits it. The detector reports
-    // key prefixes, never values, and the temp folder is deleted when the scan ends.
-    ".env",
-  ];
-  const existingPaths = new Set(tree.map((t) => t.path));
-
-  for (const relPath of filesToMirror) {
-    if (!existingPaths.has(relPath)) continue;
-    const content = await fetchFileContent(owner, repo, relPath, token);
-    if (!content) continue;
-    const dest = path.join(tempDir, relPath);
+  const wanted = [...config, ...code];
+  const contents = await mapWithConcurrency(wanted, 8, (p) => fetchFileContent(owner, repo, p, token));
+  wanted.forEach((rel, i) => {
+    if (!contents[i]) return;
+    const dest = path.join(tempDir, rel);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.writeFileSync(dest, content, "utf-8");
-  }
-  return tempDir;
-}
-
-// Findings from the temp-folder detectors report absolute tempDir paths; trim those
-// back to repo-relative paths so they read sensibly in the UI.
-function relativizeFindings(findings: Finding[], tempDir: string): Finding[] {
-  return findings.map((f) => ({
-    ...f,
-    filePath: f.filePath.startsWith(tempDir) ? f.filePath.slice(tempDir.length + 1) : f.filePath,
-  }));
+    fs.writeFileSync(dest, contents[i], "utf-8");
+  });
+  return { tempDir, allPaths, downloadedCode: code.length, totalCode };
 }
 
 // Optional: ask the Python ML service for a failure probability. Never blocks the scan.
@@ -250,67 +181,21 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unexpected error fetching repository from GitHub.", detail }, { status: 502 });
   }
 
-  const candidateFiles = tree
-    .filter((item) => item.type === "blob")
-    .filter((item) => /\.(ts|tsx)$/.test(item.path))
-    .filter((item) => !item.path.includes("node_modules") && !item.path.includes(".next"))
-    .filter((item) => !/(^|\/)(test-fixtures|__tests__|__mocks__|scripts)\//.test(item.path))
-    .filter((item) => !/\.(test|spec)\.(ts|tsx)$/.test(item.path))    .slice(0, 40);
-
   let allFindings: Finding[] = [];
-  const project = new Project({ compilerOptions: { jsx: 4 } }); // jsx: 4 = ReactJSX, needed to parse .tsx for the Image-domain detector
-
-  const projectRoot = await buildProjectRootSnapshot(owner, repo, tree, token);
-
+  let scannedFiles = 0;
+  const { tempDir, allPaths, downloadedCode, totalCode } = await downloadProject(owner, repo, tree, token);
   try {
-    // Project-root-level checks run once per scan, not per file.
-    allFindings.push(...relativizeFindings(detectNodeEngineMismatch(projectRoot) as Finding[], projectRoot));
-    allFindings.push(...relativizeFindings(detectPrismaGenerateMissingInBuild(projectRoot) as Finding[], projectRoot));
-    allFindings.push(...relativizeFindings(detectClerkInstanceKeyMismatch(projectRoot) as Finding[], projectRoot));
-    allFindings.push(...relativizeFindings(detectNextConfigEnvNoFallback(projectRoot) as Finding[], projectRoot));
-    allFindings.push(...relativizeFindings(detectOpenEndedNodeEngine(projectRoot) as Finding[], projectRoot));
-    const repoFiles = tree.filter((t) => t.type === "blob").map((t) => t.path);
-
-        const contents = await mapWithConcurrency(candidateFiles, 8, (f) =>
-      fetchFileContent(owner, repo, f.path, token)
-    );
-
-    for (let i = 0; i < candidateFiles.length; i++) {
-      const file = candidateFiles[i];
-      const content = contents[i];
-      if (!content) continue;
-
-      let sourceFile;
-      try {
-        sourceFile = project.createSourceFile(file.path, content, { overwrite: true });
-      } catch (err) {
-        console.warn(`Preflight scan: failed to parse ${file.path}`, err);
-        continue;
-      }
-
-      const findings = [
-        ...detectMissingDynamicExport(sourceFile),
-        ...detectTopLevelClientInit(sourceFile),
-        ...detectHardcodedLocalhostUrl(sourceFile),
-        ...detectLlmJsonMarkdownWrapping(sourceFile),
-        ...detectEdgeRuntimeNodeApiViolation(sourceFile),
-        ...detectOversizedServerlessFunction(sourceFile),
-        ...detectEsmCjsConflict(sourceFile, projectRoot),
-        ...detectImageDomainNotWhitelisted(sourceFile, projectRoot),
-        ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
-        ...detectBrowserApiInServerComponent(sourceFile, file.path),
-        ...detectImportPathCaseMismatch(sourceFile, file.path, repoFiles),
-      ];
-
-      allFindings.push(
-        ...(findings as Finding[]).map((f) => ({ ...f, filePath: file.path }))
-      );
-        }
+    const result = await analyzeProject(tempDir, { allPaths });
+    allFindings = result.findings;
+    scannedFiles = result.filesScanned;
+    for (const e of result.errors) console.warn(`Preflight scan: detector ${e.patternId} failed on ${owner}/${repo}: ${e.message}`);
+  } catch (err) {
+    console.error("Preflight scan: analysis failed", err);
+    return NextResponse.json({ error: "Analysis failed for this repository." }, { status: 500 });
   } finally {
-    fs.rmSync(projectRoot, { recursive: true, force: true });
+    fs.rmSync(tempDir, { recursive: true, force: true });
   }
 
-  allFindings = groupEnvVarFindings(allFindings);
   const riskScore = computeRiskScore(allFindings);
   const ml = await getMlPrediction(allFindings);
   let scanId: string | null = null;
@@ -365,7 +250,10 @@ export async function POST(request: NextRequest) {
     scanId,
     riskScore,
     ml,
-    scannedFiles: candidateFiles.length,
+    scannedFiles,
+    // More code files than a scan downloads: the UI can say the scan was partial.
+    totalCodeFiles: totalCode,
+    partial: downloadedCode < totalCode,
     issuesFound: allFindings.length,
     findings: allFindings,
   });

@@ -1,4 +1,4 @@
-// Builds the labelled dataset: scan each repo with the 16 detectors, deploy it to Vercel,
+// Builds the labelled dataset: scan each repo with the 16 detectors in TAXONOMY.md, deploy it to Vercel,
 // and record whether the deployment really succeeded or failed.
 //
 // Usage:  VERCEL_TOKEN=xxx npx tsx scripts/collect-dataset.ts [maxRepos] [--recheck-failed]
@@ -11,33 +11,10 @@ import "dotenv/config";
 import * as fs from "fs";
 import * as path from "path";
 import { execFileSync, spawnSync } from "child_process";
-import { Project } from "ts-morph";
+import { analyzeProject, PATTERN_IDS } from "../lib/analyzer";
 
-import { detectMissingDynamicExport } from "../lib/analyzer/detectMissingDynamicExport";
-import { detectTopLevelClientInit } from "../lib/analyzer/detectTopLevelClientInit";
-import { detectMissingEnvVarDeclaration } from "../lib/analyzer/detectMissingEnvVarDeclaration";
-import { detectPrismaGenerateMissingInBuild } from "../lib/analyzer/detectPrismaGenerateMissingInBuild";
-import { detectImageDomainNotWhitelisted } from "../lib/analyzer/detectImageDomainNotWhitelisted";
-import { detectEdgeRuntimeNodeApiViolation } from "../lib/analyzer/detectEdgeRuntimeNodeApiViolation";
-import { detectNodeEngineMismatch } from "../lib/analyzer/detectNodeEngineMismatch";
-import { detectEsmCjsConflict } from "../lib/analyzer/detectEsmCjsConflict";
-import { detectOversizedServerlessFunction } from "../lib/analyzer/detectOversizedServerlessFunction";
-import { detectClerkInstanceKeyMismatch } from "../lib/analyzer/detectClerkInstanceKeyMismatch";
-import { detectHardcodedLocalhostUrl } from "../lib/analyzer/detectHardcodedLocalhostUrl";
-import { detectLlmJsonMarkdownWrapping } from "../lib/analyzer/detectLlmJsonMarkdownWrapping";
-import { detectNextConfigEnvNoFallback } from "../lib/analyzer/detectNextConfigEnvNoFallback";
-import { detectOpenEndedNodeEngine } from "../lib/analyzer/detectOpenEndedNodeEngine";
-import { detectBrowserApiInServerComponent } from "../lib/analyzer/detectBrowserApiInServerComponent";
-import { detectImportPathCaseMismatch, listRepoFiles } from "../lib/analyzer/detectImportPathCaseMismatch";
-
-const PATTERNS = [
-  "missing-dynamic-export", "top-level-client-init", "missing-env-var-declaration",
-  "prisma-generate-missing-in-build", "image-domain-not-whitelisted", "edge-runtime-node-api-violation",
-  "node-engine-mismatch", "esm-cjs-conflict", "oversized-serverless-function",
-  "clerk-instance-key-mismatch", "hardcoded-localhost-url", "llm-json-markdown-wrapping",
-  "next-config-env-no-fallback", "open-ended-node-engine", "browser-api-in-server-component",
-  "import-path-case-mismatch",
-];
+// The 16 patterns in TAXONOMY.md (v2), in the order of the dataset's columns.
+const PATTERNS: readonly string[] = PATTERN_IDS;
 const OUT = "dataset/dataset.csv";
 const REASONS = "dataset/failure_reasons.csv";
 const PENDING = "dataset/recheck-pending.txt";
@@ -47,27 +24,11 @@ const token = process.env.VERCEL_TOKEN;
 
 interface F { patternId: string; severity: "LOW" | "MEDIUM" | "HIGH" }
 
-function scan(root: string): { findings: F[]; files: number } {
-  const findings: F[] = [
-    ...detectPrismaGenerateMissingInBuild(root), ...detectNodeEngineMismatch(root), ...detectClerkInstanceKeyMismatch(root),
-    ...detectNextConfigEnvNoFallback(root), ...detectOpenEndedNodeEngine(root),
-  ] as F[];
-  const repoFiles = listRepoFiles(root);
-  const project = new Project({ compilerOptions: { jsx: 4 }, skipAddingFilesFromTsConfig: true });
-  project.addSourceFilesAtPaths([`${root}/**/*.ts`, `${root}/**/*.tsx`, `!${root}/**/node_modules/**`, `!${root}/**/.next/**`]);
-  const files = project.getSourceFiles();
-  for (const sf of files) {
-    const rel = path.relative(root, sf.getFilePath()).split(path.sep).join("/");
-    findings.push(
-      ...(detectMissingDynamicExport(sf) as F[]), ...(detectTopLevelClientInit(sf) as F[]),
-      ...(detectMissingEnvVarDeclaration(sf, root) as F[]), ...(detectImageDomainNotWhitelisted(sf, root) as F[]),
-      ...(detectEdgeRuntimeNodeApiViolation(sf) as F[]), ...(detectEsmCjsConflict(sf, root) as F[]),
-      ...(detectOversizedServerlessFunction(sf) as F[]), ...(detectHardcodedLocalhostUrl(sf) as F[]),
-      ...(detectLlmJsonMarkdownWrapping(sf) as F[]),
-      ...(detectBrowserApiInServerComponent(sf, rel) as F[]), ...(detectImportPathCaseMismatch(sf, rel, repoFiles) as F[]),
-    );
-  }
-  return { findings, files: files.length };
+// Same analyzer the app's scan route runs.
+async function scan(root: string): Promise<{ findings: F[]; files: number }> {
+  const { findings, filesScanned, errors } = await analyzeProject(root);
+  for (const e of errors) console.log(`  detector ${e.patternId} failed: ${e.message}`);
+  return { findings, files: filesScanned };
 }
 
 // Same scoring rule as the app: High 15, Medium 7, Low 3; each pattern counted at most 3 times; cap 100.
@@ -254,7 +215,7 @@ async function main() {
       const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf-8"));
       if (!{ ...pkg.dependencies, ...pkg.devDependencies }["next"]) { console.log("skip: not a Next.js app"); continue; }
 
-      const { findings, files } = scan(dir);
+      const { findings, files } = await scan(dir);
       const counts = PATTERNS.map((p) => findings.filter((f) => f.patternId === p).length);
       const sev = (s: string) => findings.filter((f) => f.severity === s).length;
       console.log(`scanned ${files} files, ${findings.length} issues, deploying...`);

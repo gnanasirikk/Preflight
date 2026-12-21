@@ -1,37 +1,12 @@
 import "dotenv/config";
 import path from "path";
-import { Project, SourceFile } from "ts-morph";
 import { PrismaClient } from "../app/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { analyzeProject } from "../lib/analyzer";
 
-import { detectMissingDynamicExport } from "../lib/analyzer/detectMissingDynamicExport";
-import { detectTopLevelClientInit } from "../lib/analyzer/detectTopLevelClientInit";
-import { detectMissingEnvVarDeclaration } from "../lib/analyzer/detectMissingEnvVarDeclaration";
-import { detectPrismaGenerateMissingInBuild } from "../lib/analyzer/detectPrismaGenerateMissingInBuild";
-import { detectImageDomainNotWhitelisted } from "../lib/analyzer/detectImageDomainNotWhitelisted";
-import { detectEdgeRuntimeNodeApiViolation } from "../lib/analyzer/detectEdgeRuntimeNodeApiViolation";
-import { detectNodeEngineMismatch } from "../lib/analyzer/detectNodeEngineMismatch";
-import { detectEsmCjsConflict } from "../lib/analyzer/detectEsmCjsConflict";
-import { detectOversizedServerlessFunction } from "../lib/analyzer/detectOversizedServerlessFunction";
-import { detectClerkInstanceKeyMismatch } from "../lib/analyzer/detectClerkInstanceKeyMismatch";
-import { detectHardcodedLocalhostUrl } from "../lib/analyzer/detectHardcodedLocalhostUrl";
-import { detectLlmJsonMarkdownWrapping } from "../lib/analyzer/detectLlmJsonMarkdownWrapping";
-import { detectNextConfigEnvNoFallback } from "../lib/analyzer/detectNextConfigEnvNoFallback";
-import { detectOpenEndedNodeEngine } from "../lib/analyzer/detectOpenEndedNodeEngine";
-import { detectBrowserApiInServerComponent } from "../lib/analyzer/detectBrowserApiInServerComponent";
-import { detectImportPathCaseMismatch, listRepoFiles } from "../lib/analyzer/detectImportPathCaseMismatch";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
-
-interface Finding {
-  patternId: string;
-  filePath: string;
-  lineNumber: number;
-  severity: "LOW" | "MEDIUM" | "HIGH";
-  title: string;
-  description: string;
-}
 
 // simple stable hash so the same folder name always maps to the same fake githubId
 function hashToInt(str: string): number {
@@ -41,33 +16,6 @@ function hashToInt(str: string): number {
     hash |= 0;
   }
   return Math.abs(hash);
-}
-
-function runFileLevelDetectors(sourceFile: SourceFile, projectRoot: string, repoFiles: string[]): Finding[] {
-  const relPath = path.relative(projectRoot, sourceFile.getFilePath()).split(path.sep).join("/");
-  return [
-    ...detectBrowserApiInServerComponent(sourceFile, relPath),
-    ...detectImportPathCaseMismatch(sourceFile, relPath, repoFiles),
-    ...detectMissingDynamicExport(sourceFile),
-    ...detectTopLevelClientInit(sourceFile),
-    ...detectMissingEnvVarDeclaration(sourceFile, projectRoot),
-    ...detectImageDomainNotWhitelisted(sourceFile, projectRoot),
-    ...detectEdgeRuntimeNodeApiViolation(sourceFile),
-    ...detectEsmCjsConflict(sourceFile, projectRoot),
-    ...detectOversizedServerlessFunction(sourceFile),
-    ...detectHardcodedLocalhostUrl(sourceFile),
-    ...detectLlmJsonMarkdownWrapping(sourceFile),
-  ];
-}
-
-function runProjectLevelDetectors(projectRoot: string): Finding[] {
-  return [
-    ...detectPrismaGenerateMissingInBuild(projectRoot),
-    ...detectNodeEngineMismatch(projectRoot),
-    ...detectClerkInstanceKeyMismatch(projectRoot),
-    ...detectNextConfigEnvNoFallback(projectRoot),
-    ...detectOpenEndedNodeEngine(projectRoot),
-  ];
 }
 
 async function main() {
@@ -99,21 +47,9 @@ async function main() {
   });
   console.log(`Created scan ${scan.id} for repo ${repo.name}`);
 
-  // 3. Run project-level detectors (once)
-  const allFindings: Finding[] = [...runProjectLevelDetectors(projectRoot)];
-
-  // 4. Run file-level detectors across every .ts/.tsx file
-  const project = new Project();
-  project.addSourceFilesAtPaths([
-    `${projectRoot}/**/*.ts`,
-    `${projectRoot}/**/*.tsx`,
-    `!${projectRoot}/**/node_modules/**`,
-  ]);
-
-  const repoFiles = listRepoFiles(projectRoot);
-  for (const sourceFile of project.getSourceFiles()) {
-    allFindings.push(...runFileLevelDetectors(sourceFile, projectRoot, repoFiles));
-  }
+  // 3. Run the 16 detectors (the same analyzer the app's scan route uses)
+  const { findings: allFindings, errors } = await analyzeProject(projectRoot);
+  for (const e of errors) console.warn(`Detector ${e.patternId} failed: ${e.message}`);
 
   console.log(`Found ${allFindings.length} issue(s).`);
 
