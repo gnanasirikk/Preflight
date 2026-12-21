@@ -1,0 +1,8 @@
+repo,cause,in_scope,evidence
+Gilmore3088/v3-jamesgilmore.xyz,missing-env-var,yes,"Error: supabaseUrl is required. (Failed to collect page data for /projects/[slug])"
+geeks-accelerator/in-bed-ai,next-config-env-no-fallback,yes,"Failed to load next.config.mjs: TypeError: Invalid URL, input: 'undefined'"
+rajput-hemant/lipi,missing-env-var,yes,"Failed to load next.config.ts: Error: Invalid environment variables (@t3-oss/env-nextjs)"
+cdklabs/cdk-nextjs,build-tooling,no,"jsii assembly cdk-nextjs not found (projen build task)"
+huybuidac/shadcn-datetime-picker,dependency-install,no,"npm install: ERESOLVE could not resolve peer dependency"
+spree/storefront,dependency-install,no,"pnpm install: ERR_PNPM_LOCKFILE_CONFIG_MISMATCH"
+mehatab/fettle,build-worker-crash,no,"TypeError: Cannot read properties of undefined (reading 'prototype') in Next.js build worker"

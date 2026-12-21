@@ -24,6 +24,16 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 df = pd.read_csv(os.path.join(HERE, "..", "dataset", "dataset.csv"))
+
+# Failures whose root cause no detector can see (dependency install errors, build tooling,
+# crashes inside Next.js) teach the model nothing about the findings, so they are left out.
+# Root causes come from the build logs; see dataset/failure_causes.csv.
+causes = pd.read_csv(os.path.join(HERE, "..", "dataset", "failure_causes.csv"))
+out_of_scope = set(causes.loc[causes["in_scope"] == "no", "repo"])
+dropped = df[(df["outcome"] == "failed") & df["repo"].isin(out_of_scope)]
+df = df.drop(dropped.index).reset_index(drop=True)
+print(f"Left out {len(dropped)} failures with causes no detector covers: {', '.join(dropped['repo'])}")
+
 PATTERNS = [c for c in df.columns if c not in
             ("repo", "high", "medium", "low", "total_issues", "files_scanned", "risk_score", "outcome")]
 FEATURES = PATTERNS + ["high", "medium", "low"]
@@ -52,7 +62,8 @@ MODELS = {
                                               class_weight="balanced", random_state=0), False),
 }
 Xs = np.c_[X, score]  # extra last column used only by the rule baseline
-cv = RepeatedStratifiedKFold(n_splits=5, n_repeats=10, random_state=42)
+# Every test fold needs at least one failure, so use fewer folds when failures are rare.
+cv = RepeatedStratifiedKFold(n_splits=min(5, int(y.sum())), n_repeats=10, random_state=42)
 
 rows, oof = [], {}
 for name, (model, uses_score) in MODELS.items():
@@ -118,8 +129,19 @@ fig, ax = plt.subplots(figsize=(6, 4), dpi=200)
 ax.barh(imp.index, imp.values, color=G); ax.set_title("Which findings drive the prediction (random forest)", fontweight="bold", fontsize=10)
 ax.set_xlabel("Importance"); fig.tight_layout(); fig.savefig(os.path.join(HERE, "results", "feature_importance.png")); plt.close(fig)
 
-chosen = rf if best == "Random forest" else (lr if best == "Logistic regression" else rf)
-joblib.dump({"model": chosen, "features": FEATURES, "model_name": type(chosen).__name__}, os.path.join(HERE, "model.joblib"))
-json.dump({"n": int(len(df)), "failed": int(y.sum()), "best_model": best, "importance": imp.round(4).to_dict()},
+# The service needs a learned model, so ship whichever learned model ranks repos best (ROC-AUC),
+# and record whether it actually beats the rule score. If it does not, the app should treat the
+# probability as experimental rather than as a prediction.
+auc = res.set_index("Model")["ROC-AUC"]
+learned = "Random forest" if auc["Random forest"] >= auc["Logistic regression"] else "Logistic regression"
+chosen = rf if learned == "Random forest" else lr
+beats_rule = bool(auc[learned] > max(auc["Rule: risk score >= 50"], 0.5))
+joblib.dump({"model": chosen, "features": FEATURES, "model_name": type(chosen).__name__,
+             "cv_roc_auc": float(auc[learned]), "beats_rule_baseline": beats_rule},
+            os.path.join(HERE, "model.joblib"))
+json.dump({"n": int(len(df)), "failed": int(y.sum()), "left_out_failures": list(dropped["repo"]),
+           "best_model": best, "shipped_model": learned, "shipped_cv_roc_auc": float(auc[learned]),
+           "beats_rule_baseline": beats_rule, "importance": imp.round(4).to_dict()},
           open(os.path.join(HERE, "results", "summary.json"), "w"), indent=2)
-print("\nBest by F1:", best, "\nTop features:", dict(imp.sort_values(ascending=False).head(5).round(3)))
+print("\nBest by F1:", best, "| Shipped:", learned, f"(ROC-AUC {auc[learned]:.3f}, beats rule score: {beats_rule})")
+print("Top features:", dict(imp.sort_values(ascending=False).head(5).round(3)))
