@@ -146,9 +146,19 @@ export function detectUseSearchParamsWithoutSuspense(ctx: ProjectContext): Findi
 
     // Components imported into this page/layout that call useSearchParams, rendered outside <Suspense>.
     const imports = importMap(sf);
-    for (const [local, { module }] of imports) {
+    for (const [local, { module, imported }] of imports) {
       const target = ctx.resolveLocal(rel, module);
       if (!target || !users.has(target)) continue;
+      // The imported component may wrap its own search-params child in <Suspense>
+      // (PostHogProvider -> <Suspense><PageView/></Suspense>): then rendering it is fine.
+      const tsf = ctx.sourceFile(target);
+      const hookCall = tsf ? callsUseSearchParams(tsf) : undefined;
+      const owner = hookCall ? componentName(hookCall) : undefined;
+      const exportedName = imported === "default" ? (tsf?.getFunctions().find((f) => f.isDefaultExport())?.getName() ?? componentName(defaultExportFunction(tsf!) ?? tsf!)) : imported;
+      if (tsf && owner && owner !== exportedName) {
+        const uses = jsxElementsNamed(tsf, owner);
+        if (uses.length > 0 && uses.every((u) => coveredBySuspense(tsf, u))) continue;
+      }
       const elements = jsxElementsNamed(sf, local);
       const unwrapped = elements.find((e) => !coveredBySuspense(sf, e));
       if (!unwrapped) continue;

@@ -19,6 +19,7 @@ export interface PackageJson {
   packageManager?: string;
   workspaces?: unknown;
   overrides?: Record<string, unknown>;
+  resolutions?: Record<string, unknown>;
   pnpm?: { overrides?: Record<string, unknown> };
   prisma?: { schema?: string };
 }
@@ -49,6 +50,7 @@ const NOT_APP_CODE = [
   /\.d\.[cm]?ts$/,
   /(^|\/)(eslint|prettier|jest|vitest|playwright|cypress|commitlint|lint-staged|stylelint|vite|webpack|rollup|babel)\.config\.[cm]?[jt]s$/,
   /(^|\/)\.eslintrc/,
+  /(^|\/)supabase\/functions\//, // Supabase Edge Functions run on Deno, not in the Next.js build
   /(^|\/)(sw|service-worker)\.[cm]?[jt]s$/,
   /\.worker\.[cm]?[jt]s$/,
 ];
@@ -333,7 +335,9 @@ export class ProjectContext {
   isHoisted(name: string): boolean {
     if (this.packageLock?.packages?.[`node_modules/${name}`] || this.packageLock?.dependencies?.[name]) return true;
     const yl = this.yarnLock;
-    if (yl && !this.isYarnBerry) {
+    // Yarn 1 always hoists; Yarn 2+ only with `nodeLinker: node-modules` (Plug'n'Play is strict).
+    const hoistingYarn = !this.isYarnBerry || /^\s*nodeLinker:\s*["']?node-modules/m.test(this.read(".yarnrc.yml") ?? "");
+    if (yl && hoistingYarn) {
       const esc = name.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
       if (new RegExp(`^"?${esc}@`, "m").test(yl)) return true;
     }

@@ -1,0 +1,2 @@
+repo,before,reason
+spree/storefront,2026-12-02T05:48:41Z,"Failure documented by the 2 Dec build log (pnpmfileChecksum mismatch); by 15 Dec the repo pinned pnpm 12 and the 15 Dec log gives no cause"

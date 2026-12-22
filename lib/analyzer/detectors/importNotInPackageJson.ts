@@ -24,6 +24,7 @@ export function detectImportNotInPackageJson(ctx: ProjectContext): Finding[] {
     const sf = ctx.sourceFile(rel);
     if (!sf) continue;
     for (const { spec, line } of importSpecifiers(sf)) {
+      if (/^(npm|jsr|https?|data|bun):/.test(spec)) continue; // Deno / URL imports, not node_modules packages
       const r = ctx.resolveSpecifier(rel, spec);
       if (r.kind !== "package") continue;
       const name = r.name;

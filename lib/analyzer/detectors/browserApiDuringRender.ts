@@ -3,8 +3,8 @@
 // the server, where these do not exist, so the build fails with "window is not defined". This holds
 // for "use client" components too: they are still rendered on the server first.
 import { Node, SourceFile, SyntaxKind } from "ts-morph";
-import { ProjectContext } from "../context";
-import { enclosingFunction } from "../ast";
+import { ProjectContext, appFileKind } from "../context";
+import { enclosingFunction, importMap } from "../ast";
 import { serverRenderedFiles } from "../reach";
 import { Finding } from "../types";
 
@@ -36,6 +36,7 @@ function isValueReference(id: Node): boolean {
   if (Node.isPropertyAccessExpression(p) && p.getNameNode() === id) return false;
   if ((Node.isPropertyAssignment(p) || Node.isPropertySignature(p) || Node.isPropertyDeclaration(p) || Node.isMethodDeclaration(p)) && p.getNameNode() === id) return false;
   if (Node.isShorthandPropertyAssignment(p)) return true;
+  if (Node.isBindingElement(p) && p.getPropertyNameNode() === id) return false; // const { document: doc } = ...
   if (Node.isJsxAttribute(p)) return false;
   if (Node.isTypeOfExpression(p)) return false; // `typeof window` is the safe check itself
   if (id.getFirstAncestor((a) => Node.isTypeNode(a))) return false;
@@ -80,13 +81,31 @@ function renderFunction(id: Node): Node | undefined {
 
 // A component the file does not export, and renders only behind a condition ({open && <Share/>}),
 // is not rendered while the page is prerendered.
-function onlyRenderedConditionally(sf: SourceFile, fn: Node | undefined): boolean {
+function jsxNamed(sf: SourceFile, name: string): Node[] {
+  return [...sf.getDescendantsOfKind(SyntaxKind.JsxOpeningElement), ...sf.getDescendantsOfKind(SyntaxKind.JsxSelfClosingElement)].filter((e) => e.getTagNameNode().getText() === name);
+}
+
+// A component that is rendered only behind a condition ({open && <Share/>}), in this file and in
+// every rendered file that imports it, does not render while the page is prerendered.
+function onlyRenderedConditionally(ctx: ProjectContext, rel: string, sf: SourceFile, fn: Node | undefined, rendered: Set<string>): boolean {
   if (!fn) return false;
   const name = functionName(fn);
   if (!name) return false;
-  const exported = (Node.isFunctionDeclaration(fn) && fn.isExported()) || sf.getVariableStatements().some((v) => v.isExported() && v.getDeclarations().some((d) => d.getName() === name)) || sf.getExportDeclarations().some((e) => e.getNamedExports().some((n) => n.getName() === name));
-  if (exported) return false;
-  const uses = [...sf.getDescendantsOfKind(SyntaxKind.JsxOpeningElement), ...sf.getDescendantsOfKind(SyntaxKind.JsxSelfClosingElement)].filter((e) => e.getTagNameNode().getText() === name);
+  const isDefault = (Node.isFunctionDeclaration(fn) && fn.isDefaultExport()) || sf.getExportAssignments().some((e) => e.getExpression().getText() === name);
+  const exported = isDefault || (Node.isFunctionDeclaration(fn) && fn.isExported()) || sf.getVariableStatements().some((v) => v.isExported() && v.getDeclarations().some((d) => d.getName() === name)) || sf.getExportDeclarations().some((e) => e.getNamedExports().some((n) => n.getName() === name));
+  const uses = jsxNamed(sf, name);
+  if (exported) {
+    // Page and layout files are rendered by Next.js itself, not through JSX we can see.
+    if (appFileKind(rel)) return false;
+    for (const other of rendered) {
+      if (other === rel) continue;
+      const osf = ctx.sourceFile(other);
+      if (!osf) continue;
+      for (const [local, { module, imported }] of importMap(osf)) {
+        if ((imported === name || (isDefault && imported === "default")) && ctx.resolveLocal(other, module) === rel) uses.push(...jsxNamed(osf, local));
+      }
+    }
+  }
   return uses.length > 0 && uses.every((u) => isConditionalOrCaught(u, renderFunction(u)));
 }
 
@@ -151,7 +170,7 @@ export function detectBrowserApiDuringRender(ctx: ProjectContext): Finding[] {
       // A typeof check in the same function (or file, at module level) guards it.
       const scope = enclosingFunction(id) ?? sf;
       if (isConditionalOrCaught(id, at === "render" ? renderFunction(id) : undefined)) continue;
-      if (at === "render" && onlyRenderedConditionally(sf, renderFunction(id))) continue;
+      if (at === "render" && onlyRenderedConditionally(ctx, rel, sf, renderFunction(id), rendered)) continue;
       if (TYPEOF_GUARD.test(scope.getText())) continue;
       used.set(name, { line: id.getStartLineNumber(), at });
     }

@@ -7,8 +7,9 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 import { analyzeProject, type Finding } from "@/lib/analyzer";
-import { selectFilesToDownload } from "@/lib/analyzer/selectFiles";
+import { findAppRoot, selectFilesToDownload } from "@/lib/analyzer/selectFiles";
 import { prisma } from "@/lib/prisma";
+import type { MlLevel, MlPrediction } from "@/lib/risk";
 
 interface GitHubTreeItem {
   path: string;
@@ -92,23 +93,28 @@ async function fetchFileContent(owner: string, repo: string, path: string, token
 // The scan only has GitHub API access, not a checkout, so it downloads the files the detectors
 // need into a throwaway temp folder (same paths as in the repo) and analyzes that folder.
 // Returns the folder and the code files that were downloaded.
+// Downloads the Next.js app's folder (the repo root, or e.g. "frontend/") into a temp folder.
+// Paths inside the temp folder and in allPaths are relative to that app folder.
 async function downloadProject(owner: string, repo: string, tree: GitHubTreeItem[], token: string) {
-  const allPaths = tree.filter((t) => t.type === "blob").map((t) => t.path);
+  const repoPaths = tree.filter((t) => t.type === "blob").map((t) => t.path);
+  const appRoot = await findAppRoot(repoPaths, (p) => fetchFileContent(owner, repo, p, token));
+  const prefix = appRoot ? `${appRoot}/` : "";
+  const allPaths = repoPaths.filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length));
   const { config, code, totalCode } = selectFilesToDownload(allPaths);
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "preflight-"));
   const wanted = [...config, ...code];
-  const contents = await mapWithConcurrency(wanted, 8, (p) => fetchFileContent(owner, repo, p, token));
+  const contents = await mapWithConcurrency(wanted, 8, (p) => fetchFileContent(owner, repo, prefix + p, token));
   wanted.forEach((rel, i) => {
     if (!contents[i]) return;
     const dest = path.join(tempDir, rel);
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.writeFileSync(dest, contents[i], "utf-8");
   });
-  return { tempDir, allPaths, downloadedCode: code.length, totalCode };
+  return { tempDir, appRoot, allPaths, downloadedCode: code.length, totalCode };
 }
 
-// Optional: ask the Python ML service for a failure probability. Never blocks the scan.
-async function getMlPrediction(findings: Finding[]): Promise<{ failure_probability: number; level: string } | null> {
+// Optional: ask the Python ML service for a risk level. Never blocks the scan.
+async function getMlPrediction(findings: Finding[]): Promise<MlPrediction | null> {
   const url = process.env.ML_SERVICE_URL;
   if (!url) return null;
   const pattern_counts: Record<string, number> = {};
@@ -125,7 +131,12 @@ async function getMlPrediction(findings: Finding[]): Promise<{ failure_probabili
       }),
       signal: AbortSignal.timeout(5000),
     });
-    return res.ok ? await res.json() : null;
+    if (!res.ok) return null;
+    // Older services answered { failure_probability, level }
+    const d = (await res.json()) as { level?: string; score?: number; failure_probability?: number; observed?: MlPrediction["observed"] };
+    const level = d.level?.toUpperCase();
+    if (level !== "LOW" && level !== "MEDIUM" && level !== "HIGH") return null;
+    return { level: level as MlLevel, score: d.score ?? d.failure_probability ?? 0, observed: d.observed ?? null };
   } catch {
     return null;
   }
@@ -183,10 +194,11 @@ export async function POST(request: NextRequest) {
 
   let allFindings: Finding[] = [];
   let scannedFiles = 0;
-  const { tempDir, allPaths, downloadedCode, totalCode } = await downloadProject(owner, repo, tree, token);
+  const { tempDir, appRoot, allPaths, downloadedCode, totalCode } = await downloadProject(owner, repo, tree, token);
   try {
     const result = await analyzeProject(tempDir, { allPaths });
-    allFindings = result.findings;
+    // Report paths from the repo root, e.g. frontend/app/page.tsx
+    allFindings = result.findings.map((f) => (appRoot ? { ...f, filePath: `${appRoot}/${f.filePath}` } : f));
     scannedFiles = result.filesScanned;
     for (const e of result.errors) console.warn(`Preflight scan: detector ${e.patternId} failed on ${owner}/${repo}: ${e.message}`);
   } catch (err) {
@@ -212,7 +224,7 @@ export async function POST(request: NextRequest) {
         repoId: repoRecord.id,
         status: "COMPLETED",
         riskScore,
-        mlProbability: ml?.failure_probability ?? null,
+        mlProbability: ml?.score ?? null, // raw model score, kept for ranking
         mlLevel: ml?.level ?? null,
         completedAt: new Date(),
         issues: {
@@ -251,6 +263,8 @@ export async function POST(request: NextRequest) {
     riskScore,
     ml,
     scannedFiles,
+    // The folder holding the Next.js app, "" for the repo root
+    appRoot,
     // More code files than a scan downloads: the UI can say the scan was partial.
     totalCodeFiles: totalCode,
     partial: downloadedCode < totalCode,

@@ -6,7 +6,7 @@
 import "dotenv/config";
 import { PrismaClient } from "../app/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { ML_FAIL_THRESHOLD } from "../lib/risk";
+import { ML_FAIL_LEVEL } from "../lib/risk";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prisma = new PrismaClient({ adapter });
@@ -36,14 +36,15 @@ async function main() {
       }),
     });
     if (!res.ok) throw new Error(`ML service returned ${res.status}`);
-    const ml: { failure_probability: number; level: string } = await res.json();
+    const ml: { level: string; score?: number; failure_probability?: number } = await res.json();
+    const score = ml.score ?? ml.failure_probability ?? null;
 
     await prisma.scan.update({
       where: { id: scan.id },
-      data: { mlProbability: ml.failure_probability, mlLevel: ml.level },
+      data: { mlProbability: score, mlLevel: ml.level },
     });
     if (scan.outcome) {
-      const mlPredictedFailure = ml.failure_probability >= ML_FAIL_THRESHOLD;
+      const mlPredictedFailure = ml.level === ML_FAIL_LEVEL;
       await prisma.deploymentOutcome.update({
         where: { id: scan.outcome.id },
         data: { mlPredictedFailure, mlPredictionCorrect: mlPredictedFailure === (scan.outcome.result === "FAILED") },

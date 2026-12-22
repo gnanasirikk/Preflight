@@ -53,9 +53,16 @@ export async function detectPeerDependencyConflict(ctx: ProjectContext, opts: An
       const meta = await fetchMeta(name, version);
       for (const [peer, wants] of Object.entries(meta?.peerDependencies ?? {})) {
         if (!(peer in direct) || overridden.has(peer)) continue; // npm installs missing peers itself
-        const has = ctx.installedVersion(peer);
-        if (!has || !semver.validRange(wants)) continue;
-        if (!semver.satisfies(has, wants, { includePrerelease: true })) conflicts.push({ dep: name, depVersion: version, peer, wants, has });
+        if (!semver.validRange(wants)) continue;
+        const locked = ctx.lockedVersion(peer);
+        if (locked) {
+          if (!semver.satisfies(locked, wants, { includePrerelease: true })) conflicts.push({ dep: name, depVersion: version, peer, wants, has: locked });
+        } else {
+          // Not locked: npm installs the newest version in the declared range, so it only fails
+          // when no version in that range satisfies the peer.
+          const declared = direct[peer];
+          if (semver.validRange(declared) && !semver.intersects(declared, wants, { includePrerelease: true })) conflicts.push({ dep: name, depVersion: version, peer, wants, has: declared });
+        }
       }
     }
   }

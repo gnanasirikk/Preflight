@@ -228,7 +228,8 @@ mostly ones that deployed fine.
 **Trigger:** The project installs with npm (a `package-lock.json`, no
 lockfile, or `"installCommand": "npm install"` in `vercel.json`), and a direct
 dependency declares a `peerDependencies` range for `react`, `react-dom`, `next`
-or another installed package that the project's version does not satisfy.
+or another installed package that the project's version does not satisfy (the
+locked version, or, with no usable lockfile, any version in the declared range).
 Checking this needs each dependency's metadata from the npm registry.
 
 **Limit:** Only direct dependencies are checked. A conflict between packages
@@ -307,14 +308,19 @@ questions about Prisma on Vercel.
 `draftMode()`, without `await`. For example `params.slug` instead of
 `(await params).slug`.
 
-**Why it fails:** Since Next.js 15 these APIs are asynchronous. Next.js 15 still
-allows synchronous access with a warning. Next.js 16 removed it, so the code
-fails type checking or breaks at build or runtime.
+**Why it fails:** Since Next.js 15 these APIs are asynchronous. On Next.js 15,
+typing `params` as a plain object fails `next build`'s type check ("does not
+satisfy the constraint"), while synchronous access still works with a warning.
+Next.js 16 removed synchronous access: the build succeeds, but the values are
+undefined, so the page breaks when it is opened (ContentForge-AI in our dataset
+deployed this way).
 
 **Fix:** Make the component `async` and `await` the value
 (`const { slug } = await params`). In client components, use `React.use(params)`.
 
-**Severity:** High on Next.js 16 / Low on Next.js 15
+**Severity:** High for the plain-object type on Next.js 15 / Medium for
+synchronous access on Next.js 16 (the deploy succeeds, the page breaks) / Low
+for synchronous access on Next.js 15
 **Evidence:** Moderate. Several current guides cite it as a build failure after
 upgrading. It only applies from Next.js 15.
 **Change from v1:** New.

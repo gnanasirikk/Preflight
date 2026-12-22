@@ -1,29 +1,37 @@
 {
-  "n": 58,
-  "failed": 3,
+  "n": 60,
+  "failed": 5,
   "left_out_failures": [
     "cdklabs/cdk-nextjs",
-    "huybuidac/shadcn-datetime-picker",
-    "mehatab/fettle",
-    "spree/storefront"
+    "mehatab/fettle"
   ],
   "best_model": "Random forest",
   "shipped_model": "Random forest",
   "shipped_cv_roc_auc": 0.911,
   "beats_rule_baseline": true,
+  "levels": {
+    "medium": 0.4052,
+    "high": 0.4607,
+    "observed": {
+      "LOW": {
+        "repos": 53,
+        "failed": 1
+      },
+      "MEDIUM": {
+        "repos": 1,
+        "failed": 0
+      },
+      "HIGH": {
+        "repos": 6,
+        "failed": 4
+      }
+    }
+  },
   "importance": {
-    "esm-cjs-conflict": 0.0007,
-    "browser-api-in-server-component": 0.001,
-    "open-ended-node-engine": 0.0072,
-    "llm-json-markdown-wrapping": 0.0086,
-    "next-config-env-no-fallback": 0.0109,
-    "node-engine-mismatch": 0.0131,
-    "oversized-serverless-function": 0.0175,
-    "low": 0.0224,
-    "high": 0.1035,
-    "medium": 0.1838,
-    "hardcoded-localhost-url": 0.2034,
-    "missing-env-var-declaration": 0.2042,
-    "missing-dynamic-export": 0.2235
+    "medium": 0.0187,
+    "low": 0.076,
+    "node-engine-mismatch": 0.1015,
+    "build-time-env-crash": 0.3514,
+    "high": 0.4523
   }
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { FAIL_THRESHOLD, ML_FAIL_THRESHOLD } from "@/lib/risk";
+import { FAIL_THRESHOLD, ML_FAIL_LEVEL } from "@/lib/risk";
 
 export const dynamic = "force-dynamic";
 
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
   const rules = metrics(rows.map((r) => ({ failed: r.result === "FAILED", predicted: r.predictedFailure })));
   return NextResponse.json({
     recorded: rows.length,
-    ml: { threshold: ML_FAIL_THRESHOLD, ...ml },
+    ml: { failLevel: ML_FAIL_LEVEL, ...ml },
     rules: { threshold: FAIL_THRESHOLD, ...rules },
   });
 }

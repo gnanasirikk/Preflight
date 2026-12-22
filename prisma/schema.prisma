@@ -25,7 +25,7 @@ model Scan{
   commitSha   String?
   status      ScanStatus @default(PENDING)
   riskScore   Float?
-  mlProbability Float?   // failure probability from the ML service, 0-1; null if the service was unreachable
+  mlProbability Float?   // the ML model's raw score, 0-1 (not a calibrated probability; the app shows mlLevel); null if the service was unreachable
   mlLevel       String?  // LOW, MEDIUM or HIGH, as the ML service labelled it
   createdAt   DateTime @default(now())
   completedAt DateTime?
@@ -70,7 +70,7 @@ model DeploymentOutcome {
   result            DeployResult
   predictedFailure  Boolean
   predictionCorrect Boolean      // rule-based risk score vs what happened
-  mlPredictedFailure  Boolean?   // ML probability >= ML_FAIL_THRESHOLD; null if the scan had no ML prediction
+  mlPredictedFailure  Boolean?   // ML level was HIGH (ML_FAIL_LEVEL); null if the scan had no ML prediction
   mlPredictionCorrect Boolean?
   source            String       @default("manual") // "manual" or "vercel"
   vercelDeployment  String?

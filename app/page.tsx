@@ -22,9 +22,10 @@ interface Finding {
 
 interface ScanResult {
   scanId?: string | null;
-  ml?: { failure_probability: number; level: string } | null;
+  ml?: { level: "LOW" | "MEDIUM" | "HIGH"; score: number; observed?: { repos: number; failed: number } | null } | null;
   riskScore: number;
   scannedFiles: number;
+  appRoot?: string;
   issuesFound: number;
   findings: Finding[];
 }
@@ -99,7 +100,8 @@ function FindingRow({ f }: { f: Finding }) {
 }
 
 interface Metrics {
-  threshold: number;
+  threshold?: number;
+  failLevel?: string;
   total: number;
   correct: number;
   accuracy: number | null;
@@ -114,6 +116,29 @@ interface Accuracy {
 
 function pct(v: number | null) {
   return v == null ? "—" : `${Math.round(v * 100)}%`;
+}
+
+const LEVEL_STYLE: Record<string, string> = {
+  HIGH: "bg-[#FDECEA] text-[#C0392B] border-[#F5C6C0]",
+  MEDIUM: "bg-[#FFF6E5] text-[#B26A00] border-[#F5DDB0]",
+  LOW: "bg-[#E8F5EE] text-[#2E7D5B] border-[#C4E3D2]",
+};
+
+// The ML model's verdict as a level. Its raw score is not a calibrated probability, so the page
+// shows the level and how often repos at that level failed when the model was tested.
+function MlRiskLevel({ ml }: { ml: NonNullable<ScanResult["ml"]> }) {
+  const o = ml.observed;
+  return (
+    <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-3 text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="font-bold">ML deployment risk:</span>
+      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${LEVEL_STYLE[ml.level] ?? ""}`}>{ml.level}</span>
+      {o && o.repos > 0 && (
+        <span className="text-xs text-[#5E7A70]">
+          In testing, {o.failed} of {o.repos} repo{o.repos === 1 ? "" : "s"} at this level failed to deploy.
+        </span>
+      )}
+    </div>
+  );
 }
 
 // Dashboard-level panel: how well predictions matched real deployments. Loads on its own,
@@ -138,7 +163,7 @@ function AccuracyPanel({ refreshKey }: { refreshKey: number }) {
         <h2 className="text-sm font-bold">ML prediction accuracy</h2>
         {ml && (
           <span className="text-xs text-[#5E7A70]">
-            Predicts failure at {Math.round(ml.threshold * 100)}% or more
+            Counts a {ml.failLevel ?? "HIGH"} risk level as a predicted failure
           </span>
         )}
       </div>
@@ -167,7 +192,7 @@ function AccuracyPanel({ refreshKey }: { refreshKey: number }) {
               ? "Precision appears once the model has predicted at least one failure."
               : `${ml.correct} of ${ml.total} predictions correct.`}
             {acc.rules.total > 0 && ` Rule-based risk score for comparison: ${pct(acc.rules.accuracy)} accuracy over ${acc.rules.total}.`}
-            {acc.recorded > ml.total && ` ${acc.recorded - ml.total} outcome${acc.recorded - ml.total === 1 ? "" : "s"} had no ML prediction and are not counted.`}
+            {acc.recorded > ml.total && ` ${acc.recorded - ml.total} outcome${acc.recorded - ml.total === 1 ? " had no ML prediction and is" : "s had no ML prediction and are"} not counted.`}
           </p>
         </>
       )}
@@ -309,8 +334,8 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
             <h1 className="text-xl font-bold mb-2">Connect your GitHub account</h1>
             <p className="text-sm text-[#5E7A70] mb-6">
               Preflight scans your repositories for deployment-failure patterns
-              before you ship — missing runtime exports, hardcoded URLs, bad
-              environment config, and more.
+              before you ship — environment variables the build needs, out-of-date
+              lockfiles, browser code that breaks prerendering, and more.
             </p>
             <a
               href="/api/auth/github"
@@ -378,7 +403,7 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                     <div>
                       <h1 className="text-lg font-bold">{selected.fullName}</h1>
                       <p className="text-xs text-[#5E7A70]">
-                        {scanning ? "Scanning…" : result ? `${result.scannedFiles} files analyzed` : ""}
+                        {scanning ? "Scanning…" : result ? `${result.scannedFiles} files analyzed${result.appRoot ? ` in ${result.appRoot}/` : ""}` : ""}
                       </p>
                     </div>
                     <button
@@ -438,12 +463,7 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                         </div>
                       </div>
 
-                      {result.ml && (
-                        <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-3 text-sm">
-                          <span className="font-bold">ML failure probability: </span>
-                          {Math.round(result.ml.failure_probability * 100)}% ({result.ml.level})
-                        </div>
-                      )}
+                      {result.ml && <MlRiskLevel ml={result.ml} />}
                       {result.scanId && <OutcomePanel scanId={result.scanId} onSaved={() => setAccKey((k) => k + 1)} />}
                       <div className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden">
                         <h2 className="text-sm font-bold px-5 py-3 border-b border-[#EEF1EF]">

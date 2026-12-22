@@ -129,6 +129,29 @@ fig, ax = plt.subplots(figsize=(6, 4), dpi=200)
 ax.barh(imp.index, imp.values, color=G); ax.set_title("Which findings drive the prediction (random forest)", fontweight="bold", fontsize=10)
 ax.set_xlabel("Importance"); fig.tight_layout(); fig.savefig(os.path.join(HERE, "results", "feature_importance.png")); plt.close(fig)
 
+# Risk levels. With this few failures the model's scores are not calibrated probabilities (class
+# weighting pushes them all up), so the app shows a level instead. Cut-offs come from each repo's
+# cross-validated score (averaged over the repeats, never from a model that saw that repo):
+#   MEDIUM: above 95% of the repos that deployed fine
+#   HIGH:   the cut-off that separates failures best (highest F1)
+# Each level also records how many repos in it failed, which is what the app shows.
+def cv_scores(make_model):
+    P = np.zeros((10, len(y)))
+    for k, (tr, te) in enumerate(RepeatedStratifiedKFold(n_splits=min(5, int(y.sum())), n_repeats=10, random_state=42).split(X, y)):
+        P[k // min(5, int(y.sum())), te] = make_model().fit(X[tr], y[tr]).predict_proba(X[te])[:, 1]
+    return P.mean(0)
+
+def risk_levels(p):
+    cuts = np.unique(np.round(p, 4))
+    mids = (cuts[:-1] + cuts[1:]) / 2 if len(cuts) > 1 else cuts
+    high = max(mids, key=lambda t: (f1_score(y, (p >= t).astype(int), zero_division=0), t))
+    medium = min(float(np.percentile(p[y == 0], 95)), high)
+    def band(lo, hi):
+        m = (p >= lo) & (p < hi)
+        return {"repos": int(m.sum()), "failed": int(y[m].sum())}
+    return {"medium": round(float(medium), 4), "high": round(float(high), 4),
+            "observed": {"LOW": band(-1, medium), "MEDIUM": band(medium, high), "HIGH": band(high, 2)}}
+
 # The service needs a learned model, so ship whichever learned model ranks repos best (ROC-AUC),
 # and record whether it actually beats the rule score. If it does not, the app should treat the
 # probability as experimental rather than as a prediction.
@@ -136,12 +159,16 @@ auc = res.set_index("Model")["ROC-AUC"]
 learned = "Random forest" if auc["Random forest"] >= auc["Logistic regression"] else "Logistic regression"
 chosen = rf if learned == "Random forest" else lr
 beats_rule = bool(auc[learned] > max(auc["Rule: risk score >= 50"], 0.5))
+make = (lambda: RandomForestClassifier(n_estimators=300, max_depth=3, min_samples_leaf=2, class_weight="balanced", random_state=0)) \
+    if learned == "Random forest" else (lambda: make_pipeline(StandardScaler(), LogisticRegression(C=0.5, class_weight="balanced", max_iter=1000)))
+levels = risk_levels(cv_scores(make))
+print("Risk levels:", levels)
 joblib.dump({"model": chosen, "features": FEATURES, "model_name": type(chosen).__name__,
-             "cv_roc_auc": float(auc[learned]), "beats_rule_baseline": beats_rule},
+             "cv_roc_auc": float(auc[learned]), "beats_rule_baseline": beats_rule, "levels": levels},
             os.path.join(HERE, "model.joblib"))
 json.dump({"n": int(len(df)), "failed": int(y.sum()), "left_out_failures": list(dropped["repo"]),
            "best_model": best, "shipped_model": learned, "shipped_cv_roc_auc": float(auc[learned]),
-           "beats_rule_baseline": beats_rule, "importance": imp.round(4).to_dict()},
+           "beats_rule_baseline": beats_rule, "levels": levels, "importance": imp.round(4).to_dict()},
           open(os.path.join(HERE, "results", "summary.json"), "w"), indent=2)
 print("\nBest by F1:", best, "| Shipped:", learned, f"(ROC-AUC {auc[learned]:.3f}, beats rule score: {beats_rule})")
 print("Top features:", dict(imp.sort_values(ascending=False).head(5).round(3)))

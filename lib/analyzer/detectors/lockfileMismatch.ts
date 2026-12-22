@@ -60,8 +60,10 @@ export function detectLockfileMismatch(ctx: ProjectContext): Finding[] {
     } else if (pn.specifiers) {
       Object.assign(locked, pn.specifiers);
     }
+    // An override of a direct dependency is recorded as its specifier ("postcss@<8.5.10": "^8.5.10").
+    const overrideValues = (n: string) => Object.entries<string>(pn.overrides ?? {}).filter(([k]) => k === n || k.startsWith(`${n}@`)).map(([, v]) => String(v));
     const missing = Object.keys(deps).filter((n) => !(n in locked));
-    const changed = Object.keys(deps).filter((n) => n in locked && locked[n] !== undefined && String(locked[n]) !== deps[n]);
+    const changed = Object.keys(deps).filter((n) => n in locked && locked[n] !== undefined && String(locked[n]) !== deps[n] && !overrideValues(n).includes(String(locked[n])));
     const extra = Object.keys(locked).filter((n) => !(n in deps));
     if (missing.length || changed.length || extra.length) {
       const parts = [
@@ -118,6 +120,7 @@ export function detectLockfileMismatch(ctx: ProjectContext): Finding[] {
   if (yl && ctx.isYarnBerry && !ctx.isMonorepo) {
     const missing = Object.entries(deps)
       .filter(([, range]) => !NON_REGISTRY.test(range))
+      .filter(([name]) => !(name in (ctx.pkg?.resolutions ?? {}))) // a resolution replaces the declared range
       .filter(([name, range]) => {
         const spec = range.startsWith("npm:") ? range : `npm:${range}`;
         const key = `${name}@${spec}`;

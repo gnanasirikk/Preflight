@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { FAIL_THRESHOLD, ML_FAIL_THRESHOLD } from "@/lib/risk";
+import { FAIL_THRESHOLD, ML_FAIL_LEVEL } from "@/lib/risk";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
 
 // Records what really happened when the scanned project was deployed, and whether
-// each prediction was right: the ML model (probability >= ML_FAIL_THRESHOLD means
-// "will fail") and the rule-based risk score (score >= FAIL_THRESHOLD).
+// each prediction was right: the ML model (a HIGH risk level means "will fail") and the
+// rule-based risk score (score >= FAIL_THRESHOLD).
 //
 // Body: { scanId, result?: "SUCCESS" | "FAILED", vercelProject?: string }
 //  - give `result` to record it by hand, or
@@ -59,7 +59,7 @@ export async function POST(request: NextRequest) {
   const failed = result === "FAILED";
   const predictedFailure = scan.riskScore >= FAIL_THRESHOLD;
   const predictionCorrect = predictedFailure === failed;
-  const mlPredictedFailure = scan.mlProbability == null ? null : scan.mlProbability >= ML_FAIL_THRESHOLD;
+  const mlPredictedFailure = scan.mlLevel == null ? null : scan.mlLevel === ML_FAIL_LEVEL;
   const mlPredictionCorrect = mlPredictedFailure == null ? null : mlPredictedFailure === failed;
 
   const outcome = await prisma.deploymentOutcome.upsert({

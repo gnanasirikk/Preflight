@@ -77,7 +77,11 @@ function isSyncUse(expr: Node): boolean {
 export function detectSyncDynamicApis(ctx: ProjectContext): Finding[] {
   const major = ctx.nextMajor;
   if (major == null || major < 15) return [];
-  const syncSeverity: Severity = major >= 16 ? "HIGH" : "LOW";
+  // Next.js 15 still allows synchronous access (with a warning). Next.js 16 removed it, but a build
+  // with it still succeeds: the page gets undefined values at run time (seen in our dataset). The
+  // plain-object type annotation fails next build's type check on Next.js 15.
+  const syncSeverity: Severity = major >= 16 ? "MEDIUM" : "LOW";
+  const checkTypes = major === 15;
   const typeCheckOff = /ignoreBuildErrors\s*:\s*true/.test(ctx.nextConfigText);
   const findings: Finding[] = [];
 
@@ -92,7 +96,7 @@ export function detectSyncDynamicApis(ctx: ProjectContext): Finding[] {
       for (const { fn, paramIndex } of propReceivers(sf, kind)) {
         const param = paramsOf(fn)[paramIndex];
         if (!param) continue;
-        if (/\.tsx?$/.test(rel) && !typeCheckOff) {
+        if (checkTypes && /\.tsx?$/.test(rel) && !typeCheckOff) {
           for (const { name, type } of propTypes(sf, param)) {
             if (!/^Promise\s*</.test(type.getText()) && !typeHit) typeHit = { line: type.getStartLineNumber(), name };
           }
@@ -129,7 +133,7 @@ export function detectSyncDynamicApis(ctx: ProjectContext): Finding[] {
           lineNumber: syncHit.line,
           severity: syncSeverity,
           title: "params / searchParams read without await",
-          description: `This project uses Next.js ${ctx.nextVersion}, where params and searchParams are Promises, but ${rel} reads them directly (${syncHit.text}). ${major >= 16 ? "Next.js 16 removed synchronous access, so this fails at build or run time" : "Next.js 15 still allows this with a warning, but it breaks when you upgrade to 16"}. Make the function async and await the value (const { slug } = await params); in a client component use React.use(params).`,
+          description: `This project uses Next.js ${ctx.nextVersion}, where params and searchParams are Promises, but ${rel} reads them directly (${syncHit.text}). ${major >= 16 ? "Next.js 16 removed synchronous access: the deploy succeeds, but the values are undefined, so the page breaks when it is opened" : "Next.js 15 still allows this with a warning, but it breaks when you upgrade to 16"}. Make the function async and await the value (const { slug } = await params); in a client component use React.use(params).`,
         });
       }
     }
@@ -144,7 +148,7 @@ export function detectSyncDynamicApis(ctx: ProjectContext): Finding[] {
           lineNumber: call.getStartLineNumber(),
           severity: syncSeverity,
           title: `${call.getExpression().getText()}() used without await`,
-          description: `This project uses Next.js ${ctx.nextVersion}, where ${call.getExpression().getText()}() returns a Promise, but ${rel} uses the result directly (${p.getText().slice(0, 50)}). ${major >= 16 ? "Next.js 16 removed synchronous access, so this fails" : "Next.js 15 still allows this with a warning, but it breaks on Next.js 16"}. Use (await ${call.getExpression().getText()}()).${p.getName()}(...) inside an async function.`,
+          description: `This project uses Next.js ${ctx.nextVersion}, where ${call.getExpression().getText()}() returns a Promise, but ${rel} uses the result directly (${p.getText().slice(0, 50)}). ${major >= 16 ? "Next.js 16 removed synchronous access, so this throws when the code runs" : "Next.js 15 still allows this with a warning, but it breaks on Next.js 16"}. Use (await ${call.getExpression().getText()}()).${p.getName()}(...) inside an async function.`,
         });
         break;
       }
