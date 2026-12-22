@@ -24,6 +24,20 @@ from sklearn.preprocessing import StandardScaler
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
 df = pd.read_csv(os.path.join(HERE, "..", "dataset", "dataset.csv"))
+df["source"] = "dataset"
+
+# Deploy outcomes recorded in the app (exported by scripts/export-outcomes.ts). A repo already in
+# the dataset keeps its dataset row, so no repo is counted twice.
+OUTCOMES = os.path.join(HERE, "..", "dataset", "outcomes.csv")
+if os.path.exists(OUTCOMES):
+    rec = pd.read_csv(OUTCOMES)
+    if list(rec.columns) != list(df.columns[:-1]):
+        raise SystemExit("dataset/outcomes.csv has different columns from dataset.csv: export it again with the current detectors")
+    dup = rec["repo"].isin(df["repo"])
+    rec = rec[~dup].assign(source="recorded")
+    df = pd.concat([df, rec], ignore_index=True)
+    print(f"Added {len(rec)} recorded outcomes ({int((rec['outcome'] == 'failed').sum())} failed)"
+          + (f"; {int(dup.sum())} already in the dataset were left out" if dup.any() else ""))
 
 # Failures whose root cause no detector can see (dependency install errors, build tooling,
 # crashes inside Next.js) teach the model nothing about the findings, so they are left out.
@@ -35,7 +49,7 @@ df = df.drop(dropped.index).reset_index(drop=True)
 print(f"Left out {len(dropped)} failures with causes no detector covers: {', '.join(dropped['repo'])}")
 
 PATTERNS = [c for c in df.columns if c not in
-            ("repo", "high", "medium", "low", "total_issues", "files_scanned", "risk_score", "outcome")]
+            ("repo", "high", "medium", "low", "total_issues", "files_scanned", "risk_score", "outcome", "source")]
 FEATURES = PATTERNS + ["high", "medium", "low"]
 X = df[FEATURES].values.astype(float)
 y = (df["outcome"] == "failed").astype(int).values
@@ -166,7 +180,7 @@ print("Risk levels:", levels)
 joblib.dump({"model": chosen, "features": FEATURES, "model_name": type(chosen).__name__,
              "cv_roc_auc": float(auc[learned]), "beats_rule_baseline": beats_rule, "levels": levels},
             os.path.join(HERE, "model.joblib"))
-json.dump({"n": int(len(df)), "failed": int(y.sum()), "left_out_failures": list(dropped["repo"]),
+json.dump({"n": int(len(df)), "failed": int(y.sum()), "recorded_outcomes": int((df["source"] == "recorded").sum()), "left_out_failures": list(dropped["repo"]),
            "best_model": best, "shipped_model": learned, "shipped_cv_roc_auc": float(auc[learned]),
            "beats_rule_baseline": beats_rule, "levels": levels, "importance": imp.round(4).to_dict()},
           open(os.path.join(HERE, "results", "summary.json"), "w"), indent=2)
