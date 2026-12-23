@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Repo {
   githubId: number;
@@ -26,6 +26,8 @@ interface ScanResult {
   riskScore: number;
   scannedFiles: number;
   appRoot?: string;
+  branch?: string;
+  commitSha?: string;
   issuesFound: number;
   findings: Finding[];
 }
@@ -256,6 +258,10 @@ export default function Home() {
   const [scanError, setScanError] = useState<string | null>(null);
   const [result, setResult] = useState<ScanResult | null>(null);
   const [accKey, setAccKey] = useState(0);
+  // Branch picker: the selected repo's branches (default first) and the one being scanned.
+  const [branches, setBranches] = useState<string[]>([]);
+  const [branch, setBranch] = useState<string>("");
+  const currentRepo = useRef<number | null>(null);
 
   useEffect(() => {
     loadRepos();
@@ -286,7 +292,29 @@ export default function Home() {
     }
   }
 
-  async function runScan(repo: Repo) {
+  // Picking a repo scans its default branch and loads its branches for the picker.
+  function selectRepo(repo: Repo) {
+    currentRepo.current = repo.githubId;
+    setBranches([]);
+    setBranch("");
+    loadBranches(repo);
+    runScan(repo);
+  }
+
+  async function loadBranches(repo: Repo) {
+    try {
+      const res = await fetch(`/api/github/branches?owner=${encodeURIComponent(repo.ownerLogin)}&repo=${encodeURIComponent(repo.name)}`);
+      if (!res.ok || currentRepo.current !== repo.githubId) return;
+      const data: { defaultBranch: string; branches: string[] } = await res.json();
+      if (currentRepo.current !== repo.githubId) return;
+      setBranches(data.branches);
+      setBranch((b) => b || data.defaultBranch);
+    } catch {
+      // No picker: the scan still covers the default branch.
+    }
+  }
+
+  async function runScan(repo: Repo, scanBranch?: string) {
     setSelected(repo);
     setScanning(true);
     setScanError(null);
@@ -295,13 +323,16 @@ export default function Home() {
       const res = await fetch("/api/github/scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.githubId }),      });
+        body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.githubId, ...(scanBranch ? { branch: scanBranch } : {}) }),
+      });
       const data = await res.json();
       if (!res.ok) {
         setScanError(data.error || `Scan failed (${res.status}).`);
         return;
       }
+      if (currentRepo.current !== null && currentRepo.current !== repo.githubId) return; // another repo was picked meanwhile
       setResult(data as ScanResult);
+      if (data.branch) setBranch(data.branch);
     } catch {
       setScanError("Could not reach the scan endpoint.");
     } finally {
@@ -371,7 +402,7 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
                 {repos.map((r) => (
                   <li key={r.githubId}>
                     <button
-                      onClick={() => runScan(r)}
+                      onClick={() => selectRepo(r)}
                       className={`w-full text-left px-4 py-3 border-b border-[#F2F4F3] last:border-b-0 hover:bg-[#F4F6F5] transition-colors ${
                         selected?.githubId === r.githubId ? "bg-[#EAF5F0]" : ""
                       }`}
@@ -399,20 +430,44 @@ body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.g
 
               {selected && (
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <h1 className="text-lg font-bold">{selected.fullName}</h1>
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="min-w-0">
+                      <h1 className="text-lg font-bold break-words">{selected.fullName}</h1>
                       <p className="text-xs text-[#5E7A70]">
-                        {scanning ? "Scanning…" : result ? `${result.scannedFiles} files analyzed${result.appRoot ? ` in ${result.appRoot}/` : ""}` : ""}
+                        {scanning
+                          ? "Scanning…"
+                          : result
+                          ? `${result.scannedFiles} files analyzed${result.appRoot ? ` in ${result.appRoot}/` : ""}${result.commitSha ? ` · commit ${result.commitSha.slice(0, 7)}` : ""}`
+                          : ""}
                       </p>
                     </div>
+                    <div className="flex items-center gap-2">
+                      {branches.length > 1 && (
+                        <label className="flex items-center gap-1.5 text-xs text-[#5E7A70]">
+                          Branch
+                          <select
+                            value={branch}
+                            disabled={scanning}
+                            onChange={(e) => {
+                              setBranch(e.target.value);
+                              runScan(selected, e.target.value);
+                            }}
+                            className="max-w-[200px] bg-white border border-[#E7ECE9] rounded-lg px-2 py-1.5 text-xs text-[#0B2E24] disabled:opacity-50"
+                          >
+                            {branches.map((b) => (
+                              <option key={b} value={b}>{b}</option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
                     <button
-                      onClick={() => runScan(selected)}
+                      onClick={() => runScan(selected, branch || undefined)}
                       disabled={scanning}
-                      className="bg-[#D85A30] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#c04f28] disabled:opacity-50 transition-colors"
+                      className="whitespace-nowrap bg-[#D85A30] text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-[#c04f28] disabled:opacity-50 transition-colors"
                     >
                       {scanning ? "Scanning…" : "Re-scan"}
                     </button>
+                    </div>
                   </div>
 
                   {scanError && (

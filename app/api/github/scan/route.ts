@@ -44,7 +44,9 @@ function computeRiskScore(findings: Finding[]) {
   return Math.min(100, raw);
 }
 
-async function fetchRepoFileTree(owner: string, repo: string, token: string) {
+// Resolves the branch (default branch when none is given) to its latest commit and returns that
+// commit's file tree. Files are then read at the same commit, so the scan sees one consistent version.
+async function fetchRepoFileTree(owner: string, repo: string, token: string, branch?: string) {
   const repoInfoRes = await fetchWithRetry(`https://api.github.com/repos/${owner}/${repo}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
   });
@@ -58,10 +60,21 @@ async function fetchRepoFileTree(owner: string, repo: string, token: string) {
     throw new GitHubApiError(repoInfoRes.status, `GitHub API error while fetching repo info (${repoInfoRes.status}).`);
   }
   const repoInfo = await repoInfoRes.json();
-  const defaultBranch = repoInfo.default_branch || "main";
+  const ref: string = branch || repoInfo.default_branch || "main";
+
+  // Branch names can contain "/" (e.g. feature/login): encode each part, keep the slashes.
+  const refRes = await fetchWithRetry(
+    `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${ref.split("/").map(encodeURIComponent).join("/")}`,
+    { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+  );
+  if (refRes.status === 404) throw new GitHubApiError(404, `Branch "${ref}" was not found in ${owner}/${repo}.`);
+  if (!refRes.ok) throw new GitHubApiError(refRes.status, `GitHub API error while reading branch "${ref}" (${refRes.status}).`);
+  const refData = await refRes.json();
+  const commitSha: string | undefined = Array.isArray(refData) ? undefined : refData.object?.sha;
+  if (!commitSha) throw new GitHubApiError(404, `Branch "${ref}" was not found in ${owner}/${repo}.`);
 
   const treeRes = await fetchWithRetry(
-    `https://api.github.com/repos/${owner}/${repo}/git/trees/${defaultBranch}?recursive=1`,
+    `https://api.github.com/repos/${owner}/${repo}/git/trees/${commitSha}?recursive=1`,
     { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
   );
   if (!treeRes.ok) {
@@ -71,14 +84,14 @@ async function fetchRepoFileTree(owner: string, repo: string, token: string) {
   if (treeData.truncated) {
     console.warn(`Preflight: file tree for ${owner}/${repo} was truncated by GitHub's API.`);
   }
-  return (treeData.tree || []) as GitHubTreeItem[];
+  return { tree: (treeData.tree || []) as GitHubTreeItem[], branch: ref, commitSha };
 }
 
-async function fetchFileContent(owner: string, repo: string, path: string, token: string): Promise<string> {
+async function fetchFileContent(owner: string, repo: string, path: string, token: string, commitSha: string): Promise<string> {
   try {
     const encodedPath = path.split("/").map(encodeURIComponent).join("/");
     const res = await fetchWithRetry(
-      `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}`,
+      `https://api.github.com/repos/${owner}/${repo}/contents/${encodedPath}?ref=${commitSha}`,
       { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
     );
     if (!res.ok) return "";
@@ -95,15 +108,15 @@ async function fetchFileContent(owner: string, repo: string, path: string, token
 // Returns the folder and the code files that were downloaded.
 // Downloads the Next.js app's folder (the repo root, or e.g. "frontend/") into a temp folder.
 // Paths inside the temp folder and in allPaths are relative to that app folder.
-async function downloadProject(owner: string, repo: string, tree: GitHubTreeItem[], token: string) {
+async function downloadProject(owner: string, repo: string, tree: GitHubTreeItem[], token: string, commitSha: string) {
   const repoPaths = tree.filter((t) => t.type === "blob").map((t) => t.path);
-  const appRoot = await findAppRoot(repoPaths, (p) => fetchFileContent(owner, repo, p, token));
+  const appRoot = await findAppRoot(repoPaths, (p) => fetchFileContent(owner, repo, p, token, commitSha));
   const prefix = appRoot ? `${appRoot}/` : "";
   const allPaths = repoPaths.filter((p) => p.startsWith(prefix)).map((p) => p.slice(prefix.length));
   const { config, code, totalCode } = selectFilesToDownload(allPaths);
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "preflight-"));
   const wanted = [...config, ...code];
-  const contents = await mapWithConcurrency(wanted, 8, (p) => fetchFileContent(owner, repo, prefix + p, token));
+  const contents = await mapWithConcurrency(wanted, 8, (p) => fetchFileContent(owner, repo, prefix + p, token, commitSha));
   wanted.forEach((rel, i) => {
     if (!contents[i]) return;
     const dest = path.join(tempDir, rel);
@@ -170,9 +183,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Not authenticated with GitHub" }, { status: 401 });
   }
 
-  let owner: string, repo: string, githubId: number;
+  let owner: string, repo: string, githubId: number, branch: string | undefined;
   try {
-    ({ owner, repo, githubId } = await request.json());
+    ({ owner, repo, githubId, branch } = await request.json());
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON with owner, repo and githubId." }, { status: 400 });
   }
@@ -180,9 +193,13 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "owner, repo and githubId are required" }, { status: 400 });
   }
 
-  let tree: GitHubTreeItem[];
+  if (branch !== undefined && (typeof branch !== "string" || !branch.trim())) {
+    return NextResponse.json({ error: "branch must be a branch name" }, { status: 400 });
+  }
+
+  let tree: GitHubTreeItem[], scannedBranch: string, commitSha: string;
   try {
-    tree = await fetchRepoFileTree(owner, repo, token);
+    ({ tree, branch: scannedBranch, commitSha } = await fetchRepoFileTree(owner, repo, token, branch));
   } catch (err) {
     if (isGitHubApiError(err)) {
       return NextResponse.json({ error: err.message }, { status: err.status === 429 ? 429 : err.status === 404 ? 404 : 502 });
@@ -194,7 +211,7 @@ export async function POST(request: NextRequest) {
 
   let allFindings: Finding[] = [];
   let scannedFiles = 0;
-  const { tempDir, appRoot, allPaths, downloadedCode, totalCode } = await downloadProject(owner, repo, tree, token);
+  const { tempDir, appRoot, allPaths, downloadedCode, totalCode } = await downloadProject(owner, repo, tree, token, commitSha);
   try {
     const result = await analyzeProject(tempDir, { allPaths });
     // Report paths from the repo root, e.g. frontend/app/page.tsx
@@ -222,6 +239,7 @@ export async function POST(request: NextRequest) {
     const scanRecord = await prisma.scan.create({
       data: {
         repoId: repoRecord.id,
+        commitSha, // the exact commit scanned, so the result can be matched to a deploy
         status: "COMPLETED",
         riskScore,
         mlProbability: ml?.score ?? null, // raw model score, kept for ranking
@@ -263,6 +281,8 @@ export async function POST(request: NextRequest) {
     riskScore,
     ml,
     scannedFiles,
+    branch: scannedBranch,
+    commitSha,
     // The folder holding the Next.js app, "" for the repo root
     appRoot,
     // More code files than a scan downloads: the UI can say the scan was partial.
