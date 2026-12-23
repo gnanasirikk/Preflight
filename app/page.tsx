@@ -163,6 +163,73 @@ function FindingRow({ f }: { f: Finding }) {
   );
 }
 
+const CAUGHT = [
+  "Env vars the build needs but Vercel doesn't have",
+  "Lockfiles out of step with package.json",
+  "Import paths that only work on case-insensitive disks",
+  "Browser APIs used while the server prerenders",
+  "useSearchParams without a Suspense boundary",
+  "Node versions Vercel no longer supports",
+  "Cron schedules the Hobby plan rejects",
+  "Next.js versions Vercel blocks as vulnerable",
+];
+
+const STEPS = [
+  { n: "1", title: "Connect GitHub", body: "Pick any repository and branch. Preflight reads the files; it never commits, pushes or deploys." },
+  { n: "2", title: "Get a risk level", body: "16 checks for known Vercel build failures, plus an ML model that rates the deploy LOW, MEDIUM or HIGH." },
+  { n: "3", title: "Fix before you ship", body: "Each finding points to the file and line, with a plain explanation and the code to fix it." },
+];
+
+// Signed-out page: what Preflight does, and the button to connect GitHub.
+function Landing() {
+  return (
+    <div className="max-w-3xl mx-auto sm:mt-6">
+      <section className="text-center">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Catch failing Vercel deploys before you push
+        </h1>
+        <p className="mt-4 text-[#5E7A70] max-w-xl mx-auto leading-relaxed">
+          Preflight scans a Next.js repository for the mistakes that break Vercel builds, rates the deploy&apos;s risk, and tells you how to fix each problem.
+        </p>
+        <a
+          href="/api/auth/github"
+          className="mt-7 inline-flex items-center gap-2 bg-[#D85A30] text-white font-semibold px-6 py-3 rounded-lg hover:bg-[#c04f28] transition-colors"
+        >
+          <svg aria-hidden viewBox="0 0 16 16" className="w-4 h-4 fill-current">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+          </svg>
+          Connect GitHub to scan a repo
+        </a>
+        <p className="mt-3 text-xs text-[#9AA6A0]">
+          Tested on real Vercel deploys: 8 deliberately broken branches all flagged HIGH, and the working branch passed.
+        </p>
+      </section>
+
+      <section className="mt-12 grid gap-4 sm:grid-cols-3">
+        {STEPS.map((s) => (
+          <div key={s.n} className="bg-white border border-[#E7ECE9] rounded-xl p-5">
+            <div className="w-7 h-7 rounded-full bg-[#E1F0E7] text-[#0B4F3E] text-sm font-bold flex items-center justify-center">{s.n}</div>
+            <h2 className="mt-3 font-bold">{s.title}</h2>
+            <p className="mt-1 text-sm text-[#5E7A70] leading-relaxed">{s.body}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="mt-4 bg-white border border-[#E7ECE9] rounded-xl p-5">
+        <h2 className="font-bold">Some of what it catches</h2>
+        <ul className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2 text-sm text-[#36564B]">
+          {CAUGHT.map((c) => (
+            <li key={c} className="flex gap-2">
+              <span aria-hidden className="mt-[7px] w-1.5 h-1.5 rounded-full bg-[#D85A30] shrink-0" />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
 interface Metrics {
   threshold?: number;
   failLevel?: string;
@@ -171,6 +238,7 @@ interface Metrics {
   accuracy: number | null;
   precision: number | null;
   recall: number | null;
+  confusion?: { truePositive: number; falsePositive: number; falseNegative: number; trueNegative: number };
 }
 interface Accuracy {
   recorded: number;
@@ -198,42 +266,42 @@ function AccuracyPanel({ refreshKey }: { refreshKey: number }) {
   }, [refreshKey]);
 
   const ml = acc?.ml;
+  const c = ml?.confusion;
+  const failures = c ? c.truePositive + c.falseNegative : 0;
+  const skipped = acc && ml ? acc.recorded - ml.total : 0;
   return (
     <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-4 mb-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
-        <h2 className="text-sm font-bold">ML prediction accuracy</h2>
-        {ml && (
-          <span className="text-xs text-[#5E7A70]">
-            Counts a {ml.failLevel ?? "HIGH"} risk level as a predicted failure
-          </span>
-        )}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-3">
+        <h2 className="text-sm font-bold">How accurate Preflight has been</h2>
+        <span className="text-xs text-[#5E7A70]">From the deploys you recorded</span>
       </div>
-      {err && <p className="text-sm text-[#C0392B]">Could not load accuracy figures.</p>}
+      {err && <p className="text-sm text-[#5E7A70]">Accuracy figures are unavailable right now.</p>}
       {!acc && !err && <p className="text-sm text-[#5E7A70]">Loading…</p>}
-      {acc && ml && (
+      {acc && ml && ml.total === 0 && (
+        <p className="text-sm text-[#5E7A70]">
+          No deploys recorded yet. Scan a repo, deploy it, then press “Deploy succeeded” or “Deploy failed” to start measuring.
+        </p>
+      )}
+      {acc && ml && ml.total > 0 && (
         <>
           <div className="grid grid-cols-3 gap-4">
             <div>
               <div className="text-2xl font-extrabold">{ml.total}</div>
-              <div className="text-xs text-[#5E7A70]">Recorded outcomes</div>
+              <div className="text-xs text-[#5E7A70]">Deploys recorded</div>
             </div>
             <div>
               <div className="text-2xl font-extrabold">{pct(ml.accuracy)}</div>
-              <div className="text-xs text-[#5E7A70]">Accuracy</div>
+              <div className="text-xs text-[#5E7A70]">Risk level right <span className="whitespace-nowrap">({ml.correct} of {ml.total})</span></div>
             </div>
             <div>
-              <div className="text-2xl font-extrabold">{pct(ml.precision)}</div>
-              <div className="text-xs text-[#5E7A70]">Precision</div>
+              <div className="text-2xl font-extrabold">{failures ? `${c!.truePositive}/${failures}` : "—"}</div>
+              <div className="text-xs text-[#5E7A70]">{failures ? "Failed deploys flagged HIGH" : "No failed deploys yet"}</div>
             </div>
           </div>
-          <p className="text-xs text-[#5E7A70] mt-3">
-            {ml.total === 0
-              ? "No outcomes yet. Scan a repo, deploy it, then record what happened."
-              : ml.precision == null
-              ? "Precision appears once the model has predicted at least one failure."
-              : `${ml.correct} of ${ml.total} predictions correct.`}
-            {acc.rules.total > 0 && ` Rule-based risk score for comparison: ${pct(acc.rules.accuracy)} accuracy over ${acc.rules.total}.`}
-            {acc.recorded > ml.total && ` ${acc.recorded - ml.total} outcome${acc.recorded - ml.total === 1 ? " had no ML prediction and is" : "s had no ML prediction and are"} not counted.`}
+          <p className="text-xs text-[#9AA6A0] mt-3">
+            HIGH counts as a “will fail” prediction.
+            {acc.rules.total > 0 && ` The rule score alone was right ${pct(acc.rules.accuracy)} of the time.`}
+            {skipped > 0 && ` ${skipped} older scan${skipped === 1 ? "" : "s"} without a risk level ${skipped === 1 ? "is" : "are"} left out.`}
           </p>
         </>
       )}
@@ -414,8 +482,8 @@ export default function Home() {
           <span className="w-2.5 h-2.5 rounded-full bg-[#D85A30]" />
           Preflight
         </div>
-        {authed && (
-          <span className="text-[#CDE8DE] text-xs">
+        {authed !== null && (
+          <span className="hidden sm:inline text-[#CDE8DE] text-xs">
             Deployment risk, caught before you ship
           </span>
         )}
@@ -426,22 +494,7 @@ export default function Home() {
           <p className="text-sm text-[#5E7A70]">Checking GitHub connection…</p>
         )}
 
-        {authed === false && (
-          <div className="bg-white border border-[#E7ECE9] rounded-xl p-10 text-center max-w-md mx-auto mt-12">
-            <h1 className="text-xl font-bold mb-2">Connect your GitHub account</h1>
-            <p className="text-sm text-[#5E7A70] mb-6">
-              Preflight scans your repositories for deployment-failure patterns
-              before you ship — environment variables the build needs, out-of-date
-              lockfiles, browser code that breaks prerendering, and more.
-            </p>
-            <a
-              href="/api/auth/github"
-              className="inline-block bg-[#D85A30] text-white text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-[#c04f28] transition-colors"
-            >
-              Connect GitHub
-            </a>
-          </div>
-        )}
+        {authed === false && <Landing />}
 
         {authed && <AccuracyPanel refreshKey={accKey} />}
 
