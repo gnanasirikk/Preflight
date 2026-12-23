@@ -28,6 +28,8 @@ interface ScanResult {
   appRoot?: string;
   branch?: string;
   commitSha?: string;
+  totalCodeFiles?: number;
+  partial?: boolean;
   issuesFound: number;
   findings: Finding[];
 }
@@ -39,16 +41,70 @@ const SEVERITY_STYLES: Record<Finding["severity"], string> = {
 };
 
 
-function riskLabel(score: number) {
-  if (score >= 50) return { text: "HIGH RISK", cls: "bg-[#FBE7DF] text-[#B84A26]" };
-  if (score >= 20) return { text: "MEDIUM RISK", cls: "bg-[#FCEBD3] text-[#B4700E]" };
-  return { text: "LOW RISK", cls: "bg-[#E1F0E7] text-[#2E7D5B]" };
+const VERDICT_STYLE: Record<Finding["severity"], { badge: string; text: string }> = {
+  HIGH: { badge: "bg-[#FBE1DC] text-[#C0392B] border-[#F5C6C0]", text: "text-[#C0392B]" },
+  MEDIUM: { badge: "bg-[#FCEBD3] text-[#B4700E] border-[#F5DDB0]", text: "text-[#B4700E]" },
+  LOW: { badge: "bg-[#E1F0E7] text-[#2E7D5B] border-[#C4E3D2]", text: "text-[#2E7D5B]" },
+};
+
+// One verdict per scan: the ML model's level, or, when the ML service is unavailable, the most
+// severe finding. The rule-based score is shown beside it for comparison, not as a second verdict.
+function VerdictCard({ result }: { result: ScanResult }) {
+  const worst: Finding["severity"] = result.findings.some((f) => f.severity === "HIGH")
+    ? "HIGH"
+    : result.findings.some((f) => f.severity === "MEDIUM")
+    ? "MEDIUM"
+    : "LOW";
+  const level = result.ml?.level ?? worst;
+  const o = result.ml?.observed;
+  return (
+    <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 sm:w-64 shrink-0">
+      <div className="text-xs text-[#5E7A70] mb-2">Deployment risk</div>
+      <span className={`inline-block text-sm font-extrabold tracking-wide px-3 py-1 rounded-lg border ${VERDICT_STYLE[level].badge}`}>
+        {level} RISK
+      </span>
+      <p className="text-xs text-[#5E7A70] mt-3 leading-relaxed">
+        {result.ml
+          ? o && o.repos > 0
+            ? `ML model. In testing, ${o.failed} of ${o.repos} repo${o.repos === 1 ? "" : "s"} at this level failed to deploy.`
+            : "From the ML model."
+          : "From the most severe finding (the ML service did not respond)."}
+      </p>
+      <p className="text-xs text-[#9AA6A0] mt-2">Rule score {result.riskScore}/100</p>
+    </div>
+  );
+}
+
+// Renders explanation text: ```fenced``` blocks as code blocks, `backticks` as inline code.
+function RichText({ text }: { text: string }) {
+  const parts = text.split(/```(?:[a-zA-Z0-9]+)?\n?([\s\S]*?)```/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <pre key={i} className="my-2 bg-[#F4F6F5] border border-[#E7ECE9] rounded-lg px-3 py-2 text-xs font-mono overflow-x-auto whitespace-pre">
+            {part.replace(/\n$/, "")}
+          </pre>
+        ) : (
+          <span key={i}>
+            {part.split(/`([^`\n]+)`/g).map((t, j) =>
+              j % 2 === 1 ? (
+                <code key={j} className="bg-[#F4F6F5] rounded px-1 py-0.5 text-[0.85em] font-mono break-words">{t}</code>
+              ) : (
+                <span key={j}>{t}</span>
+              )
+            )}
+          </span>
+        )
+      )}
+    </>
+  );
 }
 
 function FindingRow({ f }: { f: Finding }) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [info, setInfo] = useState<{ explanation: string; fix: string } | null>(null);
+  const [info, setInfo] = useState<{ explanation: string; fix: string; source?: "model" | "taxonomy" } | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   async function toggle() {
@@ -74,25 +130,31 @@ function FindingRow({ f }: { f: Finding }) {
 
   return (
     <div className="border-b border-[#F2F4F3] last:border-b-0 text-sm">
-      <button onClick={toggle} className="w-full flex items-center gap-3 px-5 py-3 text-left hover:bg-[#F8FAF9]">
-        <span className={`w-[66px] shrink-0 text-center text-[10px] font-bold py-1 rounded ${SEVERITY_STYLES[f.severity]}`}>
+      <button onClick={toggle} aria-expanded={open} className="w-full flex items-start gap-3 px-5 py-3.5 text-left hover:bg-[#F8FAF9]">
+        <span className={`w-[66px] shrink-0 text-center text-[10px] font-bold py-1 mt-0.5 rounded ${SEVERITY_STYLES[f.severity]}`}>
           {f.severity}
         </span>
-        <span className="font-semibold w-64 shrink-0 truncate">{f.title}</span>
-        <span className="text-[#7A8B84] font-mono text-xs flex-1 truncate">
-          {f.filePath}:{f.lineNumber}
+        <span className="flex-1 min-w-0">
+          <span className="block font-semibold break-words">{f.title}</span>
+          <span className="block mt-0.5 text-xs text-[#7A8B84] break-all">
+            <span className="font-mono">{f.filePath}{f.lineNumber ? `:${f.lineNumber}` : ""}</span>
+            <span className="text-[#B5BFBA]"> · </span>
+            <span>{f.patternId}</span>
+          </span>
         </span>
-        <span className="text-[#9AA6A0] text-xs shrink-0">{f.patternId}</span>
-        <span className="text-[#0B4F3E] text-xs font-semibold shrink-0">{open ? "Hide" : "Explain & fix"}</span>
+        <span className="text-[#0B4F3E] text-xs font-semibold shrink-0 mt-0.5 whitespace-nowrap">{open ? "Hide" : "Explain & fix"}</span>
       </button>
       {open && (
-        <div className="px-5 pb-4 pl-[98px] space-y-2">
-          {loading && <p className="text-[#5E7A70]">Generating explanation...</p>}
+        <div className="px-5 pb-4 sm:pl-[98px] space-y-3 leading-relaxed">
+          {loading && <p className="text-[#5E7A70]">Writing an explanation…</p>}
           {err && <p className="text-[#C0392B]">{err}</p>}
           {info && (
             <>
-              <p><span className="font-bold">Why it fails: </span>{info.explanation}</p>
-              <p><span className="font-bold">Fix: </span>{info.fix}</p>
+              <div><span className="font-bold">Why it fails: </span><RichText text={info.explanation} /></div>
+              <div><span className="font-bold">Fix: </span><RichText text={info.fix} /></div>
+              {info.source === "taxonomy" && (
+                <p className="text-xs text-[#9AA6A0]">Standard explanation for this pattern (the AI explainer is unavailable right now).</p>
+              )}
             </>
           )}
         </div>
@@ -118,29 +180,6 @@ interface Accuracy {
 
 function pct(v: number | null) {
   return v == null ? "—" : `${Math.round(v * 100)}%`;
-}
-
-const LEVEL_STYLE: Record<string, string> = {
-  HIGH: "bg-[#FDECEA] text-[#C0392B] border-[#F5C6C0]",
-  MEDIUM: "bg-[#FFF6E5] text-[#B26A00] border-[#F5DDB0]",
-  LOW: "bg-[#E8F5EE] text-[#2E7D5B] border-[#C4E3D2]",
-};
-
-// The ML model's verdict as a level. Its raw score is not a calibrated probability, so the page
-// shows the level and how often repos at that level failed when the model was tested.
-function MlRiskLevel({ ml }: { ml: NonNullable<ScanResult["ml"]> }) {
-  const o = ml.observed;
-  return (
-    <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-3 text-sm flex flex-wrap items-center gap-x-3 gap-y-1">
-      <span className="font-bold">ML deployment risk:</span>
-      <span className={`text-xs font-bold px-2 py-0.5 rounded border ${LEVEL_STYLE[ml.level] ?? ""}`}>{ml.level}</span>
-      {o && o.repos > 0 && (
-        <span className="text-xs text-[#5E7A70]">
-          In testing, {o.failed} of {o.repos} repo{o.repos === 1 ? "" : "s"} at this level failed to deploy.
-        </span>
-      )}
-    </div>
-  );
 }
 
 // Dashboard-level panel: how well predictions matched real deployments. Loads on its own,
@@ -205,6 +244,7 @@ function AccuracyPanel({ refreshKey }: { refreshKey: number }) {
 function OutcomePanel({ scanId, onSaved }: { scanId: string; onSaved: () => void }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [recorded, setRecorded] = useState<"SUCCESS" | "FAILED" | null>(null);
 
   async function record(result: "SUCCESS" | "FAILED") {
     setBusy(true);
@@ -219,6 +259,7 @@ function OutcomePanel({ scanId, onSaved }: { scanId: string; onSaved: () => void
       if (!res.ok) setMsg(data.error || "Could not save the outcome.");
       else {
         const correct = data.outcome.mlPredictionCorrect;
+        setRecorded(result);
         setMsg(
           correct == null
             ? "Saved. This scan had no ML prediction, so it is not counted in ML accuracy."
@@ -238,11 +279,23 @@ function OutcomePanel({ scanId, onSaved }: { scanId: string; onSaved: () => void
   return (
     <div className="bg-white border border-[#E7ECE9] rounded-xl px-5 py-4 text-sm space-y-2">
       <h2 className="font-bold">After you deploy: what happened?</h2>
-      <div className="flex gap-2">
-        <button disabled={busy} onClick={() => record("SUCCESS")} className="px-3 py-1.5 rounded bg-[#E1F0E7] text-[#2E7D5B] font-semibold">Deploy succeeded</button>
-        <button disabled={busy} onClick={() => record("FAILED")} className="px-3 py-1.5 rounded bg-[#FBE1DC] text-[#C0392B] font-semibold">Deploy failed</button>
+      <p className="text-xs text-[#5E7A70]">Record the real result so Preflight can measure how accurate it is.</p>
+      <div className="flex flex-wrap gap-2">
+        {(["SUCCESS", "FAILED"] as const).map((r) => (
+          <button
+            key={r}
+            disabled={busy || recorded === r}
+            onClick={() => record(r)}
+            className={`px-3 py-1.5 rounded font-semibold disabled:cursor-default ${
+              r === "SUCCESS" ? "bg-[#E1F0E7] text-[#2E7D5B]" : "bg-[#FBE1DC] text-[#C0392B]"
+            } ${recorded && recorded !== r ? "opacity-50" : ""} ${recorded === r ? "ring-2 ring-offset-1 ring-current" : ""}`}
+          >
+            {recorded === r ? "✓ " : ""}
+            {r === "SUCCESS" ? "Deploy succeeded" : "Deploy failed"}
+          </button>
+        ))}
       </div>
-      {msg && <p className="text-[#5E7A70]">{msg}</p>}
+      {msg && <p className="text-[#5E7A70]">{msg}{recorded && " Clicked the wrong one? Press the other button to change it."}</p>}
     </div>
   );
 }
@@ -262,10 +315,19 @@ export default function Home() {
   const [branches, setBranches] = useState<string[]>([]);
   const [branch, setBranch] = useState<string>("");
   const currentRepo = useRef<number | null>(null);
+  const resultsRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     loadRepos();
   }, []);
+
+  // On narrow screens the results sit below the repo list: bring them into view when a repo is picked.
+  const selectedId = selected?.githubId;
+  useEffect(() => {
+    if (selectedId == null || !window.matchMedia("(max-width: 767px)").matches) return;
+    const t = setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    return () => clearTimeout(t);
+  }, [selectedId]);
 
   async function loadRepos() {
     setReposLoading(true);
@@ -286,7 +348,7 @@ export default function Home() {
       setAuthed(true);
       setRepos(data.repos || []);
     } catch {
-      setReposError("Could not reach the server. Is your dev server running?");
+      setReposError("Could not reach Preflight. Check your connection and try again.");
     } finally {
       setReposLoading(false);
     }
@@ -325,16 +387,20 @@ export default function Home() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ owner: repo.ownerLogin, repo: repo.name, githubId: repo.githubId, ...(scanBranch ? { branch: scanBranch } : {}) }),
       });
-      const data = await res.json();
+      if (res.status === 401) {
+        setAuthed(false); // GitHub session expired: show the Connect screen again
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setScanError(data.error || `Scan failed (${res.status}).`);
+        setScanError(data.error || `The scan failed (error ${res.status}). Try again.`);
         return;
       }
       if (currentRepo.current !== null && currentRepo.current !== repo.githubId) return; // another repo was picked meanwhile
       setResult(data as ScanResult);
       if (data.branch) setBranch(data.branch);
     } catch {
-      setScanError("Could not reach the scan endpoint.");
+      setScanError("Could not reach Preflight. Check your connection and try again.");
     } finally {
       setScanning(false);
     }
@@ -381,7 +447,7 @@ export default function Home() {
 
         {authed && (
 <div className="grid grid-cols-1 md:grid-cols-[260px_minmax(0,1fr)] gap-6">            {/* Repo list */}
-            <aside className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden h-fit">
+            <aside className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden h-fit max-h-[45vh] md:max-h-none overflow-y-auto">
               <div className="px-4 py-3 border-b border-[#EEF1EF] flex items-center justify-between">
                 <h2 className="text-sm font-bold">Your repositories</h2>
                 <button
@@ -421,10 +487,10 @@ export default function Home() {
             </aside>
 
             {/* Scan results */}
-            <section className="min-w-0">
+            <section ref={resultsRef} className={`min-w-0 scroll-mt-4 ${selected ? "min-h-[85vh] md:min-h-0" : ""}`}>
               {!selected && (
                 <div className="h-full flex items-center justify-center text-sm text-[#5E7A70] bg-white border border-dashed border-[#E7ECE9] rounded-xl py-24">
-                  Pick a repository on the left to scan it.
+                  Pick a repository to scan it for deployment risks.
                 </div>
               )}
 
@@ -483,22 +549,10 @@ export default function Home() {
                   )}
 
                   {result && (
-                    <>
-                      <div className="flex flex-col sm:flex-row gap-4 mb-4">
-                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 sm:w-48 flex flex-col items-center">
-                          <div className="text-3xl font-extrabold text-[#B84A26]">
-                            {result.riskScore}
-                          </div>
-                          <div className="text-xs text-[#5E7A70] mt-1 mb-2">Risk score</div>
-                          <span
-                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${riskLabel(
-                              result.riskScore
-                            ).cls}`}
-                          >
-                            {riskLabel(result.riskScore).text}
-                          </span>
-                        </div>
-                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 flex-1 min-w-0 grid grid-cols-3 gap-4">
+                    <div className="space-y-4">
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <VerdictCard result={result} />
+                        <div className="bg-white border border-[#E7ECE9] rounded-xl p-5 flex-1 min-w-0 grid grid-cols-3 gap-4 content-center">
                           {(["HIGH", "MEDIUM", "LOW"] as const).map((sev) => (
                             <div key={sev}>
                               <div
@@ -512,14 +566,18 @@ export default function Home() {
                               >
                                 {result.findings.filter((f) => f.severity === sev).length}
                               </div>
-                              <div className="text-xs text-[#5E7A70] break-words">{sev}-severity</div>
+                              <div className="text-xs text-[#5E7A70] break-words">{sev.charAt(0) + sev.slice(1).toLowerCase()}</div>
                             </div>
                           ))}
                         </div>
                       </div>
 
-                      {result.ml && <MlRiskLevel ml={result.ml} />}
-                      {result.scanId && <OutcomePanel scanId={result.scanId} onSaved={() => setAccKey((k) => k + 1)} />}
+                      {result.partial && result.totalCodeFiles != null && (
+                        <p className="text-xs text-[#5E7A70] bg-white border border-[#E7ECE9] rounded-xl px-5 py-3">
+                          Large repository: the scan read every config file and the most relevant code files, not all {result.totalCodeFiles} code files.
+                        </p>
+                      )}
+                      {result.scanId && <OutcomePanel key={result.scanId} scanId={result.scanId} onSaved={() => setAccKey((k) => k + 1)} />}
                       <div className="bg-white border border-[#E7ECE9] rounded-xl overflow-hidden">
                         <h2 className="text-sm font-bold px-5 py-3 border-b border-[#EEF1EF]">
                           Findings ({result.issuesFound})
@@ -530,10 +588,10 @@ export default function Home() {
                           </p>
                         )}
                         {result.findings.map((f, i) => (
-                          <FindingRow key={i} f={f} />
+                          <FindingRow key={`${result.scanId ?? ""}-${i}`} f={f} />
                         ))}
                       </div>
-                    </>
+                    </div>
                   )}
                 </div>
               )}

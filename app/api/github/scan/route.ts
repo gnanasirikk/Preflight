@@ -220,7 +220,7 @@ export async function POST(request: NextRequest) {
     for (const e of result.errors) console.warn(`Preflight scan: detector ${e.patternId} failed on ${owner}/${repo}: ${e.message}`);
   } catch (err) {
     console.error("Preflight scan: analysis failed", err);
-    return NextResponse.json({ error: "Analysis failed for this repository." }, { status: 500 });
+    return NextResponse.json({ error: "Preflight could not analyze this repository. Try again, or pick another branch." }, { status: 500 });
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
