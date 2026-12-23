@@ -18,7 +18,7 @@ export function detectNodeEngineMismatch(ctx: ProjectContext): Finding[] {
       patternId: "node-engine-mismatch",
       filePath: "package.json",
       lineNumber: 1,
-      severity: "MEDIUM",
+      severity: "HIGH", // Vercel refuses to build: confirmed on a real deploy (Pageturn, Dec 2026)
       title: `engines.node "${range}" is not a valid version range`,
       description: `package.json sets engines.node to "${range}", which is not a valid semver range, so Vercel cannot pick a Node.js version from it. Use a major version Vercel supports, for example "${VERCEL_NODE_MAJORS[VERCEL_NODE_MAJORS.length - 1]}.x".`,
     }];
@@ -29,7 +29,7 @@ export function detectNodeEngineMismatch(ctx: ProjectContext): Finding[] {
       patternId: "node-engine-mismatch",
       filePath: "package.json",
       lineNumber: 1,
-      severity: "MEDIUM",
+      severity: "HIGH", // Vercel refuses to build: confirmed on a real deploy (Pageturn, Dec 2026)
       title: `engines.node "${range}" matches no Node.js version Vercel supports`,
       description: `package.json sets engines.node to "${range}", but Vercel only builds with Node.js ${supported}. The deployment fails before the build starts. Set engines.node to a supported major, for example "${VERCEL_NODE_MAJORS[VERCEL_NODE_MAJORS.length - 1]}.x", and use the same version locally.`,
     }];

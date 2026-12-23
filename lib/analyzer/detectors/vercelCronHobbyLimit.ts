@@ -1,5 +1,5 @@
 // vercel-cron-hobby-limit: a cron in vercel.json that runs more than once a day. The Hobby plan
-// rejects the deployment ("Hobby accounts are limited to daily cron jobs").
+// rejects the deployment ("Hobby accounts are limited to daily cron jobs"). Pro plans allow it.
 import { ProjectContext } from "../context";
 import { Finding } from "../types";
 
@@ -23,7 +23,7 @@ export function detectVercelCronHobbyLimit(ctx: ProjectContext): Finding[] {
       patternId: "vercel-cron-hobby-limit",
       filePath: "vercel.json",
       lineNumber: idx >= 0 ? text.slice(0, idx).split("\n").length : 1,
-      severity: "MEDIUM",
+      severity: "HIGH", // the deploy is rejected on Hobby, the plan most projects start on
       title: `Cron "${cron.schedule}" runs more than once a day`,
       description: `vercel.json schedules ${cron.path ?? "a cron job"} with "${cron.schedule}", which runs more than once a day. On Vercel's Hobby plan cron jobs may run at most once a day, so the deployment is rejected with "Hobby accounts are limited to daily cron jobs". Change it to a daily schedule (for example "0 0 * * *"), use a plan that allows more frequent crons, or use an external scheduler.`,
     });

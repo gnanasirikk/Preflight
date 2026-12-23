@@ -267,7 +267,7 @@ native dependencies) without any change to the code.
 **Fix:** Set `engines.node` to a supported major, for example `"22.x"`, and use
 the same version locally.
 
-**Severity:** Medium (no supported version) / Low (no upper bound)
+**Severity:** High (no supported version: Vercel refuses to build) / Low (no upper bound)
 **Evidence:** Strong (documented). About 55 questions about Node versions on
 Vercel. Guides cite Node version differences as a common cause.
 **Change from v1:** Merged. Combines `node-engine-mismatch` and
@@ -360,7 +360,7 @@ Pro plans allow it, so this only fails on Hobby.
 **Fix:** Change the schedule to once a day, or move the project to a plan that
 allows more frequent cron jobs, or use an external scheduler.
 
-**Severity:** Medium
+**Severity:** High (the deploy is rejected on the Hobby plan; Pro plans allow it)
 **Evidence:** Strong (own logs). Vercel rejected deploys for this 6 times in
 `dataset/deploy-errors.log`.
 **Change from v1:** New.
